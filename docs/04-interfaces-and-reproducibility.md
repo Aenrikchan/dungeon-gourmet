@@ -32,8 +32,10 @@ docs/               开发者文档
 公开行动示例：
 
 ```json
-{"type":"cook","item_id":"item-003","operation":"boil","duration":10}
+{"type":"cook","item_ids":["item-003","item-004"],"operation":"boil","duration":10}
 ```
+
+cook 的 item_ids 接收一或两个不同的库存实例 ID；一次调用消耗输入并生成一个新成品 ID，不增加独立混合接口。新成品保留输入的成分来源及加工状态/历史，不能只保存展示名称。先完成全部校验，再原子地移除输入并写入成品；错误不消耗物品、不分配新 ID。配对效果、同种两份与成品再组合约束待确认。
 
 错误代码：invalid_action、unknown_item、not_accessible、inventory_full、terminal。参数错误与解析器故障分别记录，不能混作 Agent 学习错误。
 
