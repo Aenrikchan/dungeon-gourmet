@@ -154,3 +154,18 @@ class ErrorBody(StrictModel):
 
 class ErrorResponse(StrictModel):
     error: ErrorBody
+
+
+class PlayRules(StrictModel):
+    """Public action budgets only; no hidden health or ingredient parameters."""
+
+    horizon_minutes: int
+    action_limit: int
+    inventory_capacity: int
+    gather_count: int
+    gather_minutes: int
+    inspect_minutes: int
+    eat_minutes: int
+    discard_minutes: int
+    min_duration: Literal[1] = 1
+    max_duration: Literal[30] = 30

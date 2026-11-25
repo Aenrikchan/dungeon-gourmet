@@ -2,7 +2,7 @@
 
 ## Current handoff
 
-This repository contains a playable local simulator backend plus content tooling, specifications, and tests. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Backend installation uses the pinned uv/Python environment or a Python 3.11 package install; see the backend usage and onboarding guides.
+This repository contains a playable local simulator backend with a bundled button UI, plus content tooling, specifications, and tests. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Backend installation uses the pinned uv/Python environment or a Python 3.11 package install; see the backend usage and onboarding guides.
 
 The repository is private. No collaborators have been invited and no messages or release announcements have been sent. A public license has not been selected.
 
@@ -13,6 +13,8 @@ Use English for developer/research documents, ingredient IDs/names/descriptions,
 ## Coding agent entry
 
 Direct any coding harness to read [AGENTS.md](../AGENTS.md), then the [cross-harness onboarding guide](09-coding-agent-onboarding.md). These development instructions are never player prompts.
+
+The human playtest guide is docs/13-human-playtest.md. The page uses no model API or frontend build. For UI work, keep assets in the bundled web/ directory, use only public response data, and run the dependency-free Node helper tests in addition to Python checks.
 
 ## Contribution workflow
 

@@ -44,6 +44,10 @@ The simulation core makes no model calls. Research logs and hidden configuration
 
 The [content contract](08-content-contract.md) defines canonical JSON and deterministic transition/observation semantics. The [coding agent entry](../AGENTS.md) is exclusively for development and must not enter player sessions.
 
+## Human playtest UI
+
+A buildless English browser client is served at the local service root. It exposes buttons and bounded duration input for existing structured actions, without natural-language parsing or model calls. The current-page event list and operator world creation are for human testing only; they are not part of the future experimental harness or its memory policy.
+
 ## Excluded from the first simulator release
 
 Combat, route planning, multiplayer, more than two source portions, fractional servings, delayed poisoning, tool durability, automatic memory, LLM narration, and formal experiment execution. A hosted multi-user service, Redis, and message queues are unnecessary for the current scope.

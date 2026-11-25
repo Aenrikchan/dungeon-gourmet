@@ -12,7 +12,7 @@ These instructions are for agents developing this repository. They are not exper
 
 ## Current boundary
 
-The repository contains a working Python/FastAPI backend, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API tests. The LLM harness, inherited notes, and experiments remain unimplemented. Read docs/12-backend-usage.md for real commands and routes. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
+The repository contains a working Python/FastAPI backend, bundled button-based human UI, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API/UI tests. The LLM harness, inherited notes, and experiments remain unimplemented. Read docs/12-backend-usage.md for real commands/routes and docs/13-human-playtest.md for the browser UI. The human client is not the experimental harness. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
 
 ## Working rules
 
@@ -35,4 +35,4 @@ python3 tools/check_repository.py
 git diff --check
 ```
 
-Use uv sync --extra test for the pinned backend environment (or install -e ".[test]" in Python 3.11). Run uv run pytest -q, uv run ruff check src tests tools, and uv run python tools/smoke_backend.py for relevant backend changes. Content-only tools can still use requirements-content.txt. After changing JSON, run python3 tools/content.py render before the checks. Inspect generated output and relevant diffs. Report changes, validation, unresolved decisions, and the next concrete step in the handoff. Do not claim any tests that were not run.
+Use uv sync --extra test for the pinned backend environment (or install -e ".[test]" in Python 3.11). Run uv run pytest -q, uv run ruff check src tests tools, and uv run python tools/smoke_backend.py for relevant backend changes. For frontend changes, also run node --test tests/test_web.mjs and manually check the browser. Runtime assets are buildless and bundled with the Python package; Node is only a developer test dependency. Content-only tools can still use requirements-content.txt. After changing JSON, run python3 tools/content.py render before the checks. Inspect generated output and relevant diffs. Report changes, validation, unresolved decisions, and the next concrete step in the handoff. Do not claim any tests that were not run.

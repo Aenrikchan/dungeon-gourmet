@@ -35,6 +35,7 @@ This English register consolidates decisions from the project-owner discussion. 
 | Content standard | Canonical machine-readable JSON plus strict schema, semantic validation, and generated reading views. |
 | 7.1 | Gathering/inventory baseline accepted: 10 minutes for two independent uniform draws with replacement from 19 wild ingredients, excluding Trail Wafer; start with one Trail Wafer; 12 item slots; reject over-capacity trips without time/RNG use; discard one item for one minute; no spoilage. |
 | Backend go-ahead | The owner accepted the defaults in docs/11-backend-readiness.md and authorized backend implementation, English documentation, and tests. |
+| Human UI request | Add a human-playable, button-based frontend without an LLM/parser. Serve it with the existing local service and keep all interface text English. |
 | Handoff request | Review documents/assets for consistency and readability; provide a cross-harness coding agent entry point. |
 
 ## Draft content and implementation proposals
@@ -42,6 +43,8 @@ This English register consolidates decisions from the project-owner discussion. 
 The 20 ingredients and 10 pair recipes in the catalogue are newly authored proposals. Their thresholds, sensory mappings, flags, and effect distributions are not experimentally validated. Shared rule conventions make the draft reviewable but still need review before implementation.
 
 Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11, FastAPI, Pydantic, pytest/HTTPX, and Uvicorn are selected and pinned in pyproject.toml/uv.lock. JSON journals and snapshots are implemented without Docker or a separate database. All pilot defaults in the readiness document are accepted. Exact text-band thresholds and route naming were delegated engineering choices and are now documented.
+
+Package v0.1.1 adds the human UI and public play-rules projection. The simulation engine remains 0.1.0, so unchanged worlds retain snapshot compatibility. Browser recent events and operator controls are not experimental memory or an implemented harness.
 
 ## Open decisions
 

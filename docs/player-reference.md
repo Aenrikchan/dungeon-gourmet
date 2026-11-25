@@ -2,6 +2,8 @@
 
 English reference for the implemented simulator and future player harness. This page contains no hidden ingredient recipes or numerical effect values. Backend schemas and usage are documented separately; file tools and inherited-note orchestration are not implemented by the simulator.
 
+For human testing, a button-based client is available at the local service root. Its operator controls and current-page history are not the experimental agent harness.
+
 ## Objective
 
 Remain alive until the observation period ends. You live at a camp and can forage, inspect supplies, process food, eat, and wait. Water, fuel, and basic cooking equipment are available at camp. Your health does not recover; death ends the episode.

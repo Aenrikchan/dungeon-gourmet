@@ -31,6 +31,12 @@ def main():
         *sorted((root / "docs").glob("*.json")),
     ]:
         content.read_json(path)
+    sources.extend(
+        p
+        for p in (root / "src/dungeon_gourmet/web").glob("*")
+        if p.suffix in {".html", ".css", ".js", ".mjs"}
+    )
+    sources.extend((root / "tests").glob("*.mjs"))
     for path in sources:
         text = path.read_text(encoding="utf-8")
         if re.search(r"[\u3400-\u9fff]", text):

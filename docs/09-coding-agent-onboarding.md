@@ -28,6 +28,7 @@ Replace the bracketed task with a concrete assignment. The opener supplies a rea
 | docs/03-ingredients-and-rules.md | Generated human reading view; not a second source |
 | docs/player-reference.md | Draft public reference without recipe answers |
 | Gameplay simulator / FastAPI / persistence | Implemented; see docs/12-backend-usage.md |
+| Button-based human UI | Implemented; see docs/13-human-playtest.md; no model parsing |
 | Experimental LLM harness / inherited notes | Not implemented |
 
 ## Setup and commands
@@ -45,7 +46,7 @@ python3 -m venv .venv
 .venv/bin/python tools/check_repository.py
 ```
 
-Windows uses .venv/Scripts/python.exe instead. For the full backend, use uv sync --extra test and uv run dungeon-gourmet serve --port 8000 --data-dir runs. uv run pytest -q runs all tests; the unittest command above is only the content subset. Docker, SQLite, and provider-specific agent packages are not prerequisites.
+Windows uses .venv/Scripts/python.exe instead. For the full backend, use uv sync --extra test and uv run dungeon-gourmet serve --port 8000 --data-dir runs. Open the service root URL to play through buttons. For UI changes run node --test tests/test_web.mjs (Node 18+, no npm dependencies). uv run pytest -q runs the Python tests; the unittest command above is only the content subset. Docker, SQLite, and provider-specific agent packages are not prerequisites.
 
 ## Common tasks
 

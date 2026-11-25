@@ -9,6 +9,7 @@ Backend v0.1.0 is implemented under the accepted pilot defaults. It is ready for
 | Survival state machine and camp foraging | Implemented, including discard, capacity, starvation, horizon/death/action-limit boundaries |
 | Cooking, provenance, pairs, and eating-time Gaussian noise | Implemented, including same-species inputs and no third source portion |
 | English public observations and local FastAPI | Implemented; generated OpenAPI and usage examples supplied |
+| Button-based human playtest UI | Implemented at the service root; no LLM parsing or separate frontend build |
 | Durable journal, restart recovery, request idempotency, trusted export | Implemented and covered by failure/concurrency tests |
 | Team playtesting and balance calibration | Pending; researcher-oracle feasibility is not agent evaluation |
 | Minimal LLM harness and inherited notes | Not implemented |
@@ -16,7 +17,7 @@ Backend v0.1.0 is implemented under the accepted pilot defaults. It is ready for
 
 ## Immediate next step: local API playtesting
 
-Use the backend usage guide to start a service, create a seeded episode, and play through public actions. Collect feedback on English text, time pressure, repeated failure, ingredient/pair exposure, and storage size. Check that an untrained agent cannot read researcher data through its assigned tool boundary. Improve balance through versioned configuration changes rather than changing rules mid-chain.
+Use the human playtest guide to start the service and play through buttons at its root URL, or use the backend guide for direct API calls. Collect feedback on English text, time pressure, repeated failure, ingredient/pair exposure, and storage size. Check that an untrained agent cannot read researcher data through its assigned tool boundary. Improve balance through versioned configuration changes rather than changing rules mid-chain.
 
 The default config is accepted for implementation; it remains a pilot. No public release/tag or collaborator invitation is implied by completion of the backend.
 

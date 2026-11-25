@@ -6,7 +6,8 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .config import RunConfig
@@ -17,11 +18,20 @@ from .models import (
     ErrorResponse,
     Identity,
     Observation,
+    PlayRules,
     StepResult,
 )
 from .persistence import StorageError, WorldService
 from .rules import Catalogue
 from .simulator import GameError
+
+
+class PlayAssets(StaticFiles):
+    async def get_response(self, path, scope):
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = "no-cache"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
 
 
 def create_app(
@@ -96,6 +106,39 @@ def create_app(
         422: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
     }
+
+    web = Path(__file__).with_name("web")
+    app.mount("/play-assets", PlayAssets(directory=web), name="play-assets")
+
+    @app.get("/", include_in_schema=False)
+    def human_playtest():
+        return FileResponse(
+            web / "index.html",
+            headers={
+                "Cache-Control": "no-cache",
+                "X-Content-Type-Options": "nosniff",
+                "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'",
+            },
+        )
+
+    @app.get("/v1/play-rules", response_model=PlayRules, tags=["player"])
+    def public_play_rules(request: Request):
+        config = request.app.state.service.config
+        return PlayRules(
+            **{
+                key: getattr(config, key)
+                for key in (
+                    "horizon_minutes",
+                    "action_limit",
+                    "inventory_capacity",
+                    "gather_count",
+                    "gather_minutes",
+                    "inspect_minutes",
+                    "eat_minutes",
+                    "discard_minutes",
+                )
+            }
+        )
 
     @app.get("/health")
     def health():

@@ -36,12 +36,14 @@ The Python core is trusted researcher code: it exposes private state/snapshots. 
 
 ## HTTP routes
 
+- GET /: human browser client, with only bundled assets under /play-assets.
 - GET /health: readiness and backend version.
+- GET /v1/play-rules: public action budgets, horizon, and capacity only.
 - POST /v1/worlds: trusted creation with world_id, chain_id, episode_id, seed.
 - GET /v1/worlds/{world_id}: current public observation.
 - POST /v1/worlds/{world_id}/actions: request_id plus a strict action.
 
-No route exposes raw content, snapshots, logs, full action history, reset, notes, or configuration overrides. The API is a local service without tenant authentication; the future harness must restrict tools to the assigned world and withhold operator creation. It must not expose repository files or the data directory.
+No route exposes raw researcher content, snapshots, logs, full action history, reset, notes, or configuration overrides. The human UI assembles structured actions and does not interpret language. The API is a local service without tenant authentication; the future harness must restrict tools to the assigned world and withhold operator creation. It must not expose repository files or the data directory.
 
 ## RNG contract
 

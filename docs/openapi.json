@@ -3,9 +3,30 @@
   "info": {
     "title": "Dungeon Gourmet",
     "description": "Local simulation API. World creation is an operator operation; player tools should expose only observation and actions.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "paths": {
+    "/v1/play-rules": {
+      "get": {
+        "tags": [
+          "player"
+        ],
+        "summary": "Public Play Rules",
+        "operationId": "public_play_rules_v1_play_rules_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlayRules"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "summary": "Health",
@@ -556,6 +577,68 @@
           "inventory"
         ],
         "title": "Observation"
+      },
+      "PlayRules": {
+        "properties": {
+          "horizon_minutes": {
+            "type": "integer",
+            "title": "Horizon Minutes"
+          },
+          "action_limit": {
+            "type": "integer",
+            "title": "Action Limit"
+          },
+          "inventory_capacity": {
+            "type": "integer",
+            "title": "Inventory Capacity"
+          },
+          "gather_count": {
+            "type": "integer",
+            "title": "Gather Count"
+          },
+          "gather_minutes": {
+            "type": "integer",
+            "title": "Gather Minutes"
+          },
+          "inspect_minutes": {
+            "type": "integer",
+            "title": "Inspect Minutes"
+          },
+          "eat_minutes": {
+            "type": "integer",
+            "title": "Eat Minutes"
+          },
+          "discard_minutes": {
+            "type": "integer",
+            "title": "Discard Minutes"
+          },
+          "min_duration": {
+            "type": "integer",
+            "const": 1,
+            "title": "Min Duration",
+            "default": 1
+          },
+          "max_duration": {
+            "type": "integer",
+            "const": 30,
+            "title": "Max Duration",
+            "default": 30
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "horizon_minutes",
+          "action_limit",
+          "inventory_capacity",
+          "gather_count",
+          "gather_minutes",
+          "inspect_minutes",
+          "eat_minutes",
+          "discard_minutes"
+        ],
+        "title": "PlayRules",
+        "description": "Public action budgets only; no hidden health or ingredient parameters."
       },
       "Processing": {
         "properties": {

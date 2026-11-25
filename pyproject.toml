@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dungeon-gourmet"
-version = "0.1.0"
+version = "0.1.1"
 description = "A local, reproducible text-survival simulator for LLM experiments"
 requires-python = ">=3.11,<3.12"
 dependencies = [

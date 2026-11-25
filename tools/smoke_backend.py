@@ -69,6 +69,15 @@ def main():
         directory = Path(temporary) / "runs"
         process, base = start(directory, port)
         try:
+            for asset in (
+                "/",
+                "/play-assets/app.js",
+                "/play-assets/state.mjs",
+                "/play-assets/style.css",
+            ):
+                with urlopen(base + asset, timeout=3) as response:
+                    assert response.status == 200 and response.read()
+            assert request(base, "/v1/play-rules")["horizon_minutes"] == 600
             request(
                 base,
                 "/v1/worlds",

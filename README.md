@@ -4,7 +4,7 @@ A local text-survival backend for studying how LLM agents discover and preserve 
 
 ## Current status
 
-The Python simulation core, local FastAPI service, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The custom LLM harness, inherited notes, model calls, and formal experiments are not implemented.
+The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The custom LLM harness, inherited notes, model calls, and formal experiments are not implemented.
 
 The owner has accepted the first pilot configuration. Content remains labeled draft because numerical balance has not been established through agent playtesting. All project assets and agent/simulator I/O use English; owner-assistant planning can remain Chinese.
 
@@ -17,7 +17,7 @@ uv sync --extra test
 uv run dungeon-gourmet serve --port 8000 --data-dir runs
 ```
 
-The server binds only to 127.0.0.1 and uses one process. Open [interactive API documentation](http://127.0.0.1:8000/docs) after startup. Python is pinned in .python-version; uv.lock records dependencies. A standard Python 3.11 environment can instead use `python -m pip install -e '.[test]'` and `python -m dungeon_gourmet serve`.
+The server binds only to 127.0.0.1 and uses one process. Open the [playable camp](http://127.0.0.1:8000/) after startup, or [interactive API documentation](http://127.0.0.1:8000/docs) for debugging. The human UI needs no LLM or frontend build. Python is pinned in .python-version; uv.lock records dependencies. A standard Python 3.11 environment can instead use `python -m pip install -e '.[test]'` and `python -m dungeon_gourmet serve`.
 
 ```sh
 curl -X POST http://127.0.0.1:8000/v1/worlds -H 'Content-Type: application/json' \
@@ -34,6 +34,7 @@ World creation is a trusted operator operation. A future player harness should e
 uv run python tools/content.py validate
 uv run python tools/content.py render --check
 uv run pytest -q
+node --test tests/test_web.mjs
 uv run python tools/check_repository.py
 uv run python tools/smoke_backend.py
 ```
@@ -44,6 +45,7 @@ uv run python tools/smoke_backend.py
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Coding agent entry point; never a player prompt |
 | [Cross-harness onboarding](docs/09-coding-agent-onboarding.md) | Setup, implementation status, validation, and handoff |
+| [Human playtest](docs/13-human-playtest.md) | Browser controls, reload/retry behavior, and UI testing |
 | [Backend usage](docs/12-backend-usage.md) | Real API routes, examples, recovery, and trace export |
 | [Scope](docs/01-scope.md) | Research boundaries and confirmed game mechanics |
 | [Simulator specification](docs/02-simulator-spec.md) | Implemented state, settlement, and observations |

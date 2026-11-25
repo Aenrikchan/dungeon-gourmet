@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101e1b" />
+    <meta
+      name="description"
+      content="A small camp, unfamiliar ingredients, and a meal worth learning from. Play Dungeon Gourmet locally."
+    />
+    <title>Dungeon Gourmet — Camp</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23101e1b'/%3E%3Cpath d='M9 22h14M11 18a5 5 0 0 1 10 0M16 6v4M10 8l2 3M22 8l-2 3' stroke='%23ffb688' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/play-assets/style.css" />
+    <script type="module" src="/play-assets/app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <a class="wordmark" href="/" aria-label="Dungeon Gourmet camp">
+          <span class="brand-icon" aria-hidden="true"
+            ><svg viewBox="0 0 32 32">
+              <path
+                d="M6 24h20M8 20a8 8 0 0 1 16 0M16 4v5M8 7l3 4M24 7l-3 4"
+              /></svg
+          ></span>
+          <span
+            >Dungeon Gourmet<span class="brand-subtitle"
+              >A CAMP SURVIVAL EXPERIMENT</span
+            ></span
+          >
+        </a>
+        <div class="header-actions">
+          <span class="local-label">Human playtest</span>
+          <button id="new-game" class="button button-outline" disabled>
+            Start expedition
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <div class="intro-row">
+          <div>
+            <p class="eyebrow">AT THE EDGE OF THE UNKNOWN</p>
+            <h1>A small camp.<br /><em>Unfamiliar food.</em></h1>
+          </div>
+          <p class="intro-copy">
+            Gather what you can. Cook with care.<br />Stay alive until the
+            observation period ends.<br /><span>Health does not recover.</span>
+          </p>
+        </div>
+
+        <section class="status-strip" aria-label="Camp condition">
+          <div class="condition">
+            <span class="label">BODY</span>
+            <p id="health-description">Your expedition has not started.</p>
+          </div>
+          <div class="condition">
+            <span class="label">APPETITE</span>
+            <p id="hunger-description">Your first meal is waiting.</p>
+          </div>
+          <div class="clock">
+            <div class="clock-label">
+              <span class="label">TIME REMAINING</span
+              ><span id="remaining-time">— min</span>
+            </div>
+            <progress
+              id="time-progress"
+              max="600"
+              value="600"
+              aria-label="Game time remaining"
+            ></progress>
+            <p id="elapsed-time">Time moves only when you act.</p>
+          </div>
+        </section>
+
+        <div id="message" class="notice" role="alert" hidden>
+          <span id="message-text"></span
+          ><button id="retry" class="button button-small" hidden>
+            Retry last action
+          </button>
+        </div>
+        <section id="end-banner" class="end-banner" aria-live="polite" hidden>
+          <div>
+            <span class="label">EXPEDITION ENDED</span>
+            <h2 id="end-title"></h2>
+            <p id="end-copy"></p>
+          </div>
+          <button id="next-game" class="button button-primary">
+            New expedition
+          </button>
+        </section>
+
+        <div class="game-layout">
+          <section class="inventory-panel" aria-labelledby="inventory-heading">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">YOUR SUPPLIES</p>
+                <h2 id="inventory-heading">On the table</h2>
+              </div>
+              <div class="inventory-meta">
+                <span id="inventory-count" class="count-badge">0 / — slots</span
+                ><button id="clear-selection" class="text-button" disabled>
+                  Clear selection
+                </button>
+              </div>
+            </div>
+            <p id="selection-hint" class="selection-hint" aria-live="polite">
+              Select one item to inspect or eat, or up to two portions to cook.
+            </p>
+            <div id="inventory" class="inventory-grid">
+              <div class="empty-state">
+                <svg viewBox="0 0 120 90" aria-hidden="true">
+                  <path
+                    d="M20 43h80M28 44c0 24 12 32 32 32s32-8 32-32M45 32c-9-10 8-13 0-24M60 32c-9-10 8-13 0-24M75 32c-9-10 8-13 0-24"
+                  />
+                </svg>
+                <h3>Set out from camp</h3>
+                <p>Start an expedition, then gather your first ingredients.</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="workbench" aria-labelledby="workbench-heading">
+            <div class="fire-scene" aria-hidden="true">
+              <svg viewBox="0 0 280 115">
+                <path
+                  class="scene-mountain"
+                  d="M0 95L42 48l30 31 40-51 50 56 39-35 79 46"
+                />
+                <path
+                  class="scene-ground"
+                  d="M13 101h254M79 87l24-58h74l24 58M108 29h64M109 35h62"
+                />
+                <path
+                  class="scene-pot"
+                  d="M114 55h52l-7 24h-38zM110 53h60M112 52l-7-9M168 52l7-9"
+                />
+                <path
+                  class="scene-flame"
+                  d="M129 98c-11-11 5-13 3-22 13 10 0 10 8 16 1-12 10-10 7-18 21 19 1 33-18 24z"
+                />
+                <path class="scene-ground" d="M118 107l46-8M118 99l46 8" /></svg
+              ><span>THE CAMPFIRE IS READY</span>
+            </div>
+            <div class="workbench-body">
+              <p class="eyebrow">PREPARE A MEAL</p>
+              <h2 id="workbench-heading">At the fire</h2>
+              <p id="selected-summary" class="selected-summary">
+                No ingredients selected.
+              </p>
+              <div class="methods" role="group" aria-label="Cooking method">
+                <button
+                  class="method"
+                  data-operation="soak"
+                  aria-pressed="false"
+                >
+                  Soak</button
+                ><button
+                  class="method"
+                  data-operation="boil"
+                  aria-pressed="true"
+                >
+                  Boil</button
+                ><button
+                  class="method"
+                  data-operation="roast"
+                  aria-pressed="false"
+                >
+                  Roast
+                </button>
+              </div>
+              <label class="duration-label" for="duration"
+                >Duration <span>1–30 game minutes</span></label
+              >
+              <div class="duration-control">
+                <button id="decrease-duration" aria-label="Decrease duration">
+                  −</button
+                ><input
+                  id="duration"
+                  type="number"
+                  min="1"
+                  max="30"
+                  step="1"
+                  value="5"
+                  inputmode="numeric"
+                /><span>min</span
+                ><button id="increase-duration" aria-label="Increase duration">
+                  +
+                </button>
+              </div>
+              <button
+                id="cook"
+                class="button button-primary button-full"
+                disabled
+              >
+                Cook selected · 5 min
+              </button>
+              <div class="item-actions">
+                <button id="inspect" class="button button-outline" disabled>
+                  Inspect · 1 min</button
+                ><button id="eat" class="button button-light" disabled>
+                  Eat · 1 min
+                </button>
+              </div>
+              <button id="discard" class="text-button discard-button" disabled>
+                Discard selected · 1 min
+              </button>
+              <div class="divider"></div>
+              <button
+                id="gather"
+                class="button button-gather button-full"
+                disabled
+              >
+                Gather supplies · 10 min</button
+              ><button
+                id="wait"
+                class="button button-quiet button-full"
+                disabled
+              >
+                Wait at camp · 5 min
+              </button>
+              <p id="action-hint" class="action-hint">
+                Foraging brings back two random ingredients.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <section class="events-panel" aria-labelledby="events-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WHAT HAPPENED</p>
+              <h2 id="events-heading">Around the camp</h2>
+            </div>
+            <span
+              id="activity"
+              class="activity"
+              role="status"
+              aria-live="polite"
+              >Connecting to camp…</span
+            >
+          </div>
+          <ol id="events" class="event-list">
+            <li class="event-placeholder">
+              Your actions and their consequences will appear here.
+            </li>
+          </ol>
+        </section>
+        <footer>
+          <p>Observe, experiment, and learn from what happens.</p>
+          <details>
+            <summary>Expedition settings</summary>
+            <label for="seed">Seed for the next expedition</label
+            ><input
+              id="seed"
+              type="number"
+              min="0"
+              max="4294967295"
+              step="1"
+              value="42"
+            />
+            <p>
+              Reloading returns to your current camp. Recent messages stay on
+              this page only.
+            </p>
+            <span id="world-label"></span>
+          </details>
+        </footer>
+      </main>
+      <noscript
+        ><p class="notice">
+          Enable JavaScript to play. No LLM or external service is required.
+        </p></noscript
+      >
+    </div>
+  </body>
+</html>

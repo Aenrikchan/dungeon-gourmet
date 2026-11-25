@@ -1,6 +1,6 @@
 # Backend usage and API examples
 
-Backend v0.1.0 runs locally without a model API or external database. All player-facing content is English. This guide is for teammates and coding agents; experimental players receive only the assigned action/observation tools and approved public instructions.
+Backend package v0.1.1 (simulation engine 0.1.0) runs locally without a model API or external database. All player-facing content is English. This guide is for teammates and coding agents; experimental players receive only the assigned action/observation tools and approved public instructions.
 
 ## Install and start
 
@@ -15,7 +15,7 @@ The server listens on 127.0.0.1, with one worker and an exclusive data-directory
 
 The default state directory is runs/ relative to the startup working directory. It is ignored by Git and contains hidden researcher data. Do not mount it inside a player workspace. The CLI --data-dir is preferred; when launching uvicorn directly, DG_DATA_DIR is also recognized. Running multiple workers against one directory is unsupported and blocked by the ownership lock.
 
-Interactive documentation is available at http://127.0.0.1:8000/docs; a static generated [OpenAPI file](openapi.json) is committed for clients. No server is automatically left running after tests.
+The button-based human UI is available at http://127.0.0.1:8000/ (see the [playtest guide](13-human-playtest.md)). It requires no LLM parsing. Interactive API documentation is available at http://127.0.0.1:8000/docs; a static generated [OpenAPI file](openapi.json) is committed for clients. No server is automatically left running after tests.
 
 ## Create an episode
 
@@ -36,7 +36,7 @@ Creation returns the opening public observation, with one Trail Wafer. Repeating
 {"request_id":"gather-1","action":{"type":"gather"}}
 ```
 
-Send this to POST /v1/worlds/demo/actions. The result contains request_id, action_duration, English events, and the updated observation. Reuse the exact body and request ID if transport fails; a successful request is committed at most once.
+Send this to POST /v1/worlds/demo/actions. The result contains request_id, action_duration, English events, and the updated observation. GET /v1/play-rules returns the public time/capacity/action budgets used by the human UI without hidden health or ingredient parameters. Reuse the exact body and request ID if transport fails; a successful request is committed at most once.
 
 Other action bodies:
 
