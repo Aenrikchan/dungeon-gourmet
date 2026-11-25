@@ -4,7 +4,7 @@ Content standardization is complete: canonical JSON, JSON Schema, package/bundle
 
 ## 0. Review and freeze the first ruleset
 
-Review the 20-ingredient draft and pair rules. Decide gathering balance, global survival numbers, symptom intervals, same-species pairing, rounding, field correlation, and timing boundaries. Separate approved mechanics from candidate content. Begin integration with a small representative subset, then enable all 20.
+Review the 20-ingredient draft and pair rules. Use the confirmed gathering/inventory baseline; decide global survival numbers, symptom intervals, same-species pairing, rounding, field correlation, and timing boundaries. Separate approved mechanics from candidate content. Begin integration with a small representative subset, then enable all 20.
 
 Acceptance: every action and rule has hand-computable examples; no outcome requires an LLM judgment; unresolved choices are not silently implemented as facts.
 
@@ -16,7 +16,7 @@ Acceptance: install/import in a clean environment; reject missing fields, invali
 
 ## 2. Build the survival state machine
 
-Implement reset, inspect, gather, eat, wait, inventory, hunger, irreversible health damage, clock, and terminal states. Use a simple control ingredient first. Unlimited water/fuel require no balances or collection actions.
+Implement reset, inspect, gather, eat, wait, discard, inventory, hunger, irreversible health damage, clock, and terminal states. Use a simple control ingredient first. Unlimited water/fuel require no balances or collection actions.
 
 Acceptance: a scripted path reaches the horizon; death, action limits, invalid requests, and capacity boundaries are reproducible. Timing matches the reviewed settlement convention.
 

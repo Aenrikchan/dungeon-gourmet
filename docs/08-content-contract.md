@@ -1,6 +1,6 @@
 # Content format and loading contract
 
-Schema version: 1.0.0. Content version: 0.2.0 (draft). This is a data/authoring contract, not a running simulator. All documents, names, cues, and tool I/O use English.
+Schema version: 1.0.0. Content version: 0.2.1 (draft). This is a data/authoring contract, not a running simulator. All documents, names, cues, and tool I/O use English.
 
 ## Canonical assets
 

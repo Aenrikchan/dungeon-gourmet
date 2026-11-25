@@ -11,10 +11,13 @@ Remain alive until the observation period ends. You live at a camp and can forag
 | Action | Purpose |
 | --- | --- |
 | inspect | Examine an inventory item and its observable condition. |
-| gather | Spend game time foraging and return with a fixed quantity of randomly selected supplies. You cannot request a particular ingredient. |
+| gather | Spend 10 game minutes and return with two randomly selected wild ingredients. You need two free inventory slots and cannot request a particular ingredient. |
 | cook | Soak, boil, or roast one or two whole portions for a specified duration. Inputs are replaced by one resulting item. |
 | eat | Consume one complete inventory item. |
 | wait | Let a specified amount of game time pass. |
+| discard | Spend one game minute to discard an entire item. |
+
+You start with one Trail Wafer and have 12 inventory slots. Each raw portion or cooked item occupies one slot. Food does not spoil.
 
 A dish made from two source portions can be processed again, but cannot receive more ingredients. A single processed portion can still be combined with another single portion. You must use distinct item instances.
 

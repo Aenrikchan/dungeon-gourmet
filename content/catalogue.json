@@ -2,7 +2,7 @@
   "$schema": "../schemas/content.schema.json",
   "kind": "catalogue",
   "schema_version": "1.0.0",
-  "content_version": "0.2.0",
+  "content_version": "0.2.1",
   "status": "draft",
   "language": "en",
   "semantics": {
@@ -31,7 +31,6 @@
     "language": "en"
   },
   "open_decisions": [
-    "Gathering pool, weights, quantity, and time cost",
     "Same-species pairing",
     "Final balance values and survival budgets",
     "Nutrition/damage correlation within a component",

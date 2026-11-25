@@ -33,17 +33,18 @@ This English register consolidates decisions from the project-owner discussion. 
 | Language | All project documents and agent/simulator interactions, including names/descriptions, use English. Owner-assistant planning remains Chinese. |
 | Content request | Author 20 ingredient designs; pair rules remain explicit and limited to two components. |
 | Content standard | Canonical machine-readable JSON plus strict schema, semantic validation, and generated reading views. |
+| 7.1 | Gathering/inventory baseline accepted: 10 minutes for two independent uniform draws with replacement from 19 wild ingredients, excluding Trail Wafer; start with one Trail Wafer; 12 item slots; reject over-capacity trips without time/RNG use; discard one item for one minute; no spoilage. |
 | Handoff request | Review documents/assets for consistency and readability; provide a cross-harness coding agent entry point. |
 
 ## Draft content and implementation proposals
 
 The 20 ingredients and 10 pair recipes in the catalogue are newly authored proposals. Their thresholds, sensory mappings, flags, and effect distributions are not experimentally validated. Shared rule conventions make the draft reviewable but still need review before implementation.
 
-Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11+, Pydantic, pytest, HTTPX, and JSON snapshots remain proposed gameplay choices. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. The earlier 100 health/60 satiety/12 inventory/120 time/60 actions defaults remain provisional.
+Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11+, Pydantic, pytest, HTTPX, and JSON snapshots remain proposed gameplay choices. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. Inventory capacity 12 and one initial Trail Wafer are confirmed pilot defaults. Health/satiety values, horizon, and action cap still need final selection.
 
 ## Open decisions
 
-- Gathering quantity/time/pool/weights, replacement policy, initial supplies, inventory capacity, full-inventory behavior, and disposal.
+- Final survival calibration and runtime integration of the confirmed gathering/inventory baseline; no need to reconfirm its mechanics.
 - Same-species pairing and final catalogue thresholds, parameters, and sensory wording. Description dispatch is now specified by the draft content contract.
 - Health/hunger intervals, hunger rate, horizon, action cap, horizon overshoot, float/rounding policy, and within-component N/D correlation.
 - English word counter, overlength note handling, note-stage budget, whether horizon/action-limit endings allow notes, and handling of all prior notes exceeding context capacity.

@@ -32,6 +32,7 @@ All project documentation, ingredient names, descriptions, tool schemas, prompts
 | [Implementation plan](docs/05-implementation-plan.md) | Team: ordered milestones and acceptance criteria |
 | [Team handoff](docs/06-team-handoff.md) | Contributors: review and distribution workflow |
 | [Decisions](docs/07-decisions.md) | Team: confirmed choices and unresolved questions |
+| [Backend readiness](docs/11-backend-readiness.md) | Team: remaining blocking choices and recommended defaults |
 | [Consistency review](docs/10-consistency-review.md) | Team: completed review, corrections, validation, and remaining limits |
 | [Player reference](docs/player-reference.md) | Future agents: English task/tool reference without rule answers |
 

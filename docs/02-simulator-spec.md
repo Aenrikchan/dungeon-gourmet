@@ -12,7 +12,7 @@ Status: confirmed behavior plus explicitly marked draft defaults. Content valida
 | Component | Ingredient ID, source ID, persistent flags, operation history, pair-effect flags |
 | Episode | Chain ID, episode ID, seeds, counters, public and internal events |
 
-Draft defaults inherited from early planning: health 100, satiety 60, satiety ceiling 100, inventory capacity 12, horizon 120, and action guard 60. These are not frozen or tested. In particular, long cooking costs may require a longer horizon or a lower hunger rate.
+Confirmed inventory baseline: capacity 12 item slots and one initial Trail Wafer. A raw portion or a cooked item occupies one slot. Draft survival values remain health 100, satiety 60, satiety ceiling 100, horizon 120, and action guard 60; these survival values are not frozen or tested. Updated candidate defaults are listed in the backend readiness checklist.
 
 Water and fuel have no consumable balances. Tools are assumed available. An item is indivisible; eating consumes the entire item. Cooking removes input items and creates one new item while retaining their component provenance.
 
@@ -21,14 +21,15 @@ Water and fuel have no consumable balances. Tools are assumed available. An item
 | Action | Input and validation | Game cost | Result |
 | --- | --- | --- | --- |
 | inspect | One accessible inventory instance ID | Draft: 1 | Sensory description and observable processing state |
-| gather | No requested ingredient/category | Open | Return a fixed number of randomly selected portions to camp |
+| gather | No requested ingredient/category; at least two free inventory slots | 10 | Draw two independent portions uniformly from the 19 wild ingredients, with replacement |
+| discard | One inventory item ID | 1 | Remove the entire item |
 | cook | One or two distinct item IDs; soak/boil/roast; integer duration | Requested duration; draft allowed range 1–30 | Consume inputs, update component states, apply pair rules, create one item |
 | eat | One inventory item ID | Draft: 1 | Sample and apply nutrition/damage, then consume the item |
 | wait | Integer duration | Requested duration; draft range 1–30 | Advance time only |
 
 Reject unknown fields, invalid types, duplicate instance IDs, inaccessible items, invalid durations, capacity violations, and actions after termination. A rejected request changes no world state, counters, IDs, or RNG states. Harness call budgets still account for rejected requests.
 
-Gather quantity, weights, with/without-replacement sampling, capacity behavior, and cost are unresolved. The content catalogue does not automatically select all 20 ingredients for every run.
+Confirmed gathering baseline: two portions per trip, ten minutes, independent uniform draws with replacement from all ingredients except Trail Wafer. Trail Wafer is initial food only. If fewer than two inventory slots are free, reject the trip before consuming time or RNG. Food does not spoil or passively change state. Discarding one item takes one minute. These balance values are configurable pilot defaults, not empirical results.
 
 ## Source portion limit
 

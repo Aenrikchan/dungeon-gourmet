@@ -8,11 +8,11 @@ The core study is single-agent. Multi-agent discussion is a later extension. Mod
 
 ## Confirmed simulator scope
 
-The agent lives at one camp and forages through a single action that leaves and returns without simulating routes. Each trip produces a fixed number of randomly selected portions; the agent cannot request a species or category. Quantity, cost, pool, and weights remain open.
+The agent lives at one camp and forages through a single action that leaves and returns without simulating routes. Each trip produces a fixed number of randomly selected portions; the agent cannot request a species or category. Each trip costs ten minutes and yields two independent uniform draws with replacement from the 19 wild ingredients; Trail Wafer is initial food only.
 
 The objective is to survive a fixed experimental horizon while maintaining health. There is no escape objective or prescribed recipe. Health never recovers. Hunger and harmful food can cause permanent damage within an episode. Water and fuel are unlimited; cooking costs game time only.
 
-Actions are inspect, gather, cook, eat, and wait. Cooking uses soak, boil, or roast. One or two whole portions are consumed to produce one item. A two-portion dish can be processed again but cannot receive more ingredients. Explicit pair handlers support effects such as targeted neutralization; there is no general chemistry engine.
+Actions are inspect, gather, cook, eat, wait, and discard. Inventory holds 12 items, starts with one Trail Wafer, and food does not spoil. Cooking uses soak, boil, or roast. One or two whole portions are consumed to produce one item. A two-portion dish can be processed again but cannot receive more ingredients. Explicit pair handlers support effects such as targeted neutralization; there is no general chemistry engine.
 
 ## Observations and language
 
