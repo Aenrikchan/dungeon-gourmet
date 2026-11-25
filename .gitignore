@@ -1,0 +1,25 @@
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+# Generated local artifacts
+runs/
+checkpoints/
+local_data/
+*.log
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
