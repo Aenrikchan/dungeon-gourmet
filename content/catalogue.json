@@ -1,8 +1,8 @@
 {
   "$schema": "../schemas/content.schema.json",
   "kind": "catalogue",
-  "schema_version": "1.0.0",
-  "content_version": "0.2.1",
+  "schema_version": "1.1.0",
+  "content_version": "0.3.0",
   "status": "draft",
   "language": "en",
   "semantics": {
@@ -28,15 +28,11 @@
     "zero_std": "return_mean_without_draw",
     "public_description": "highest_priority_state_else_last_operation_else_raw",
     "pair_event": "on_each_matching_operation",
-    "language": "en"
+    "language": "en",
+    "within_component_sampling": "independent",
+    "numeric_precision": "float64_no_rounding"
   },
-  "open_decisions": [
-    "Same-species pairing",
-    "Final balance values and survival budgets",
-    "Nutrition/damage correlation within a component",
-    "Float/rounding policy",
-    "Public health/hunger intervals"
-  ],
+  "open_decisions": [],
   "ingredients": [
     "ingredients/trail_wafer.json",
     "ingredients/mistcap.json",

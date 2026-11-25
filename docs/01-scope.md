@@ -4,7 +4,7 @@
 
 Study whether an agent records experiences, turns them into reusable knowledge, and relies on that knowledge in later decisions. Survival alone is not proof of learning. Hidden numerical rules provide researcher ground truth; prediction tests and memory interventions belong to the later experimental harness.
 
-The core study is single-agent. Multi-agent discussion is a later extension. Model weights remain fixed.
+The backend implements the simulation environment; the custom harness and formal study remain pending. The core study is single-agent. Multi-agent discussion is a later extension. Model weights remain fixed.
 
 ## Confirmed simulator scope
 
@@ -20,7 +20,7 @@ Health, hunger, symptoms, and changes are communicated through deterministic Eng
 
 ## Content scope
 
-The draft catalogue contains 20 fictional ingredients and 10 explicit pair interactions. Their values, durations, and sensory mappings are proposed content, not validated balance or implemented gameplay. JSON content, schema validation/loading, and catalogue rendering exist; the runtime transition engine does not. Pilot a small subset first, then enable the full catalogue. No real-world food advice is implied.
+The draft catalogue contains 20 fictional ingredients and 10 explicit pair interactions. Their values, durations, and sensory mappings are proposed content, not validated balance or implemented gameplay. JSON content, schema validation/loading, and catalogue rendering exist; the runtime transition engine and local API are also implemented. Pilot a small subset first, then enable the full catalogue. No real-world food advice is implied.
 
 ## Harness and inheritance
 

@@ -1,0 +1,695 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dungeon Gourmet",
+    "description": "Local simulation API. World creation is an operator operation; player tools should expose only observation and actions.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/worlds": {
+      "post": {
+        "tags": [
+          "operator"
+        ],
+        "summary": "Create World",
+        "operationId": "create_world_v1_worlds_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWorld"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/worlds/{world_id}": {
+      "get": {
+        "tags": [
+          "player"
+        ],
+        "summary": "Observe World",
+        "operationId": "observe_world_v1_worlds__world_id__get",
+        "parameters": [
+          {
+            "name": "world_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+              "title": "World Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Observation"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/v1/worlds/{world_id}/actions": {
+      "post": {
+        "tags": [
+          "player"
+        ],
+        "summary": "Act",
+        "operationId": "act_v1_worlds__world_id__actions_post",
+        "parameters": [
+          {
+            "name": "world_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+              "title": "World Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StepResult"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionRequest": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Request Id"
+          },
+          "action": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Gather"
+              },
+              {
+                "$ref": "#/components/schemas/Inspect"
+              },
+              {
+                "$ref": "#/components/schemas/Eat"
+              },
+              {
+                "$ref": "#/components/schemas/Discard"
+              },
+              {
+                "$ref": "#/components/schemas/Wait"
+              },
+              {
+                "$ref": "#/components/schemas/Cook"
+              }
+            ],
+            "title": "Action",
+            "discriminator": {
+              "propertyName": "type",
+              "mapping": {
+                "cook": "#/components/schemas/Cook",
+                "discard": "#/components/schemas/Discard",
+                "eat": "#/components/schemas/Eat",
+                "gather": "#/components/schemas/Gather",
+                "inspect": "#/components/schemas/Inspect",
+                "wait": "#/components/schemas/Wait"
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "action"
+        ],
+        "title": "ActionRequest"
+      },
+      "Cook": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "cook",
+            "title": "Type"
+          },
+          "item_ids": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$"
+            },
+            "type": "array",
+            "maxItems": 2,
+            "minItems": 1,
+            "title": "Item Ids"
+          },
+          "operation": {
+            "type": "string",
+            "enum": [
+              "soak",
+              "boil",
+              "roast"
+            ],
+            "title": "Operation"
+          },
+          "duration": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Duration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "item_ids",
+          "operation",
+          "duration"
+        ],
+        "title": "Cook"
+      },
+      "CreateWorld": {
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "World Id"
+          },
+          "chain_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Chain Id"
+          },
+          "episode_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Episode Id"
+          },
+          "seed": {
+            "type": "integer",
+            "maximum": 9.223372036854776e+18,
+            "minimum": 0.0,
+            "title": "Seed"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "chain_id",
+          "episode_id",
+          "seed"
+        ],
+        "title": "CreateWorld"
+      },
+      "Discard": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "discard",
+            "title": "Type"
+          },
+          "item_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Item Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "item_id"
+        ],
+        "title": "Discard"
+      },
+      "Eat": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "eat",
+            "title": "Type"
+          },
+          "item_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Item Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "item_id"
+        ],
+        "title": "Eat"
+      },
+      "ErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorBody"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorBody"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Gather": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "gather",
+            "title": "Type"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "title": "Gather"
+      },
+      "Inspect": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "inspect",
+            "title": "Type"
+          },
+          "item_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$",
+            "title": "Item Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "item_id"
+        ],
+        "title": "Inspect"
+      },
+      "Observation": {
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "chain_id": {
+            "type": "string",
+            "title": "Chain Id"
+          },
+          "episode_id": {
+            "type": "string",
+            "title": "Episode Id"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "dead",
+              "horizon_reached",
+              "action_limit"
+            ],
+            "title": "Status"
+          },
+          "elapsed_minutes": {
+            "type": "integer",
+            "title": "Elapsed Minutes"
+          },
+          "remaining_minutes": {
+            "type": "integer",
+            "title": "Remaining Minutes"
+          },
+          "successful_actions": {
+            "type": "integer",
+            "title": "Successful Actions"
+          },
+          "health_description": {
+            "type": "string",
+            "title": "Health Description"
+          },
+          "hunger_description": {
+            "type": "string",
+            "title": "Hunger Description"
+          },
+          "inventory": {
+            "items": {
+              "$ref": "#/components/schemas/PublicItem"
+            },
+            "type": "array",
+            "title": "Inventory"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "chain_id",
+          "episode_id",
+          "status",
+          "elapsed_minutes",
+          "remaining_minutes",
+          "successful_actions",
+          "health_description",
+          "hunger_description",
+          "inventory"
+        ],
+        "title": "Observation"
+      },
+      "Processing": {
+        "properties": {
+          "operation": {
+            "type": "string",
+            "enum": [
+              "soak",
+              "boil",
+              "roast"
+            ],
+            "title": "Operation"
+          },
+          "duration": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Duration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "operation",
+          "duration"
+        ],
+        "title": "Processing"
+      },
+      "PublicComponent": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "processing_history": {
+            "items": {
+              "$ref": "#/components/schemas/Processing"
+            },
+            "type": "array",
+            "title": "Processing History"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "name",
+          "description",
+          "processing_history"
+        ],
+        "title": "PublicComponent"
+      },
+      "PublicItem": {
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "title": "Item Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "components": {
+            "items": {
+              "$ref": "#/components/schemas/PublicComponent"
+            },
+            "type": "array",
+            "title": "Components"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "item_id",
+          "name",
+          "components"
+        ],
+        "title": "PublicItem"
+      },
+      "StepResult": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "action_duration": {
+            "type": "integer",
+            "title": "Action Duration"
+          },
+          "events": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Events"
+          },
+          "observation": {
+            "$ref": "#/components/schemas/Observation"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "action_duration",
+          "events",
+          "observation"
+        ],
+        "title": "StepResult"
+      },
+      "Wait": {
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "wait",
+            "title": "Type"
+          },
+          "duration": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Duration"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "type",
+          "duration"
+        ],
+        "title": "Wait"
+      }
+    }
+  }
+}

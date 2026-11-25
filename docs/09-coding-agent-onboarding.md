@@ -20,17 +20,19 @@ Replace the bracketed task with a concrete assignment. The opener supplies a rea
 | content/catalogue.json | Canonical ordered manifest, versions, semantics, open content decisions |
 | content/ingredients/*.json | 20 canonical draft ingredient records |
 | content/interactions/*.json | 10 canonical draft explicit pair rules |
-| schemas/content.schema.json | Strict format version 1.0.0, JSON Schema 2020-12 |
-| tools/content.py | Validated package/bundle loading, documentation rendering, bundle export |
+| schemas/content.schema.json | Strict format version 1.1.0, JSON Schema 2020-12 |
+| configs/default.json / schemas/run-config.schema.json | Accepted pilot run profile and strict run schema |
+| src/dungeon_gourmet/content.py / tools/content.py | Shared validated loading/rendering/export library and compatibility CLI |
 | tests/test_content.py | Structural and semantic rejection/roundtrip checks |
 | tools/check_repository.py | Document links, language lint, generated parity, and basic boundary checks |
 | docs/03-ingredients-and-rules.md | Generated human reading view; not a second source |
 | docs/player-reference.md | Draft public reference without recipe answers |
-| Gameplay simulator / FastAPI / experimental harness | Not implemented |
+| Gameplay simulator / FastAPI / persistence | Implemented; see docs/12-backend-usage.md |
+| Experimental LLM harness / inherited notes | Not implemented |
 
 ## Setup and commands
 
-Use WSL/Linux, macOS, or Windows with a Python environment. Content tools support Python 3.10+ and pin their only direct dependency in requirements-content.txt. The future simulator baseline is proposed as 3.11+.
+Use WSL/Linux, macOS, or Windows with a Python environment. Content tools support Python 3.10+ and pin their only direct dependency in requirements-content.txt. The backend uses pinned Python 3.11; install the complete environment with uv sync --extra test.
 
 ```sh
 git clone https://github.com/Aenrikchan/dungeon-gourmet.git
@@ -43,15 +45,15 @@ python3 -m venv .venv
 .venv/bin/python tools/check_repository.py
 ```
 
-Windows uses .venv/Scripts/python.exe instead. No service startup command exists yet. Do not invent a working uvicorn entry point. Docker, SQLite, and provider-specific agent packages are not prerequisites.
+Windows uses .venv/Scripts/python.exe instead. For the full backend, use uv sync --extra test and uv run dungeon-gourmet serve --port 8000 --data-dir runs. uv run pytest -q runs all tests; the unittest command above is only the content subset. Docker, SQLite, and provider-specific agent packages are not prerequisites.
 
 ## Common tasks
 
 For a new ingredient, follow the content contract's checklist. Add a JSON file and manifest entry; use an existing flag-based rule pattern where possible. Generate the reading view and run checks. Extending the allowed effect language requires a schema/semantics review, not a new sentence in research_notes.
 
-For a simulator task, first read the simulator specification, interfaces, and implementation plan. Use the validated catalogue as researcher data; keep world configuration and runtime state separate. Implement the smallest requested milestone with meaningful behavior checks. Draft hunger, timing, inventory, and sampling policies still need review before freezing.
+For a simulator task, first read the simulator specification, interfaces, and implementation plan. Use the validated catalogue as researcher data; keep world configuration and runtime state separate. Implement the smallest requested milestone with meaningful behavior checks. The accepted hunger, timing, inventory, and sampling policies are implemented; empirical balance remains a playtest question.
 
-For an API consumer, build an ignored bundle with tools/content.py bundle. Use load_bundle for structural and semantic validation at startup. Do not parse Markdown or return complete hidden records to a player. The content tool can be imported without invoking its CLI.
+For an API consumer, build an ignored bundle with tools/content.py bundle. Use load_bundle for structural and semantic validation at startup. Do not parse Markdown or return complete hidden records to a player. The shared dungeon_gourmet.content library can be imported without invoking a CLI. See backend usage for real routes and the local server.
 
 ## Development agent versus experimental agent
 

@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "StartingFood": {
+      "additionalProperties": false,
+      "properties": {
+        "ingredient_id": {
+          "title": "Ingredient Id",
+          "type": "string"
+        },
+        "count": {
+          "minimum": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ingredient_id",
+        "count"
+      ],
+      "title": "StartingFood",
+      "type": "object"
+    },
+    "TextBands": {
+      "additionalProperties": false,
+      "properties": {
+        "thresholds": {
+          "items": {
+            "type": "number"
+          },
+          "maxItems": 3,
+          "minItems": 3,
+          "title": "Thresholds",
+          "type": "array"
+        },
+        "descriptions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 4,
+          "title": "Descriptions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "thresholds",
+        "descriptions"
+      ],
+      "title": "TextBands",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "config_version": {
+      "const": "1.0.0",
+      "title": "Config Version",
+      "type": "string"
+    },
+    "profile": {
+      "title": "Profile",
+      "type": "string"
+    },
+    "initial_health": {
+      "exclusiveMinimum": 0,
+      "title": "Initial Health",
+      "type": "number"
+    },
+    "initial_satiety": {
+      "minimum": 0,
+      "title": "Initial Satiety",
+      "type": "number"
+    },
+    "satiety_cap": {
+      "exclusiveMinimum": 0,
+      "title": "Satiety Cap",
+      "type": "number"
+    },
+    "hunger_per_minute": {
+      "exclusiveMinimum": 0,
+      "title": "Hunger Per Minute",
+      "type": "number"
+    },
+    "starvation_damage_per_minute": {
+      "minimum": 0,
+      "title": "Starvation Damage Per Minute",
+      "type": "number"
+    },
+    "horizon_minutes": {
+      "minimum": 1,
+      "title": "Horizon Minutes",
+      "type": "integer"
+    },
+    "action_limit": {
+      "minimum": 1,
+      "title": "Action Limit",
+      "type": "integer"
+    },
+    "inventory_capacity": {
+      "minimum": 1,
+      "title": "Inventory Capacity",
+      "type": "integer"
+    },
+    "gather_minutes": {
+      "minimum": 1,
+      "title": "Gather Minutes",
+      "type": "integer"
+    },
+    "gather_count": {
+      "minimum": 1,
+      "title": "Gather Count",
+      "type": "integer"
+    },
+    "inspect_minutes": {
+      "minimum": 1,
+      "title": "Inspect Minutes",
+      "type": "integer"
+    },
+    "eat_minutes": {
+      "minimum": 1,
+      "title": "Eat Minutes",
+      "type": "integer"
+    },
+    "discard_minutes": {
+      "minimum": 1,
+      "title": "Discard Minutes",
+      "type": "integer"
+    },
+    "gather_exclusions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Gather Exclusions",
+      "type": "array"
+    },
+    "starting_food": {
+      "items": {
+        "$ref": "#/$defs/StartingFood"
+      },
+      "title": "Starting Food",
+      "type": "array"
+    },
+    "health_bands": {
+      "$ref": "#/$defs/TextBands"
+    },
+    "hunger_bands": {
+      "$ref": "#/$defs/TextBands"
+    }
+  },
+  "required": [
+    "config_version",
+    "profile",
+    "initial_health",
+    "initial_satiety",
+    "satiety_cap",
+    "hunger_per_minute",
+    "starvation_damage_per_minute",
+    "horizon_minutes",
+    "action_limit",
+    "inventory_capacity",
+    "gather_minutes",
+    "gather_count",
+    "inspect_minutes",
+    "eat_minutes",
+    "discard_minutes",
+    "gather_exclusions",
+    "starting_food",
+    "health_bands",
+    "hunger_bands"
+  ],
+  "title": "RunConfig",
+  "type": "object"
+}

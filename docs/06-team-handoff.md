@@ -2,7 +2,7 @@
 
 ## Current handoff
 
-This repository contains specifications and working content tooling, not a playable simulator. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Gameplay installation and packaging are not yet selected; content-tool setup is documented in the onboarding guide.
+This repository contains a playable local simulator backend plus content tooling, specifications, and tests. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Backend installation uses the pinned uv/Python environment or a Python 3.11 package install; see the backend usage and onboarding guides.
 
 The repository is private. No collaborators have been invited and no messages or release announcements have been sent. A public license has not been selected.
 

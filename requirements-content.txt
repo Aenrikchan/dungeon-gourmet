@@ -1,2 +1,2 @@
-# Content validation/rendering only; gameplay dependencies are not selected yet.
+# Content-only authoring dependency; backend pins live in pyproject.toml and uv.lock.
 jsonschema==4.23.0

@@ -1,6 +1,6 @@
 # Content format and loading contract
 
-Schema version: 1.0.0. Content version: 0.2.1 (draft). This is a data/authoring contract, not a running simulator. All documents, names, cues, and tool I/O use English.
+Schema version: 1.1.0. Content version: 0.3.0 (draft pilot). This is the data/authoring contract used by the implemented simulator. All documents, names, cues, and tool I/O use English.
 
 ## Canonical assets
 
@@ -9,7 +9,8 @@ content/catalogue.json             Version, semantics, open decisions, ordered f
 content/ingredients/<id>.json      One ingredient per file
 content/interactions/<id>.json     One explicit unordered pair rule per file
 schemas/content.schema.json       JSON Schema Draft 2020-12
-tools/content.py                  Validate, render, bundle, and validated loading
+src/dungeon_gourmet/content.py    Shared validation/loading/rendering library
+tools/content.py                  Compatibility authoring CLI
 docs/03-ingredients-and-rules.md   Generated reading view; never edit by hand
 ```
 
@@ -53,23 +54,23 @@ The manifest's semantics object fixes these choices explicitly:
 2. Union all matching set_flags results into the persistent state simultaneously. Array order cannot make a new flag satisfy another rule in the same operation. There are no clear_flags operations in flags_v1.
 3. Select the highest-priority matching effect_case, or raw_effects if no case matches. Higher numbers win; ties are rejected. Derive parameters from persistent state rather than applying arithmetic bonuses repeatedly.
 4. Apply a matching pair after both source components have been processed. Latch base-hazard clearance on the target source component. If its currently selected damage_source is base, override damage to mean=0/std=0. A processing-source hazard takes precedence and survives clearance; nutrition and the helper's effects remain unchanged.
-5. On successful eating, draw component outcomes independently, clip each draw at zero, then sum nutrition and damage separately. Cooking/inspection do not sample effects. Within-component nutrition/damage correlation and rounding remain unresolved global settings, not secretly encoded by this contract.
+5. On successful eating, draw component outcomes independently, clip each draw at zero, then sum nutrition and damage separately. Cooking/inspection do not sample effects. Nutrition/damage are independent within and across components. Values remain floating point without rounding; these choices are explicit in schema 1.1.0 semantics.
 
-Persistent clearance is tracked by the eventual engine separately from ingredient flags; a new component starts uncleared. Reprocessing never removes provenance. For example, Cinderseed may be cleared and later develop a roasting hazard; that new processing-source distribution is not removed by the stored base clearance.
+Persistent clearance is tracked by the engine separately from ingredient flags; a new component starts uncleared. Reprocessing never removes provenance. For example, Cinderseed may be cleared and later develop a roasting hazard; that new processing-source distribution is not removed by the stored base clearance.
 
 ## Pair structure
 
-An interaction lists exactly two distinct ingredient IDs, a current-operation trigger, an effect list, an English public event, and research notes. The current effect allowlist contains only neutralize_base_damage with a target_ingredient. The target must be a participant with a declared raw base hazard. There is one rule per unordered pair in schema 1.0.0; add new effect types through an explicit contract change, not free text.
+An interaction lists exactly two distinct ingredient IDs, a current-operation trigger, an effect list, an English public event, and research notes. The current effect allowlist contains only neutralize_base_damage with a target_ingredient. The target must be a participant with a declared raw base hazard. There is one rule per unordered pair in schema 1.1.0; add new effect types through an explicit contract change, not free text.
 
 Example: [p01](../content/interactions/p01.json). Pair matching ignores input order. Both ingredients must be in the same dish during the triggering operation; separate previous processing is insufficient. The public event is emitted on each qualifying operation, but repeated matches only retain the same clearance flag and never subtract more damage.
 
-The two-source-portion game constraint remains separate from the two distinct identities used in interaction definitions. Whether a dish can initially contain two portions of the same species is still open; this contract does not resolve it by accident.
+The two-source-portion game constraint remains separate from the two distinct identities used in interaction definitions. A dish can initially contain two distinct portions of the same species, with normal additive effects and no implicit pair bonus.
 
 ## Deterministic public descriptions
 
 Select the highest-priority matching public.state_descriptions entry. If none matches, use operation_descriptions for the component's last operation; if it has no operation, use raw_description. Pair public events are separate observations, not safety labels. A later state cue describes the current state, rather than promising that a transition just happened.
 
-This replaces the earlier catalogue's incomplete fallback-cue dispatch with an explicit proposal. Exact health/hunger templates and dish-level wording are still outside the ingredient package. No internal flag, priority, distribution, or damage_source may leak through the public API. Public fields are selectively projected by the future observation layer; do not return an entire ingredient object because it contains a public subsection.
+This replaces the earlier catalogue's incomplete fallback-cue dispatch with an explicit proposal. Exact health/hunger templates and dish-level wording are still outside the ingredient package. No internal flag, priority, distribution, or damage_source may leak through the public API. Public fields are selectively projected by the observation layer; do not return an entire ingredient object because it contains a public subsection.
 
 ## Commands
 
@@ -86,15 +87,15 @@ python3 -m venv .venv
 .venv/bin/python tools/check_repository.py
 ```
 
-On Windows use the corresponding interpreter at .venv/Scripts/python.exe. If your environment already provides the pinned dependency, python3 can run the same tools directly. The proposed simulator Python baseline remains 3.11+; no gameplay runtime is installed by these commands.
+On Windows use the corresponding interpreter at .venv/Scripts/python.exe. If your environment already provides the pinned dependency, python3 can run the same tools directly. The simulator requires Python 3.11. These commands install content-only dependencies; use uv sync --extra test for the full backend.
 
 ## API loading boundary
 
 The bundle has kind=bundle and embeds complete ingredients/interactions instead of file paths. It preserves schema_version, content_version, status, language, semantics, and open_decisions. The same compound schema validates it. SHA-256 fingerprints are computed from canonical sorted JSON; source file layout and editor schema hints are not part of the bundle.
 
 ```python
-# Developer example, from the repository root; no FastAPI route exists yet.
-from tools.content import load_bundle
+# Trusted developer loading example; never expose this content to a player.
+from dungeon_gourmet.content import load_bundle
 
 catalogue = load_bundle("build/catalogue.bundle.json")
 ingredients_by_id = {item["id"]: item for item in catalogue["ingredients"]}
@@ -102,7 +103,7 @@ mistcap = ingredients_by_id["mistcap"]
 nutrition_parameters = mistcap["raw_effects"]["nutrition"]
 ```
 
-load_bundle validates both the schema and semantic references. Load once at service startup, before accepting play requests; fail clearly on incompatible/invalid data. Treat the result as immutable researcher data. A production module can later wrap or relocate the loader without changing the JSON contract. Neither a simulator transition interpreter nor a FastAPI service is implemented in this step.
+load_bundle validates both the schema and semantic references. Load once at service startup, before accepting play requests; fail clearly on incompatible/invalid data. Treat the result as immutable researcher data. The simulator uses this shared loader and implements the documented transition semantics. tools/content.py remains compatible for authoring workflows. The API does not expose raw content.
 
 ## Adding content
 

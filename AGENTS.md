@@ -12,14 +12,14 @@ These instructions are for agents developing this repository. They are not exper
 
 ## Current boundary
 
-The repository contains specifications, canonical JSON content, schema validation/loading, a generated catalogue, and content tests. It has no gameplay simulator, FastAPI routes, experimental harness, or experiment results yet. Do not describe tooling checks as gameplay validation. Start implementation only within the task the user actually requests.
+The repository contains a working Python/FastAPI backend, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API tests. The LLM harness, inherited notes, and experiments remain unimplemented. Read docs/12-backend-usage.md for real commands and routes. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
 
 ## Working rules
 
 - Use English in all committed documents, code-facing descriptions, names, assets, schemas, prompts, agent messages, and simulator I/O. The owner's planning conversation may be Chinese.
 - Canonical content is content/catalogue.json plus its listed ingredient/interaction files. Edit those JSON files, then regenerate docs/03-ingredients-and-rules.md; never hand-edit that generated file.
 - Preserve confirmed decisions. New defaults remain labeled proposals until approved. Do not silently resolve open research or balance choices.
-- Keep the future FastAPI service local and its simulation core independent. Do not add a hosted platform or extra services without scope justification.
+- Keep the FastAPI service local and its simulation core independent. Do not add a hosted platform or extra services without scope justification.
 - Protect public/private boundaries: player agents receive only approved schemas, player instructions, and public observations. Never expose developer docs, canonical content, internal states, private logs, or this file.
 - The future experimental harness must not inherit this coding harness's memory rules, summaries, filesystem, or conversation history. Neutral workspace tools are the intended execution boundary.
 - Do not commit credentials, generated run data, checkpoints, virtual environments, or build bundles. Do not invite collaborators or send messages without a user request.
@@ -35,4 +35,4 @@ python3 tools/check_repository.py
 git diff --check
 ```
 
-Install requirements-content.txt in an isolated environment if jsonschema is missing. After changing JSON, run python3 tools/content.py render before the checks. Inspect generated output and relevant diffs. Report changes, validation, unresolved decisions, and the next concrete step in the handoff. Do not claim any tests that were not run.
+Use uv sync --extra test for the pinned backend environment (or install -e ".[test]" in Python 3.11). Run uv run pytest -q, uv run ruff check src tests tools, and uv run python tools/smoke_backend.py for relevant backend changes. Content-only tools can still use requirements-content.txt. After changing JSON, run python3 tools/content.py render before the checks. Inspect generated output and relevant diffs. Report changes, validation, unresolved decisions, and the next concrete step in the handoff. Do not claim any tests that were not run.

@@ -1,71 +1,68 @@
 # Interfaces and reproducibility
 
-Status: proposed module/API structure, confirmed behavioral boundaries. Content tooling exists under tools/; no gameplay application or HTTP routes exist.
+Implemented v0.1.0 interfaces. See [backend usage](12-backend-usage.md) and the generated [OpenAPI document](openapi.json) for the HTTP contract.
 
-## Suggested modules
+## Modules
 
-```text
-src/dungeon_gourmet/
-  models.py         Actions, state, public observations, errors
-  config.py         Validated content/world configuration
-  rules.py          Explicit ingredient and pair handlers
-  simulator.py      Validation and atomic settlement
-  observation.py    English public projections and templates
-  persistence.py    Snapshots and separate event streams
-  api.py            Local FastAPI routes
-content/            Canonical researcher-only ingredient and pair JSON
-schemas/            Machine-checkable content format
-tools/              Existing validation, rendering, and bundle loading
-configs/            Future world/run configuration (not created yet)
-tests/              Rules, transitions, visibility, and reproducibility
+| Module | Responsibility |
+| --- | --- |
+| src/dungeon_gourmet/content.py | Canonical content validation, bundle loading/rendering; tools/content.py remains a source-checkout compatibility CLI |
+| config.py / models.py | Strict run settings, discriminated actions, private state and separate public response models |
+| rules.py | Pure flag transitions, pair effects, effect parameters, and sensory cues |
+| simulator.py | World state, seeded randomness, settlement, observations, trusted snapshots/restoration |
+| persistence.py | Per-world serialization, process ownership lock, idempotency receipts, durable journal, recovery/export |
+| api.py / __main__.py | Local FastAPI routes, server CLI, trusted offline trace export |
+
+The core has no FastAPI or LLM dependency. It uses Pydantic types and the validated content library. No model provider or memory framework is installed.
+
+## Core interface
+
+```python
+from dungeon_gourmet.config import RunConfig
+from dungeon_gourmet.models import CreateWorld
+from dungeon_gourmet.rules import Catalogue
+from dungeon_gourmet.simulator import Simulator
+
+catalogue, config = Catalogue(), RunConfig.load()
+world = Simulator(catalogue, config,
+    CreateWorld(world_id="demo", chain_id="chain-1", episode_id="episode-1", seed=42))
+public_observation = world.observe()
+public_result, private_event = world.step({"type": "gather"}, request_id="gather-1")
+checkpoint = world.snapshot()
+restored = Simulator.restore(catalogue, config, checkpoint)
 ```
 
-## Core contract
+The Python core is trusted researcher code: it exposes private state/snapshots. A player receives only public response models through its assigned API tools. Core calls have no request receipt ledger; HTTP WorldService adds persistence and idempotency.
 
-- reset(config, seed) -> public Observation.
-- step(Action) -> public StepResult containing observation, public events, terminal status, and errors.
-- snapshot()/restore(): trusted researcher/runtime operations, not agent tools.
-- export_trace(): researcher-only internal data.
+## HTTP routes
 
-The canonical content contract is documented in [Content format](08-content-contract.md); use tools.content.load_package or load_bundle rather than parsing prose. Route paths, public field names, storage, and packaging remain open. FastAPI uses explicit public response models; never serialize an internal state object and rely on a client to hide fields. All schemas, prompts, errors, names, text, and agent I/O use English.
+- GET /health: readiness and backend version.
+- POST /v1/worlds: trusted creation with world_id, chain_id, episode_id, seed.
+- GET /v1/worlds/{world_id}: current public observation.
+- POST /v1/worlds/{world_id}/actions: request_id plus a strict action.
 
-Example request:
+No route exposes raw content, snapshots, logs, full action history, reset, notes, or configuration overrides. The API is a local service without tenant authentication; the future harness must restrict tools to the assigned world and withhold operator creation. It must not expose repository files or the data directory.
 
-```json
-{"type":"cook","item_ids":["item-003","item-004"],"operation":"boil","duration":5}
-```
+## RNG contract
 
-One or two accessible, distinct input instances are consumed and one new item is created. source_portion_count persists across processing. Two-source dishes may be cooked alone but never combined with another input. Validate before removing inputs, assigning IDs, or drawing randomness.
+Derive separate random.Random seeds using SHA-256 of seed:foraging and seed:effects. The gathering pool follows manifest ingredient order, excluding configured IDs. Each draw uses uniform choice with replacement. Non-gathering actions do not consume that stream.
 
-Suggested errors: invalid_action, unknown_item, not_accessible, inventory_full, terminal. Invalid requests cannot change the world. Parser failures and narration failures are separate from learning failures.
+Only successful eating draws effects. Components are sorted by stable source ID; draw nutrition then damage independently. Zero std consumes no RNG. Use zero-clipped draws, not a truncated-normal resampling loop. The complete Python RNG states include the Gaussian cache. Restore requires the exact Python patch version and platform, engine/snapshot versions, and matching content/config fingerprints. Reproducibility across different interpreters is not promised.
 
-## RNG and snapshots
+## Persistence and retries
 
-Use explicit independent foraging and eating-effect RNG streams. Non-gather actions do not consume the foraging stream. Only successful eat consumes effect draws; zero std needs no draw. Fixed draw order must be documented before implementation. Never use wall-clock randomness.
+The single-process service uses a process-level ownership lock on its data directory and per-world thread locks. Do not start multiple workers against the same directory.
 
-Snapshots contain schema/ruleset versions, config fingerprint, chain/episode IDs, all mutable world/component states and histories, RNG states, next instance/event IDs, elapsed time, and counters. JSON is proposed; do not use pickle for distributed saves. Reject incompatible fingerprints rather than silently changing rules.
+Each successful creation/action appends and fsyncs one complete hash-linked transaction in a private events.jsonl. It includes the validated input, public response, internal effects, and full core snapshot. A secondary snapshot.json is written atomically for researcher convenience; the journal remains authoritative. A secondary snapshot failure does not undo a committed transaction.
 
-Continue with A+B directly and compare with A, save/restore, then B. States and gameplay events must match exactly, excluding wall-clock log metadata. Ordinary restore must restore the matching episode workspace/context and must not inject inherited notes again.
+Startup loads worlds lazily from their journals. It validates the hash chain, sequence, last snapshot, and successful-request receipts. A final incomplete append is truncated; a corrupt complete record causes an explicit operator-visible failure rather than silent rollback. The hash chain detects corruption; it is not a defense against an operator who can rewrite all local files. Fsync behavior provides local process-crash recovery, not a guarantee against every filesystem/power-loss scenario.
 
-## Eating effects
+Within one world, the same successful request_id and body replays its original response without applying effects, advancing clocks, or drawing randomness again, even after restart. Reusing the ID with a different body returns 409 request_conflict. Invalid actions are not committed and do not reserve a request ID. After an ambiguous I/O error, retry the identical ID/body; the service reloads committed state before deciding whether to execute.
 
-Apply component processing and explicit pair rules before deriving eating distributions. Sample components independently, clip each result at zero, and sum nutrition/damage separately. Complete clearance uses damage mean=std=0. Do not replace this with one combined normal draw followed by clipping.
+Repeated identical world creation replays the original opening observation. A different creation body using the same world ID is rejected. Read the current state with GET; replayed responses intentionally remain historical. Input-array order is part of an idempotency body even though cooking effects ignore order.
 
-The internal trace records distribution parameters, actual draws, clipped effects, and actual state changes after bounds. Public events expose none of those numbers.
+## Logs and visibility
 
-## Public/private events
+The journal and snapshots contain hidden values and are researcher-only. Trusted export produces separate public.jsonl and private.jsonl from committed transactions. Public exports contain only original public responses; private exports include state and parameters. There is no HTTP export endpoint. A public response uses explicit allowlisted models and never serializes a private object for the client to hide.
 
-Record run/chain/episode identity, action/event indices, game time, config fingerprint, input and validation outcomes. Private events add rule matches, exact state/effect changes, and sampling metadata. Public events contain only what the agent actually saw. IDs must be stable counters rather than timestamps.
-
-Health/satiety and deltas are English descriptions. Game time and action cost are exact. inspect provides sensory cues but not safety, hidden toxicity, neutralization flags, thresholds, or effect distributions. Error details and debugging endpoints must obey the same boundary.
-
-## Inheritance lifecycle
-
-1. Start a chain with immutable rules; start each episode with a fresh world and empty agent workspace.
-2. Insert all prior submitted notes once at the opening, as ordinary context.
-3. Run with an explicit sliding window. No automatic summary or history restoration.
-4. On death, stop world tools. Offer one optional note stage; allow bounded reads of current files but not discarded history or hidden truth.
-5. Accept one agent-authored English note of at most 150 words, or skip. Archive privately and destroy agent-accessible episode state.
-6. Start a new episode. Do not expose old files, caches, process sessions, logs, or the note archive as tools.
-
-The exact word counter, overflow policy, note-stage budget, non-death behavior, retry/idempotency rules, and history-over-context-limit behavior remain open. Do not silently truncate or summarize an ever-growing note archive.
+The service restores only world state and receipts. The later harness must separately restore matching current context/workspace on an interrupted episode; a backend restart is not permission to repeat opening-only inheritance.

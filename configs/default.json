@@ -1,0 +1,52 @@
+{
+  "config_version": "1.0.0",
+  "profile": "pilot-v0.1",
+  "initial_health": 100.0,
+  "initial_satiety": 60.0,
+  "satiety_cap": 100.0,
+  "hunger_per_minute": 0.5,
+  "starvation_damage_per_minute": 1.0,
+  "horizon_minutes": 600,
+  "action_limit": 300,
+  "inventory_capacity": 12,
+  "gather_minutes": 10,
+  "gather_count": 2,
+  "inspect_minutes": 1,
+  "eat_minutes": 1,
+  "discard_minutes": 1,
+  "gather_exclusions": [
+    "trail_wafer"
+  ],
+  "starting_food": [
+    {
+      "ingredient_id": "trail_wafer",
+      "count": 1
+    }
+  ],
+  "health_bands": {
+    "thresholds": [
+      75.0,
+      50.0,
+      25.0
+    ],
+    "descriptions": [
+      "You feel steady.",
+      "Your body feels strained.",
+      "Your body feels weak.",
+      "You can barely stay upright."
+    ]
+  },
+  "hunger_bands": {
+    "thresholds": [
+      60.0,
+      30.0,
+      0.0
+    ],
+    "descriptions": [
+      "You feel full.",
+      "You feel slightly hungry.",
+      "You feel very hungry.",
+      "Your stomach feels painfully empty."
+    ]
+  }
+}

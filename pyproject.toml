@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dungeon-gourmet"
+version = "0.1.0"
+description = "A local, reproducible text-survival simulator for LLM experiments"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "fastapi==0.121.2",
+  "pydantic==2.12.4",
+  "uvicorn==0.38.0",
+  "jsonschema==4.23.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest==8.4.2", "httpx==0.28.1", "ruff==0.14.5"]
+
+[project.scripts]
+dungeon-gourmet = "dungeon_gourmet.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dungeon_gourmet"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"content" = "dungeon_gourmet/data/content"
+"schemas" = "dungeon_gourmet/data/schemas"
+"configs" = "dungeon_gourmet/data/configs"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

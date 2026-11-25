@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:dungeon-gourmet:content-schema:1.0.0",
+  "$id": "urn:dungeon-gourmet:content-schema:1.1.0",
   "title": "Dungeon Gourmet Content Schema",
   "description": "Researcher-only authored content. Schema validity does not prove game balance or runtime implementation.",
   "oneOf": [
@@ -234,7 +234,7 @@
           "type": "string"
         },
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "kind": {
           "const": "ingredient"
@@ -315,7 +315,7 @@
           "type": "string"
         },
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "kind": {
           "const": "interaction"
@@ -463,6 +463,12 @@
         },
         "language": {
           "const": "en"
+        },
+        "within_component_sampling": {
+          "const": "independent"
+        },
+        "numeric_precision": {
+          "const": "float64_no_rounding"
         }
       },
       "required": [
@@ -485,7 +491,9 @@
         "zero_std",
         "public_description",
         "pair_event",
-        "language"
+        "language",
+        "within_component_sampling",
+        "numeric_precision"
       ]
     },
     "catalogue": {
@@ -496,7 +504,7 @@
           "type": "string"
         },
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "content_version": {
           "type": "string",
@@ -565,7 +573,7 @@
           "type": "string"
         },
         "schema_version": {
-          "const": "1.0.0"
+          "const": "1.1.0"
         },
         "content_version": {
           "type": "string",

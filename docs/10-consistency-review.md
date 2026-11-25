@@ -1,28 +1,33 @@
 # Documentation and asset consistency review
 
-Reviewed on 2026-11-25. This review covers current repository documents and authored content, not historical Git revisions or gameplay behavior.
+Reviewed on 2026-11-25 after backend v0.1.0 implementation. This report covers the current source, documentation, configuration, and authored assets, not historical Git revisions or formal research outcomes.
 
-## Inventory and authority
+## Implemented inventory
 
-- README and AGENTS.md define the repository map and development entry point.
-- The ordered content manifest lists 20 ingredient files and 10 interaction files. Unlisted JSON assets are rejected.
-- JSON Schema 1.0.0 and the semantic loader define structural and cross-record constraints.
-- The ingredient catalogue is generated from canonical JSON; a check detects stale Markdown.
-- The player reference is separate from developer/researcher documents and does not include recipe answers.
-- Content tooling and its dependency are present; a gameplay simulator, HTTP service, and experimental harness are still absent.
+The repository contains a pure Python simulation core, strict FastAPI adapter, approved run configuration, 20 canonical ingredient records, 10 pair rules, JSON Schemas, shared validated content loading, generated catalogue/OpenAPI, durable journal/recovery, and tests. The experimental LLM harness and inherited-note orchestration are absent and explicitly labeled as future work.
 
-## Corrections made
+AGENTS.md and cross-harness onboarding define the coding-agent entry point. Player instructions are separate from developer/researcher materials. All project text, names, cues, errors, and agent/simulator I/O are English. Owner-assistant planning remains Chinese.
 
-Removed the prose-only configuration sketch and replaced it with strict JSON records. Removed claims that no content loader exists. Aligned scope, interfaces, implementation plan, handoff, and decisions with the new asset paths and actual implementation status. Consolidated draft state/description precedence in the content contract. Added cross-harness onboarding and explicit separation of coding instructions from experimental player inputs.
+## Consistency corrections
+
+Specifications and the decision register now reflect approved 600-minute/300-action survival limits, hunger drain 0.5, starvation damage 1 per minute, same-species combinations, independent floating-point effects, exact horizon rejection, and the engineering-selected text bands. Canonical content schema 1.1.0/content 0.3.0 records the accepted independence/no-rounding semantics. The default run profile and generated schema are distinct from ingredient content.
+
+Moved the shared content library into the installable package while retaining tools/content.py compatibility. Removed obsolete claims that no simulator or service exists. Added real startup, route, snapshot/retry, log-export, and package instructions. No existing harness or automatic memory is implied by backend chain/episode labels.
 
 ## Validation performed
 
-The package passes structural and semantic validation. The generated document matches its sources. The content contract suite contains 18 passing tests covering malformed parameters/fields/operations, duplicate keys/identities, invalid flags/priorities, bad pair references/targets, non-finite numbers, unlisted assets, frozen-status requirements, bundle roundtrip, and generated parity. Repository checks verify local document links, English-language lint, source/generated parity, and basic player-reference separation. Whitespace checks pass.
+- Full suite: 101 passing content, rule, state-machine, API, recovery, concurrency, and generated-contract tests.
+- All 10 pair rules checked at their trigger boundary and with reversed input order. Sequence errors, irreversible states, harmful helpers, and reprocessing are covered.
+- Gaussian cache/RNG recovery, independent streams, eating-only draws, zero noise, per-component clipping, no regeneration, fractional starvation, exact horizon and death precedence are covered.
+- Concurrent duplicate requests commit once; conflicting bodies fail. Restart receipts survive. Invalid actions publish no candidate state. Ambiguous fsync failure, secondary snapshot failure, incomplete tail repair, and corrupt-complete-record rejection are covered.
+- Generated catalogue, run schema, and OpenAPI match their canonical sources. English/language lint, local links, private/public field boundaries, whitespace, and Ruff checks pass.
+- Real loopback HTTP smoke verifies creation, actions, duplicate replay, stop/restart, restoration, and continuation. The same smoke is run from an installed wheel outside the checkout to check packaged assets.
+- Five seeded researcher-oracle trajectories reach the full default horizon. Some incur starvation damage. This proves a basic feasible trajectory, not that an uninformed agent learns or that balance is adequate.
 
-Manual review covers rule translation, source-of-truth consistency, English terminology, reading order, developer/player separation, and the distinction between implemented tooling and proposed gameplay. Existing raw parameters, named processing thresholds, pair identities, and target effects were preserved while formalizing the data model.
+## Limits
 
-## Limits and remaining decisions
+This implementation has been exercised on WSL/Linux with the pinned Python environment. A Windows-compatible ownership-lock branch exists but has not been run here. Snapshot compatibility requires the same Python patch, runtime platform, engine version, and content/config fingerprints. Hash chaining detects journal corruption but is not protection against a trusted operator rewriting files. Filesystem durability cannot cover every power-loss scenario.
 
-Validation cannot prove game balance, statistical identifiability, prose quality, future process isolation, or runtime correctness. Health/hunger intervals, survival/foraging budgets, same-species pairing, rounding/correlation, inherited-note overflow, and formal experiment conditions remain open in the decision register. The ruleset stays draft; no gameplay success or research result is claimed.
+The service is local and single-process, without tenant authentication. A later harness must restrict players to the assigned world and exclude operator/file/log access. No model API, notes, automatic memory, chain scheduling, agent-learning experiment, public release, or teammate playtest is claimed. Balance calibration and harness-specific decisions remain in the implementation plan and decision register.
 
-Run tools/check_repository.py and the checks in AGENTS.md after changes. This dated report records the review at this revision; current command results take precedence if the repository changes later.
+This is a dated review snapshot. Re-run the checks in AGENTS.md after relevant changes; current command results take precedence over this report.

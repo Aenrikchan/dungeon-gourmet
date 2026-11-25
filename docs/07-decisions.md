@@ -34,28 +34,27 @@ This English register consolidates decisions from the project-owner discussion. 
 | Content request | Author 20 ingredient designs; pair rules remain explicit and limited to two components. |
 | Content standard | Canonical machine-readable JSON plus strict schema, semantic validation, and generated reading views. |
 | 7.1 | Gathering/inventory baseline accepted: 10 minutes for two independent uniform draws with replacement from 19 wild ingredients, excluding Trail Wafer; start with one Trail Wafer; 12 item slots; reject over-capacity trips without time/RNG use; discard one item for one minute; no spoilage. |
+| Backend go-ahead | The owner accepted the defaults in docs/11-backend-readiness.md and authorized backend implementation, English documentation, and tests. |
 | Handoff request | Review documents/assets for consistency and readability; provide a cross-harness coding agent entry point. |
 
 ## Draft content and implementation proposals
 
 The 20 ingredients and 10 pair recipes in the catalogue are newly authored proposals. Their thresholds, sensory mappings, flags, and effect distributions are not experimentally validated. Shared rule conventions make the draft reviewable but still need review before implementation.
 
-Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11+, Pydantic, pytest, HTTPX, and JSON snapshots remain proposed gameplay choices. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. Inventory capacity 12 and one initial Trail Wafer are confirmed pilot defaults. Health/satiety values, horizon, and action cap still need final selection.
+Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11, FastAPI, Pydantic, pytest/HTTPX, and Uvicorn are selected and pinned in pyproject.toml/uv.lock. JSON journals and snapshots are implemented without Docker or a separate database. All pilot defaults in the readiness document are accepted. Exact text-band thresholds and route naming were delegated engineering choices and are now documented.
 
 ## Open decisions
 
-- Final survival calibration and runtime integration of the confirmed gathering/inventory baseline; no need to reconfirm its mechanics.
-- Same-species pairing and final catalogue thresholds, parameters, and sensory wording. Description dispatch is now specified by the draft content contract.
-- Health/hunger intervals, hunger rate, horizon, action cap, horizon overshoot, float/rounding policy, and within-component N/D correlation.
+- Playtest and balance calibration of accepted defaults and ingredient parameters. Same-species pairing, numerical independence/no-rounding, clock boundaries, and text bands are implemented; they do not need reconfirmation before backend use.
 - English word counter, overlength note handling, note-stage budget, whether horizon/action-limit endings allow notes, and handling of all prior notes exceeding context capacity.
-- Exact tool interfaces, retry/idempotency behavior, provider session isolation, model/context/call budgets, and chain length.
+- Future harness tool mapping, provider session isolation, model/context/call budgets, and chain length. Backend routes and per-world retry/idempotency are implemented.
 - Reconciliation of inherited notes with the earlier three memory conditions; evaluation splits and resource budget.
 - Collaborator accounts, assignments, release date, eventual visibility, and license.
 
 ## Source and superseded drafts
 
-The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. Content tooling exists; gameplay code and experiments do not. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
+The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. Content tooling and gameplay backend code exist; the custom LLM harness and experiments do not. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
 
 ## Content standardization implementation choices
 
-Schema 1.0.0 explicitly defines simultaneous pre-operation flag evaluation, highest-priority effect/description selection, persistent base-only clearance, operation fallback descriptions, and matching-operation pair event emission. These formalize previously incomplete draft semantics; they are documented implementation proposals, not evidence of approved balance or a running simulator.
+Schema 1.1.0 explicitly defines simultaneous pre-operation flag evaluation, highest-priority effect/description selection, persistent base-only clearance, operation fallback descriptions, and matching-operation pair event emission. These formalize previously incomplete draft semantics; these semantics are implemented. Pilot defaults are accepted for implementation but are not evidence of validated balance or autonomous learning.

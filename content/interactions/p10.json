@@ -1,7 +1,7 @@
 {
   "$schema": "../../schemas/content.schema.json",
   "kind": "interaction",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "id": "p10",
   "ingredients": [
     "echotruffle",

@@ -1,6 +1,6 @@
 # Dungeon Gourmet player reference
 
-Draft English reference for future agent instructions. This page contains no hidden ingredient recipes or numerical effect values. API schemas and exact public messages will be finalized during implementation.
+English reference for the implemented simulator and future player harness. This page contains no hidden ingredient recipes or numerical effect values. Backend schemas and usage are documented separately; file tools and inherited-note orchestration are not implemented by the simulator.
 
 ## Objective
 
@@ -25,9 +25,13 @@ A dish made from two source portions can be processed again, but cannot receive 
 
 You can see exact elapsed time, remaining game time, and action durations. Actions advance game time; reading files, thinking, and waiting for a response do not. Hunger and physical condition are described in words. Items have names and sensory descriptions, and their condition can change after processing.
 
+The observation period is 600 game minutes, with an additional limit of 300 successful actions. inspect, eat, and discard take one minute; cook and wait accept integer durations from one to 30 minutes. An action cannot exceed the remaining period. Distinct portions of the same ingredient may be combined.
+
 ## Workspace tools
 
 If enabled by the current experimental condition, file tools can list, read, write, and search files in your private workspace. Tool schemas explain their parameters. A new episode begins with an empty workspace. No particular file organization is required.
+
+The following file/document features belong to the later player harness, not the current world API.
 
 ## Earlier-episode documents
 
