@@ -1,6 +1,6 @@
 # 接口与复现约定
 
-以下接口为实现目标，目前未创建对应代码。
+以下接口为实现目标，目前未创建对应代码。已确认由每位组员在本地运行独立 FastAPI 服务，通过 HTTP + JSON 操作；默认绑定 127.0.0.1。核心 Python 接口与 HTTP 路由分离，路由细节待接口节点确认。已确认由每位组员在本地运行独立 FastAPI 服务，通过 HTTP + JSON 操作；默认绑定 127.0.0.1。核心 Python 接口与 HTTP 路由分离，路由细节待接口节点确认。
 
 ## 目录建议
 
@@ -12,7 +12,8 @@ src/dungeon_gourmet/
   simulator.py      行动校验及原子结算
   observation.py    公开状态投影与反馈模板
   persistence.py    存档、恢复、事件记录
-  cli.py            本地命令行
+  api.py            本地 FastAPI 路由
+  cli.py            可选调试命令行
 configs/            研究者规则与世界配置
 tests/              规则、状态机、复现和泄漏检查
 docs/               开发者文档

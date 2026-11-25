@@ -26,4 +26,4 @@ A controlled text survival environment for studying how LLM agents form, organiz
 
 ## 实现建议
 
-Python 3.11+、标准库为核心、pytest 做规则与复现验证，食材采用 JSON 配置。上述为建议，尚未安装依赖或创建应用代码。先提供结构化行动接口和本地命令行，再接自然语言解析器。
+已确认采用每人本地运行的 FastAPI 微服务：各组员在自己的机器启动服务，通过 HTTP + JSON 接入 Agent。首版不做集中部署、远程访问或多用户平台。模拟器核心保持独立于 HTTP 层。Python、Pydantic、JSON 配置及 pytest 为建议组合；存储与打包方式尚未确认，之后按最简需求选择。目前尚未安装依赖或创建应用代码。
