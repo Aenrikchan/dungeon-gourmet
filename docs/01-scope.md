@@ -1,55 +1,51 @@
-# 项目范围与系统结构
+# Scope and system structure
 
-## 研究目标
+## Research purpose
 
-研究 Agent 是否会自主保存经验、将经验概括为可迁移规则，并在后续决策中依赖这些外部知识。世界状态与隐藏规则由程序管理；模型权重保持不变。
+Study whether an agent records experiences, turns them into reusable knowledge, and relies on that knowledge in later decisions. Survival alone is not proof of learning. Hidden numerical rules provide researcher ground truth; prediction tests and memory interventions belong to the later experimental harness.
 
-最新 proposal 以单 Agent 为核心，多 Agent 交流是扩展。第一阶段只交付世界模拟器，不能把生存分数直接当作知识学习的证明。
+The core study is single-agent. Multi-agent discussion is a later extension. Model weights remain fixed.
 
-## 已确认的任务目标
+## Confirmed simulator scope
 
-固定实验时长内持续生存、维持健康，不设逃脱出口或指定制作任务。地图已确认为单一营地加外出采集；采集产出、补给方式、实验时长和评分细节逐节点确认。Agent 仍只获得生存目标，不被要求学习规则或记录笔记。
+The agent lives at one camp and forages through a single action that leaves and returns without simulating routes. Each trip produces a fixed number of randomly selected portions; the agent cannot request a species or category. Quantity, cost, pool, and weights remain open.
 
-## 第一版交付
+The objective is to survive a fixed experimental horizon while maintaining health. There is no escape objective or prescribed recipe. Health never recovers. Hunger and harmful food can cause permanent damage within an episode. Water and fuel are unlimited; cooking costs game time only.
 
-- 固定种子、有限回合、可存档与恢复的文字生存世界。
-- 观察、采集、烹饪、食用、等待五类结构化行动；营地使用统一库存，不设置拿取与房间移动。
-- 三种处理操作：浸泡、煮、烤；初始食材与最多两种食材组合。毒性中和等交互采用显式、写死的规则。
-- 模板文字反馈、本地 FastAPI 接口、事件记录；命令行仅在有助于调试时增加。
-- 清楚的开发者文档、玩家说明与增加食材的示例。
+Actions are inspect, gather, cook, eat, and wait. Cooking uses soak, boil, or roast. One or two whole portions are consumed to produce one item. A two-portion dish can be processed again but cannot receive more ingredients. Explicit pair handlers support effects such as targeted neutralization; there is no general chemistry engine.
 
-不在第一版：战斗、复杂地图、多人通信、三种及以上食材组合、切分与连续份量、延迟中毒、LLM 解析与叙述、记忆条件、正式实验统计。这些能力分别扩展，不影响核心状态机。
+## Observations and language
 
-## 已确认的资源简化
+Health, hunger, symptoms, and changes are communicated through deterministic English text, without exact values or deltas. Sensory descriptions include color, smell, texture, and processing changes but never direct safety labels. Elapsed time, remaining horizon, and action duration are exact. All project documents and simulator/agent interfaces use English; owner-assistant planning conversations remain Chinese.
 
-营地无限供应水和燃料；加工只消耗时间。首版不提供取水、收集燃料或资源补给机制。生存压力来自时间推进造成的饥饿和有害食物；健康已确认为不恢复；具体消耗规则待确认。
+## Content scope
 
-## 已确认的状态反馈
+The draft catalogue contains 20 fictional ingredients and 10 explicit pair interactions. Their values, durations, and sensory mappings are proposed content, not validated balance or implemented behavior. Pilot a small subset first, then enable the full catalogue. No real-world food advice is implied.
 
-健康和饥饿只用固定模板文字向 Agent 反馈，不显示精确数值或变化量。模拟器与研究日志保留精确真值。状态区间和具体食材线索映射待确认；游戏时间、剩余时长与行动耗时精确显示，仅由世界行动推进。
+## Harness and inheritance
 
-## 分层
+Build a minimal harness for model calls, explicit recent-context management, and tool execution. It must not automatically summarize, reflect, retrieve memories, restore discarded history, or import a coding agent's memory instructions. File tools provide capability without a prescribed note schema.
 
-1. 配置层：世界、食材、规则与资源参数。
-2. 模拟器：校验行动、结算状态、输出研究者事件。
-3. 观察层：从完整状态中生成允许玩家知道的信息。
-4. 适配层：本地 FastAPI 服务，接收结构化行动；之后可增加自然语言解析。
-5. 后续研究层：上下文、记忆条件、checkpoint 分支、评测与分析。
+Every episode begins with an empty workspace. After death, the agent may read its surviving context and current files and submit one optional English note of at most 150 words, or skip. It cannot act in the dead world, access hidden truth, or replay discarded history. This submission phase may require bounded tool exchanges; its budget is still open.
 
-模拟器不调用任何模型 API，不依赖联网。观察层只投影公开字段，模板文本不参与规则判定。之后的 LLM 叙述器只能接收已筛选的公开事件。
+All previous submitted notes in the same chain are inserted once at the next opening, then become ordinary sliding-window context. They are not separately searchable. The agent may voluntarily copy useful information into its new workspace. Reconnection and restoration are not new openings.
 
-## 本地部署决定
+Ingredient identities and rules stay fixed within an inheritance chain; episode foraging seeds may differ. Episodes in a chain are dependent observations, not independent experimental repetitions.
 
-每人本地运行自己的服务，默认只监听 127.0.0.1。首版不建设集中服务器、账号权限、远程访问或分布式基础设施。组员可接触代码与规则；实验 Agent 仍只通过公开接口操作，不直接读取规则文件。存储与分发打包方案尚未确认，Docker 不是已确认前提。
+## Layers
 
-## 已确认的最小 harness
+1. Validated configuration and explicit rule handlers.
+2. Pure simulation state transitions and internal events.
+3. Public projection and fixed English feedback templates.
+4. Local FastAPI adapter, bound to 127.0.0.1 by default.
+5. Later harness, memory conditions, evaluation branches, and analysis.
 
-研究运行器由我们自行实现，只负责显式上下文组装、模型调用、工具执行和结果返回，不加入自动记忆、反思、摘要或未经实验设计允许的历史注入。用户另行明确允许跨局开局呈现 Agent 自写的短文档；该通道不由 harness 自动生成总结，仅在每局开局注入一次，之后不可检索原文。通用文件工具由执行器实现，不规定笔记格式或记录时机。工作空间、研究日志与模拟器源码隔离；三种条件由工具权限与持久状态控制。SDK 或服务端的自动会话续接不能绕过实验上下文窗口。模型训练中已有的记忆习惯不在可消除范围内。该运行器在模拟器完成后实现。
+The simulation core makes no model calls. Research logs and hidden configurations stay outside agent-accessible files and tools. Teammates can see the developer repository, but experimental agents cannot.
 
-## 跨局文档机制
+## Excluded from the first simulator release
 
-健康不恢复，死亡结束本局。Agent 可选择留下最多 150 词的文档，后续开局可见全部既往文档；不主动保存则仍可能随上下文消失。一次 episode 与一组连续传承 episode 应分开标识，不能直接把传承链中的各局视为彼此独立的实验重复。历史文档仅开局注入一次，之后不能重新检索；Agent 可自主保存到本局记忆。每局工作空间清空，旧记忆文件不继承；最多 150 词的可选文档是唯一跨局知识通道。与三种记忆条件的关系尚待确认。
+Combat, route planning, multiplayer, more than two source portions, fractional servings, delayed poisoning, tool durability, automatic memory, LLM narration, and formal experiment execution. A hosted multi-user service, Redis, and message queues are unnecessary for the current scope.
 
-## 研究有效性边界
+## Research limits
 
-机制模板应冻结，具体名称、属性分配与参数可由未来版本生成。第一版固定食材用于调试，不支持据此宣称跨世界泛化。食材规则必须有可观察证据；不能把没有线索的猜测计作推理失败。正式实验前应完成难度试运行、无经验基线、评测留出及随机化设计。
+Gaussian noise and coarse descriptions can obscure individual outcomes, but do not guarantee that rules remain unidentifiable with many samples. Check task difficulty, food exposure, trivial safe strategies, and transfer opportunities before freezing experiments. The inherited-note design changes the earlier three-memory-condition proposal; the comparison protocol must be revised explicitly rather than assumed unchanged.

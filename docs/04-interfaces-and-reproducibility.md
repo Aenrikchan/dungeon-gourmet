@@ -1,84 +1,68 @@
-# 接口与复现约定
+# Interfaces and reproducibility
 
-以下接口为实现目标，目前未创建对应代码。已确认由每位组员在本地运行独立 FastAPI 服务，通过 HTTP + JSON 操作；默认绑定 127.0.0.1。核心 Python 接口与 HTTP 路由分离，路由细节待接口节点确认。已确认由每位组员在本地运行独立 FastAPI 服务，通过 HTTP + JSON 操作；默认绑定 127.0.0.1。核心 Python 接口与 HTTP 路由分离，路由细节待接口节点确认。
+Status: proposed module/API structure, confirmed behavioral boundaries. No application code exists.
 
-## 目录建议
+## Suggested modules
 
 ```text
 src/dungeon_gourmet/
-  models.py         状态、行动、结果与错误类型
-  config.py         配置加载及校验
-  rules.py          白名单机制与食材转换
-  simulator.py      行动校验及原子结算
-  observation.py    公开状态投影与反馈模板
-  persistence.py    存档、恢复、事件记录
-  api.py            本地 FastAPI 路由
-  cli.py            可选调试命令行
-configs/            研究者规则与世界配置
-tests/              规则、状态机、复现和泄漏检查
-docs/               开发者文档
+  models.py         Actions, state, public observations, errors
+  config.py         Validated content/world configuration
+  rules.py          Explicit ingredient and pair handlers
+  simulator.py      Validation and atomic settlement
+  observation.py    English public projections and templates
+  persistence.py    Snapshots and separate event streams
+  api.py            Local FastAPI routes
+configs/            Researcher-only world and ingredient data
+tests/              Rules, transitions, visibility, and reproducibility
 ```
 
-## 模拟器接口
+## Core contract
 
-- reset(config, seed) -> Observation：开始新世界。
-- step(Action) -> StepResult：返回公开 observation、公开 events、done 与 error；失败不修改状态。
-- snapshot() -> Snapshot：仅研究者/受信运行器可调用。
-- restore(snapshot) -> Observation：校验版本和配置指纹，再恢复。
-- export_trace()：仅研究者可用，导出内部事件。
+- reset(config, seed) -> public Observation.
+- step(Action) -> public StepResult containing observation, public events, terminal status, and errors.
+- snapshot()/restore(): trusted researcher/runtime operations, not agent tools.
+- export_trace(): researcher-only internal data.
 
-不要把 snapshot、规则文件、完整状态或 export_trace 暴露成 Agent 工具。模拟器内部可以返回独立的研究者结果，但对外适配器只能传递公开结构，禁止直接序列化内部对象。
+Route paths, public field names, storage, and packaging remain open. FastAPI uses explicit public response models; never serialize an internal state object and rely on a client to hide fields. All schemas, prompts, errors, names, text, and agent I/O use English.
 
-公开行动示例：
+Example request:
 
 ```json
-{"type":"cook","item_ids":["item-003","item-004"],"operation":"boil","duration":10}
+{"type":"cook","item_ids":["item-003","item-004"],"operation":"boil","duration":5}
 ```
 
-cook 的 item_ids 接收一或两个不同的库存实例 ID；一次调用消耗输入并生成一个新成品 ID，不增加独立混合接口。新成品保留输入的成分来源及加工状态/历史，不能只保存展示名称。先完成全部校验，再原子地移除输入并写入成品；错误不消耗物品、不分配新 ID。结算顺序为各成分加工→显式配对规则→营养/毒性分别求和，默认不平均或稀释。以 source_portion_count 追踪原始来源份数，不因重新生成成品 ID 而重置。两个输入时只允许两个单份来源物品；双份成品只能作为唯一输入再次加工，不可加料。具体配对效果与同种两份是否允许待确认。
+One or two accessible, distinct input instances are consumed and one new item is created. source_portion_count persists across processing. Two-source dishes may be cooked alone but never combined with another input. Validate before removing inputs, assigning IDs, or drawing randomness.
 
-错误代码：invalid_action、unknown_item、not_accessible、inventory_full、terminal。参数错误与解析器故障分别记录，不能混作 Agent 学习错误。
+Suggested errors: invalid_action, unknown_item, not_accessible, inventory_full, terminal. Invalid requests cannot change the world. Parser failures and narration failures are separate from learning failures.
 
-## 事件与日志
+## RNG and snapshots
 
-每条记录包含 run_id、event_index、decision_index、行动输入、成功/错误代码、游戏时间、ruleset_version 与配置指纹。内部日志增加规则命中、状态变化和随机数相关信息；公开日志只包含 Agent 实际看见的行动和反馈。
+Use explicit independent foraging and eating-effect RNG streams. Non-gather actions do not consume the foraging stream. Only successful eat consumes effect draws; zero std needs no draw. Fixed draw order must be documented before implementation. Never use wall-clock randomness.
 
-使用有版本号的 JSON 存档和逐行 JSON 事件。第一版不依赖 pickle。配置加载时验证机制名、必需字段、数值范围与食材引用；拒绝不兼容存档，不静默迁移。
+Snapshots contain schema/ruleset versions, config fingerprint, chain/episode IDs, all mutable world/component states and histories, RNG states, next instance/event IDs, elapsed time, and counters. JSON is proposed; do not use pickle for distributed saves. Reject incompatible fingerprints rather than silently changing rules.
 
-## 确定性
+Continue with A+B directly and compare with A, save/restore, then B. States and gameplay events must match exactly, excluding wall-clock log metadata. Ordinary restore must restore the matching episode workspace/context and must not inject inherited notes again.
 
-只使用显式传入的独立 RNG，不依赖全局随机状态。ID 使用稳定计数而非系统时间。存档保存 RNG 状态、下一个实例 ID、计数器、全部可变状态和配置指纹。墙钟时间属于日志元数据，不参与确定性比较。
+## Eating effects
 
-验收：从初始状态直接执行 A+B，与执行 A 后保存/恢复再执行 B，最终状态和游戏事件一致。第一版世界可固定布局；种子接口仍保留，以便后续生成世界。
+Apply component processing and explicit pair rules before deriving eating distributions. Sample components independently, clip each result at zero, and sum nutrition/damage separately. Complete clearance uses damage mean=std=0. Do not replace this with one combined normal draw followed by clipping.
 
-## 后续 LLM 边界
+The internal trace records distribution parameters, actual draws, clipped effects, and actual state changes after bounds. Public events expose none of those numbers.
 
-自然语言解析器只生成 Action，统一走现有校验。叙述器只接收公开事件，不接收 GroundTruth。稳定的机器字段和模板反馈作为事实来源。正式 Agent 应运行在独立进程/容器或严格工具代理后，不能读取本仓库的研究者文件；单纯在 prompt 中要求不看答案不构成隔离。
+## Public/private events
 
-## 跨局文档访问边界
+Record run/chain/episode identity, action/event indices, game time, config fingerprint, input and validation outcomes. Private events add rule matches, exact state/effect changes, and sampling metadata. Public events contain only what the agent actually saw. IDs must be stable counters rather than timestamps.
 
-传承文档仅由 harness 在新 episode 开局注入一次，不作为可搜索文件提供。Agent 可主动把可见内容写入本局工作空间；历史退出上下文后，只有它自主保存的内容仍可用。研究者档案和原始运行日志与 Agent 工具隔离。新局初始化与普通 restore/reconnect 必须区分，后者不重新注入开局文档。新 episode 创建空工作空间；旧文件归档到研究者侧且不向 Agent 暴露。临时执行器、缓存与会话状态也不得将旧局内容带入新局。普通 restore 需恢复本局匹配的工作空间与上下文，不重新初始化。全历史超出窗口时的呈现策略待确认。
+Health/satiety and deltas are English descriptions. Game time and action cost are exact. inspect provides sensory cues but not safety, hidden toxicity, neutralization flags, thresholds, or effect distributions. Error details and debugging endpoints must obey the same boundary.
 
-## 死亡后的文档提交阶段
+## Inheritance lifecycle
 
-这是 harness 的独立终局阶段，不是模拟器的新行动。保留终局观察和剩余上下文，只开放读取本局文件及提交/跳过功能，不开放游戏行动、原始档案或隐藏真值。允许完成提交所需的受限工具往返，预算待确认。提交内容必须由 Agent 生成，不自动总结或截取旧日志。记录提交/跳过、词数校验、模型和工具开销；阶段完成后归档并销毁 Agent 可访问的旧局状态，再初始化下一局。
+1. Start a chain with immutable rules; start each episode with a fresh world and empty agent workspace.
+2. Insert all prior submitted notes once at the opening, as ordinary context.
+3. Run with an explicit sliding window. No automatic summary or history restoration.
+4. On death, stop world tools. Offer one optional note stage; allow bounded reads of current files but not discarded history or hidden truth.
+5. Accept one agent-authored English note of at most 150 words, or skip. Archive privately and destroy agent-accessible episode state.
+6. Start a new episode. Do not expose old files, caches, process sessions, logs, or the note archive as tools.
 
-## 游戏时钟
-
-公开经过游戏时间、剩余时长和行动耗时。只有成功的世界行动推进时钟，模型/文件工具/网络耗时不推进；现实延迟与调用预算单独记录。无效行动不得推进游戏时间或 RNG。
-
-## 传承链与单局标识
-
-chain 绑定不可变的规则配置指纹，episode 绑定 chain_id、episode_id 与采集种子。同一 chain 的食材名称、属性、机制和参数固定；新局重置状态与工作空间，采集序列可以变化。恢复时同时验证 chain 与配置指纹。规则变更开启新 chain；首版使用一套静态规则即可。
-
-## 健康与饥饿的公开投影
-
-公开 Observation 与事件只返回确定性的文字状态和症状，不包含健康/饱食度精确值、增减量或等价比例。研究者内部 trace 保留数值；两类输出采用不同结构和白名单投影，不能靠在 CLI 隐藏字段来隔离。区间和模板词表待确认，游戏时钟、剩余时长与行动耗时已确认精确公开。
-
-## 食材感官观察
-
-inspect 返回固定模板的颜色、气味、质地与处理变化，不返回 safety、toxicity、detoxified 等隐藏字段或同义的安全判断。内部规则标记与公开描述分开定义。对照检查未处理、不同加工状态及不同食材，确保感官线索可学习但不会成为通用安全标签。具体映射待食材表定稿。
-
-## 食用时的效果抽样
-
-cook 只更新加工状态和效果参数，不抽样实际营养/伤害。成功 eat 才调用效果 RNG、结算并消耗物品。无效请求、观察、再次烹饪、事件读取及存档恢复均不重抽实际效果。研究日志保存该次抽样及实际状态变化；采集 RNG 与效果 RNG 分开保存。双成分采用独立抽样、逐成分负值归零后求和；配对规则先改分布参数，完全中和目标毒性须将其 mean/std 都置零。字段相关性及取整规则待确认。
+The exact word counter, overflow policy, note-stage budget, non-death behavior, retry/idempotency rules, and history-over-context-limit behavior remain open. Do not silently truncate or summarize an ever-growing note archive.

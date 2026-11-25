@@ -1,32 +1,38 @@
-# 组员协作与分发
+# Team handoff and contribution guide
 
-## 当前可共享内容
+## Current handoff
 
-当前是规格仓库，尚不能运行。可以先让组员审阅行动、规则与计划。代码首版完成后再发布可玩的模拟器。已确认每位组员在本地运行自己的 FastAPI 服务；不提供集中服务地址。具体安装或打包方式待确认。仓库默认私有；协作者邀请和通知需要另行提供账号与授权，目前未添加成员或发送消息。
+This is a documentation repository, not a playable simulator. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Installation and packaging are not yet selected.
 
-## 贡献流程
+The repository is private. No collaborators have been invited and no messages or release announcements have been sent. A public license has not been selected.
 
-从 main 建立任务分支，例如 feat/simulator-core、feat/ingredient-rules、docs/player-guide。一次 PR 聚焦一类改动，写明行为变化、涉及规则和验证结果。新增/修改规则需更新 ruleset_version、规则文档与边界案例。正式实验中不修改已冻结的配置。
+## Language policy
 
-## 食材贡献模板
+Use English for developer/research documents, ingredient IDs/names/descriptions, rule explanations, prompts, schemas, tool descriptions, requests/responses, agent messages, symptoms, errors, and release instructions. Owner-assistant planning can remain Chinese. Do not put Chinese aliases into experimental observations as an extra clue.
 
-1. 稳定 ID 与虚构名称。
-2. 复用的机制，以及所有参数。
-3. 原始外观、处理后线索、食用反馈。
-4. 单次阈值、顺序、重复处理、不可逆行为。
-5. 至少一个安全例、一个失败例和边界两侧例。
-6. 是否与已有食材共享潜在属性，哪些内容可用于迁移评测。
-7. 明确标注：开发者真值 / 玩家可见信息。
+## Contribution workflow
 
-不要直接给食材增加自由文本判断器。新机制先讨论并补引擎处理器，再加入数据。
+Branch from main for a focused change, such as feat/simulator-core, feat/ingredient-rules, or docs/player-reference. A PR states behavioral changes, affected rules, and validation. Review changes to settlement or rule semantics before merging. A frozen experiment configuration is immutable; rule changes start a new ruleset/chain.
 
-## simulator-v0.1.0 发布清单
+## Ingredient contribution checklist
 
-- 干净环境安装与启动说明、依赖版本及基础验证命令。
-- 不含答案的玩家指南，以及单独的研究者规则文档。
-- 五种食材、一个固定世界、逃脱和失败的验证轨迹。
-- 存档恢复、确定性验证、公开日志示例。
-- 已知限制：原子行动、最多两种食材组合、无延迟效果、规则尚未经过正式难度校准。
-- Git tag 与 release notes 对应同一提交；发布前检查没有密钥、个人数据和生成日志。
+1. Stable English key and display name; exactly one source portion per ingredient component.
+2. Raw nutrition/damage mean/std and every state-dependent override.
+3. Explicit allowed operations, single-action thresholds, flag priority, and irreversibility.
+4. English sensory cues that do not reveal safety or numerical effects.
+5. Pair target, current operation, trigger duration, helper costs, persistence, and heat-hazard exceptions.
+6. Boundary, order reversal, repeated processing, pair-input order, and save/restore examples.
+7. Clear separation of hidden rule data and public text.
 
-开发者协作仓库可以包含真值；研究 Agent 只获得运行接口和公开玩家资料，不能获得仓库访问权限。公开发布与开源许可证另行决定，目前不添加许可证、不邀请成员、不发布 release。
+Use registered handlers; do not add eval expressions, free-form rule judges, or model-based outcomes. A new mechanism requires a reviewed handler and meaningful checks, not only a configuration row.
+
+## First release checklist
+
+- Clean local installation and startup, dependency versions, and API usage.
+- Separate player reference and hidden developer catalogue.
+- Reviewed content, world configuration, survival/failure trajectories, and public trace examples.
+- Save/restore and seeded determinism checks.
+- Known limits: atomic actions, no delayed toxicity, two source portions maximum, coarse health/hunger text, and draft balance until piloted.
+- Tag/release notes match the tested commit; no credentials, personal data, or generated run archives are committed.
+
+Agents receive public tools and the player reference, not repository access. Developer access to truth must not become an agent filesystem or debugging endpoint.

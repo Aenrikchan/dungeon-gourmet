@@ -1,59 +1,63 @@
-# 分步实现计划
+# Implementation plan
 
-本轮只创建文档和 Git 仓库。以下按依赖排序；后续开始实现时逐项完成，不预设日历日期。
+This phase creates documentation, not simulator code. Work proceeds in dependency order; no calendar dates are committed.
 
-## 第 0 步 评审并冻结首版规格
+## 0. Review and freeze the first ruleset
 
-阅读范围、模拟器、食材及接口文档。确认时间规则、毒性结算、单次阈值、首版食材和分发方式。记录更改，形成 ruleset v0.1。当前数值均可调整。
+Review the 20-ingredient draft and pair rules. Decide gathering balance, global survival numbers, symptom intervals, same-species pairing, rounding, field correlation, and timing boundaries. Separate approved mechanics from candidate content. Begin integration with a small representative subset, then enable all 20.
 
-验收：每种行动有合法/非法例子；每种食材有可手算结果；没有依赖 LLM 裁定的隐藏规则。
+Acceptance: every action and rule has hand-computable examples; no outcome requires an LLM judgment; unresolved choices are not silently implemented as facts.
 
-## 第 1 步 建立最小工程与类型
+## 1. Establish the minimal project
 
-建立 Python 包、FastAPI 服务入口、开发依赖和本地运行说明。定义 Action、WorldState、ItemState、Observation、StepResult；实现配置校验和稳定实例 ID。保持单个本地 FastAPI 服务，避免额外前端、数据库服务和多 Agent 框架；存储方案待确认。
+Create the Python package, local FastAPI entry point, validated state/action/result types, configuration loader, stable IDs, and installation instructions. Prefer a single process initially. Finalize dependency versions and storage without adding a separate database service or frontend.
 
-验收：能加载有效配置；无效机制、缺失字段、非法范围被拒绝；安装和导入可在干净环境复现。
+Acceptance: install/import in a clean environment; reject missing fields, invalid parameters, unknown handlers, and broken references; public responses are separate from internal state.
 
-## 第 2 步 实现生存状态机
+## 2. Build the survival state machine
 
-先用安全饼完成 reset、inspect、gather、eat、wait；加入容量、饥饿、时间和终局；水和燃料不限量。将校验与状态修改分离。
+Implement reset, inspect, gather, eat, wait, inventory, hunger, irreversible health damage, clock, and terminal states. Use a simple control ingredient first. Unlimited water/fuel require no balances or collection actions.
 
-验收：一条手工行动序列可活到实验时长；死亡、时长完成和行动上限能分别重现；非法行动与终局行动无副作用。验证饱食度恰好耗尽和超限边界。
+Acceptance: a scripted path reaches the horizon; death, action limits, invalid requests, and capacity boundaries are reproducible. Timing matches the reviewed settlement convention.
 
-## 第 3 步 加入烹饪和食材机制
+## 3. Add processing and ingredient content
 
-实现 soak、boil、roast 的时间成本，依次增加雾帽菌、青刺根、薄壳豆、赤纹果。先完成通用历史/标记，再写白名单处理器。随后按确认后的接口加入最多两种食材组合与显式配对规则（如毒性中和），不引入通用配方引擎。
+Implement soak/boil/roast, persistent histories and flags, one/two-portion cooking, provenance, and explicit pair handlers. Introduce the small mechanism set first, then all 20 ingredients and the reviewed pair table. Cooking updates distributions only; eating performs seeded Gaussian sampling, per-component zero-clipping, and summation.
 
-验收：食材文档中的六组测试通过；同种食材的不同实例互不污染；阈值前后、顺序变化、焦化不可逆均有明确结果。验证配对规则优先级、成分上限、输入消耗和成品生成，不允许合并成品绕过两种食材限制。
+Acceptance: threshold/order/irreversibility checks, pair input-order checks, repeated processing, zero-noise behavior, full clearance, harmful helpers, and the two-source limit all match the frozen catalogue.
 
-## 第 4 步 公开观察与本地 API
+## 4. Expose English observations and local API
 
-实现公开字段白名单、反馈模板及本地 FastAPI 路由。通过自动生成的接口文档进行人工调试，Agent 使用 HTTP + JSON 调用。另写不含规则答案的玩家指南。首版不做集中部署或多用户平台。
+Implement sensory and symptom templates, exact game time, public field allowlists, documented routes, and a player guide. Use FastAPI's generated API documentation for manual debugging. No hosted multi-user system is needed.
 
-验收：普通玩家可完成整局；所有动作都有清楚反馈；公开结构不含隐藏属性、机制名、阈值或内部事件。直接检查输出对象，而不只检查文本关键词。
+Acceptance: a teammate can complete an episode through the API. All player-facing language is English; hidden values/flags never appear in public objects, errors, or tools.
 
-## 第 5 步 存档和复现
+## 5. Implement persistence and replay
 
-加入版本化存档、配置指纹、RNG 状态及公开/内部双日志；实现保存后继续和恢复后继续的比较。
+Add versioned snapshots, config fingerprints, independent RNG state, and private/public event streams. Confirm that save/restore and uninterrupted runs yield identical continuations.
 
-验收：相同行动结果一致；恢复前后行为一致；错误版本存档拒绝加载；事件足以定位一次错误结算。
+Acceptance: mismatched versions/configs fail clearly; restored events are not re-applied; inspections/restoration do not draw new effects.
 
-## 第 6 步 首版验证和组员分发
+## 6. Playtest and distribute simulator v0.1.0
 
-完成固定教学世界的持续生存/提前死亡轨迹；请组员按玩家指南试玩，记录无法理解、过难、过易和规则歧义。确认规则后标记 simulator-v0.1.0，并发布 release notes。
+Provide clean installation/startup instructions, one reviewed world configuration, player reference, developer catalogue, known limitations, and example public traces. Test survival difficulty and ingredient/pair exposure across seeds. Tag/release only after validation.
 
-验收：另一位成员能从全新环境安装、运行一局、恢复存档，并根据食材模板添加一种复用现有机制的食材。只在此阶段完成后开始扩大食材库。
+Acceptance: another member can install, run, save/restore, and add an ingredient using an existing handler. Confirm that a safe-food policy does not trivialize the research task and rare pairs do not make it unlearnable.
 
-## 第 7 步 后续研究运行器
+## 7. Build the minimal custom harness
 
-自行实现最小 harness：接模型 API、结构化行动与文件工具、显式滑动上下文和三种记忆条件。不启用自动摘要、反思、记忆注入或历史恢复；审计实际请求内容和持久工具状态。先做低成本试运行，再冻结正式实验配置。记忆访问计费、文件版本和工具日志从此阶段开始实现。
+Add provider calls, neutral file/search tools, explicit context trimming, budgets, and action tools. No automatic summaries, reflection, memory injection, or hidden history continuation. Inspect actual model request contents, SDK/provider session behavior, and surviving executor state.
 
-跨局机制新增任务：按确认后的协议实现可选的 150 词 Agent 自写文档、开局呈现、episode/chain 标识与空间隔离。已确认只开局注入一次、每局空工作空间、死亡后可选提交一次（可读本局文件）。链内规则已确认为固定，各局采集种子可不同。仍需确认提交预算、计词与三种条件的关系；不得将自动摘要当作该功能。
+Implement chain/episode IDs, fresh workspaces, optional post-death English notes, and opening-only inheritance. Resolve word counting, note-stage budgets, non-death endings, and total archive overflow before running chains.
 
-## 第 8 步 评测与记忆干预
+Acceptance: only submitted notes cross episode boundaries; opening notes cannot be re-read once outside context unless the agent saved them itself; restore does not repeat opening injection.
 
-建立独立评测分支、模拟器真值评分、相关/无关记忆修改与配对分析。根据试运行成本决定是否采用 proposal 中的 10 seeds × 3 条件。最后再考虑异构多 Agent 讨论。
+## 8. Freeze evaluation and memory experiments
 
-## 可拆给组员的工作
+Reconcile inherited notes with self-organized memory, searchable raw experience, and no-persistent-memory comparisons. Add isolated prediction branches, simulator labels, targeted/irrelevant memory edits, and chain-aware analysis. Do not treat episodes in one chain as independent repeats.
 
-核心负责人维护状态与接口。接口冻结后，食材成员补配置、线索和边界案例，交互成员完善模板和玩家指南，验证成员编写独立轨迹与复现检查。各项工作通过 PR 合并，避免多人同时修改状态结算顺序。这里没有预设人数或分配具体成员。
+The earlier proposal's 10 seeds × 3 conditions is a resource-planning candidate, not a committed protocol. Additional models and peer discussion come last.
+
+## Team task boundaries
+
+One owner maintains state/settlement interfaces. After they stabilize, contributors can extend ingredient data and cues, improve English player documentation, or validate independent trajectories. No team size or named assignments are assumed.

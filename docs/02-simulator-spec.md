@@ -1,96 +1,77 @@
-# 模拟器规格 v0.1 草案
+# Simulator specification
 
-本规格给出可实现的第一版默认值，不代表已验证的游戏平衡。时间和资源的单位均为游戏单位，与真实食物安全无关。
+Status: confirmed behavior plus explicitly marked draft defaults. No runtime exists yet. Time units are fictional game minutes.
 
-## 状态
+## State
 
-| 对象 | 字段 |
+| Entity | Required information |
 | --- | --- |
-| 世界 | schema_version、ruleset_version、seed、RNG 状态、elapsed_minutes、decision_count、status |
-| 玩家 | health 0–100、satiety 0–100；水和燃料不限量，不设可消耗余额 |
-| 地图 | 单一营地；外出采集是一次消耗时间并返回营地的行动，不模拟路线或独立野外位置 |
-| 物品实例 | instance_id、ingredient_id、location、processing_flags、operation_history |
-| 运行 | 累积事件、终局原因；存档不将历史事件当作玩家当前上下文 |
+| World | Schema/ruleset versions, configuration fingerprint, elapsed time, successful-action count, terminal status, RNG states |
+| Player | Internal health and satiety; both numeric and hidden from public responses |
+| Inventory item | Stable instance ID, one or two source components, processing histories, state flags, effect parameters |
+| Component | Ingredient ID, source ID, persistent flags, operation history, pair-effect flags |
+| Episode | Chain ID, episode ID, seeds, counters, public and internal events |
 
-初始草案：health=100、satiety=60、elapsed=0。营地库存容量暂定 12 份，每份不可分割；单次 cook 可用一或两份输入生成一份成品；水和燃料为营地无限供应，不占库存容量，不提供取水或收集燃料行动。装备假定具备，不另外建工具耐久。物品必须只有一个位置，食用后从世界移除。静态食材配置不存入玩家观察。
+Draft defaults inherited from early planning: health 100, satiety 60, satiety ceiling 100, inventory capacity 12, horizon 120, and action guard 60. These are not frozen or tested. In particular, long cooking costs may require a longer horizon or a lower hunger rate.
 
-已确认目标：在固定实验时长内持续生存、维持健康，不设逃脱或指定配方任务。地图已确认采用单一营地加外出采集；采集产出与食材配置尚待确认；水和燃料已确认为无限供应；取消三房间布局与房间移动。实验时长、初始资源和消耗数值仍为待校准草案。
+Water and fuel have no consumable balances. Tools are assumed available. An item is indivisible; eating consumes the entire item. Cooking removes input items and creates one new item while retaining their component provenance.
 
-## 已确认的随机采集方式
+## Actions
 
-Agent 不能选择类别或具体食材，每次采集带回固定数量、随机种类的食材。抽样使用独立且可保存的采集 RNG，相同配置、种子与采集序列可复现；观察和烹饪等非采集行动不消耗采集 RNG。具体份数、耗时、候选池和权重、同批重复与容量处理待确认。随机结果不保证食材覆盖，正式实验前需检查种子间接触差异。
-
-首条中和机制已确认采用“指定两种食材共同加工达到条件即可触发”，不要求辅助食材预处理；只处理中和规则指定的毒性，重复触发不能无限减伤。具体搭配、操作与时长待定。
-
-## 数值噪声待定项
-
-同种食材机制和加工条件固定，用户要求数值加入噪声；已确认每次结算重新抽样，以基准值和噪声幅度配置（如 0±0、10±2）；分布采用 Normal(mean, std)，± 表示标准差，std=0 直接返回均值。营养与伤害仅在成功 eat 时抽样，cook 仅更新分布参数；具体参数、营养与伤害的字段相关性和取整仍待确认。双成分按各自经配对规则修改后的参数独立抽样，各自负值归零后求和；不使用整份成品的单独结果分布。抽样值按 max(0, sampled_value) 处理，正值不设额外上限；健康最低 0、饱食度最高 100 的状态限制仍独立生效，不能把超出生命值的伤害误报成实际扣除量。确定性是指相同配置、种子和行动可复现，不意味着所有数值没有随机变化。噪声也必须由受控 RNG 产生并可存档恢复，不使用现实时间或未记录的全局随机源。
-
-## 传承链内的规则稳定性
-
-同一 chain 内各 episode 的食材名称、隐藏属性、加工机制与参数保持不变，绑定同一 ruleset/config 指纹。每局重新初始化游戏状态与工作空间，采集序列可使用不同 episode seed；相同 seed 与采集序列仍可复现。chain_id、episode_id、规则指纹和各局种子由研究者记录，Agent 不获得隐藏配置。修改规则应开启新 chain，不能静默沿用旧链。首版可先只提供一套固定规则，不为链间生成器增加实现负担。
-
-## 已确认的组合范围
-
-首版允许最多两种食材组合，交互效果（如毒性中和）用明确写死的规则实现。已确认：cook 直接接收一或两份库存物品，不增加独立 mix 行动；消耗输入并生成一个新成品实例。可先分别加工，再一起烹饪。食用时消耗整份成品。每种数量固定为一份，不支持连续配比；同种两份是否允许尚待确认。已确认双份组合成品可单独再次煮、烤或浸泡，但不可再与任何其他物品共同加工，即使新增的是已有同种食材也不允许。单份加工成品仍可与另一单份物品组合；上限按来源份数追踪，不能仅数不同食材种类。营养与毒性已确认默认相加：先计算各成分本次加工后的结果，再应用明确命中的配对效果，最后分别相加；不自动稀释。
-
-## 行动协议
-
-所有请求有 type 和对应参数；未知字段、未知操作、非整数时长、错误类型或越界参数返回错误。错误行动不改变世界、时间和 RNG；外部运行器仍应计入调用预算。模拟器的 decision_count 只统计成功行动。
-
-| 行动 | 参数与前置条件 | 时间 | 资源与效果 |
+| Action | Input and validation | Game cost | Result |
 | --- | --- | --- | --- |
-| inspect | 营地库存内 instance_id | 1 | 返回外观与可感知加工状态 |
-| cook | item_ids 长度为 1 或 2、operation、duration=1..30；输入实例必须不同且在库存中 | duration | 消耗全部输入，生成一份成品；仅消耗时间 |
-| eat | 库存内一份物品 | 1 | 完整食用并移除 |
-| gather | 不接收目标类别或食材参数 | 待确认 | 外出并返回营地，固定份数、随机种类；具体份数、权重与库存满时行为待确认 |
-| wait | duration=1..30 | duration | 仅推进时间 |
+| inspect | One accessible inventory instance ID | Draft: 1 | Sensory description and observable processing state |
+| gather | No requested ingredient/category | Open | Return a fixed number of randomly selected portions to camp |
+| cook | One or two distinct item IDs; soak/boil/roast; integer duration | Requested duration; draft allowed range 1–30 | Consume inputs, update component states, apply pair rules, create one item |
+| eat | One inventory item ID | Draft: 1 | Sample and apply nutrition/damage, then consume the item |
+| wait | Integer duration | Requested duration; draft range 1–30 | Advance time only |
 
-加工：soak、boil、roast 仅消耗指定的游戏时间；水和燃料不限量，不扣资源、不返回水或燃料不足错误。重复加工允许，每次都消耗时间。
+Reject unknown fields, invalid types, duplicate instance IDs, inaccessible items, invalid durations, capacity violations, and actions after termination. A rejected request changes no world state, counters, IDs, or RNG states. Harness call budgets still account for rejected requests.
 
-## 健康与跨局延续
+Gather quantity, weights, with/without-replacement sampling, capacity behavior, and cost are unresolved. The content catalogue does not automatically select all 20 ingredients for every run.
 
-已确认：健康不恢复；食用食物可补充饱食度，但不回血。中毒与饥饿伤害永久累积到本局结束，健康归零即死亡，本局不复活、不继续行动。
+## Source portion limit
 
-死亡后的下一局是新 episode，不是恢复死亡存档。Agent 可以选择留下最多 150 词的文档，后续每局开局能看到此前各局留下的所有文档。文档必须由 Agent 自行撰写，harness 不代写、不总结旧记录，也不补充隐藏真值。用户强调：若未自主保存为记忆，这些内容仍会随上下文滑出而遗失。
+A one-component processed item may be cooked with another one-component item. A two-component dish may only be cooked alone; it cannot receive another item, even one of an existing ingredient type. Track original source portions, not item IDs or merely distinct species. Whether two different portions of the same species may be combined remains open.
 
-已确认访问边界：此前各局的文档仅在新局开局注入上下文一次，之后没有重新读取或检索原始文档的工具，也不自动重复注入。Agent 可以在可见时自主摘录或整理到本局记忆文件；没有保存的内容随滑动窗口退出而不可再访问。完整历史文档保存在研究者侧，不映射到 Agent 文件系统，重连或普通存档恢复不得再次触发开局注入。
+## Effect distributions
 
-已确认工作空间边界：每个新 episode 创建空工作空间，上一局的记忆文件不继承。跨局可用内容仅来自 Agent 选择提交的最多 150 词文档，并遵循开局一次性注入规则。旧工作空间可归档供研究者分析，但不得通过 Agent 文件、日志、工具或进程状态再次访问。普通存档恢复继续使用同一局的工作空间，不应被当作新局清空。
+Nutrition and damage use Normal(mean, std), with nonnegative finite configuration parameters. The notation 10±2 means mean 10 and standard deviation 2, not a bounded interval. A zero standard deviation returns the mean without consuming RNG.
 
-已确认死亡后的提交阶段：世界终止后，harness 提供一次可跳过的传承文档提交机会，保留终局反馈与当前滑动上下文，可读取本局已有记忆文件。不允许游戏行动、不揭示隐藏真值、不回放已滑出窗口的经历或原始历史文档。该阶段是一次提交机会，可包含受限的文件读取工具往返，不等于只允许一次模型 API 调用；具体调用与读取预算待确认。Agent 自行撰写最多 150 词或选择跳过，提交结束后归档并清空本局工作空间。此为显式的终局传承任务，需与局内自发记录分别分析；不引入 harness 自动总结。
+Cooking changes state and distribution parameters; it never samples actual nutrition/damage. Successful eating samples each component independently after pair effects. Each sampled value is clipped with max(0, x), and the resulting nutrition and damage are separately summed. There is no additional positive cap on effect values. Health/satiety state bounds are applied afterward.
 
-待确认边界：计词方式、全历史超出上下文时的处理，以及正常完成时是否也能留文档。此机制由后续 harness 管理，不改变模拟器终局不可行动的原则。
+Complete neutralization sets the target damage mean and std to zero. Removing only the mean would leave positive damage after clipping. The distribution after zero-clipping is not a normal distribution; configured mean/std describe the underlying draw.
 
-## 游戏时间与现实时间
+Nutrition-versus-damage correlation within a component and rounding policy remain open. The catalogue proposes explicit parameters but does not silently resolve those global choices.
 
-游戏时间仅由成功的世界行动推进。公开经过时间、剩余时长及行动耗时；模型思考、文件读写、HTTP 等待及重试不消耗游戏时间，其现实耗时与调用成本由研究日志另行记录。无效行动不推进游戏时间，但由 harness 调用预算限制，不能无限重试。所有烹饪时长使用游戏单位。精确行动成本与总时长仍待校准。
+## Game clock and settlement
 
-## 时间与结算顺序
+Only successful world actions advance game time. Model thinking, file operations, HTTP delays, and retries do not. Record wall-clock cost separately. Public responses expose exact elapsed/remaining game time and action duration.
 
-每次成功行动是原子事务：
+Proposed atomic settlement, retaining the earlier draft timing convention:
 
-1. 在行动前状态上完成参数、所有权与容量校验。
-2. 结算操作本身：cook 更新加工状态和效果分布参数，不抽样营养/伤害；eat 对营养和伤害抽样一次后结算并消耗物品；gather 抽样并入库。
-3. 累加 elapsed_minutes，satiety 减少行动分钟数，最低 0。
-4. 饥饿伤害等于 max(0, 行动分钟数 - 行动效果结算后的 satiety)，在减少饱食度前计算；health 最低 0。例如行动前剩 3 饱食度，等待 5 分钟，损失 2 健康。食用先增加饱食度，再结算这 1 分钟。
-5. 增加 decision_count，生成内部事件和公开反馈。
-6. 判定终局：死亡优先；health=0 为 dead。达到实验时长为 horizon_reached，表示完成观测期而非失败。另设行动数保护上限 action_limit；达到后终止并单独记录，不等同于完成观测期。120 分钟和 60 次行动仅保留为待评审的旧参数，具体时长与限额后续确认。没有 escaped 状态。
+1. Validate the complete action before any mutation or draw.
+2. Execute the action effect: update cooking parameters, sample eating effects, or draw gathered items.
+3. For duration t and post-effect satiety s, apply hunger damage max(0, t-s), then set satiety=max(0,s-t). Health cannot fall below zero. Eating therefore replenishes satiety before its action-time drain.
+4. Advance time and successful-action count; record private events and public text.
+5. Check death first, then horizon completion, then the action guard. Death is terminal; horizon completion is normal observation completion, not failure. Distinguish action_limit from horizon_reached.
 
-终局后所有行动均返回 terminal 错误，不再改变状态。第一版不做行动中途打断和延迟效果；这应在玩家说明中明确。
+The satiety drain of one unit per minute is a draft balance value. Actions are atomic, with no mid-action interruption or delayed toxicity in v0.1. Horizon overshoot behavior needs a final decision before implementation.
 
-## 可观察信息
+## Public observations
 
-已确认：Agent 通过文字描述感知健康、饥饿及其变化，不获得 health/satiety 精确值、数值增减量或等价百分比/进度条。内部依然按精确数值结算，研究者保留完整真值。
+Return camp/inventory identifiers and names, processing history, exact game time, and deterministic English descriptions. Do not return exact health, satiety, nutrition, damage, hidden thresholds, safety labels, neutralization flags, or hidden configuration.
 
-首版采用确定性的区间与事件模板，例如“有些饥饿”“腹部剧痛”“身体十分虚弱”；具体区间、阈值和模板词表待确认。相同内部状态和可观察事件映射到稳定描述，不调用 LLM 自由叙述；文本、公开 JSON、错误、存档接口和日志均不能向 Agent 泄露隐藏数值。
+Example state wording: “You feel hungry.” / “Your body feels weak.” / “A sharp cramp passes through your stomach.” These are draft phrases; health/hunger intervals and symptom mappings must be defined before coding. Sensory cues describe appearance, smell, and texture, not whether an item is safe. The ingredient catalogue is researcher-only.
 
-可公开营地、库存实例 ID、虚构名称、已执行操作与时长。已确认精确公开经过时间、剩余实验时间和每次行动耗时；健康与饥饿仍只给文字描述。食材的安全性、毒性、营养数值和隐藏规则不公开；inspect 已确认提供稳定的颜色、气味、质地与加工后的感官变化，但不直接说明有毒、安全或已解毒。线索不是安全性判定器，需结合食用反馈和经历理解。
+## Death and inheritance
 
-食用后的反馈描述饱腹感、症状和身体状态，不给精确伤害或营养增量。终局可报告死亡或完成时长，但不额外揭示隐藏死因规则。
+Health never regenerates. Death ends world actions immediately. The harness then offers one optional note-submission stage, using terminal feedback, surviving context, and current files. It provides no hidden truth, replay of old experiences, or world actions. Submit at most 150 English words or skip, then archive/reset the workspace.
 
-感官描述使用固定模板，不能按隐藏毒性简单输出“危险/安全”的同义表述。共享线索可以成为归纳证据，但不要求所有同色/同味食材都具有相同毒性。具体线索映射随食材规则一起冻结，并保持链内稳定。
+At a new episode opening, show all previous submitted notes from the same chain exactly once. Do not expose their original archive as a file/search tool. The agent must save useful information itself before it leaves context. Ordinary restore/reconnect does not repeat the injection.
 
-## 首版验收
+Each new episode has an empty workspace. Hidden rules and ingredient names remain fixed across the chain; collection seeds may change. Rule changes start a new chain. Word counting, overflow handling, terminal-stage budget, and whether non-death endings permit a note are unresolved.
 
-相同配置、种子和行动序列得到完全相同的状态与事件。所有非法行动无副作用。库存中实例不重复，时间与健康/饱食度保持合法范围，终局不可继续。至少存在一条活到实验时长的可验证轨迹，以及中毒、饥饿和行动上限的边界轨迹。完成时长与提前死亡分别记录；具体健康表现指标后续确认。
+## Acceptance criteria
+
+Identical configuration, seeds, and actions produce identical states/events. Invalid actions have no effects. Provenance and inventory IDs remain consistent. Terminal worlds cannot resume actions. At least one validated trajectory survives the chosen horizon, and poisoning, starvation, capacity, and termination boundaries have meaningful checks. Restoring a checkpoint reproduces the same continuation without repeating draws or opening notes.

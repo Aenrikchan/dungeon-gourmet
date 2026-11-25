@@ -1,98 +1,292 @@
-# 初始食材与隐藏规则 v0.1 草案
+# Ingredient catalogue and hidden rules
 
-开发者与研究者文档。不要将本文件、规则配置、内部事件或包含答案的测试提供给参与实验的 Agent。名称与规则均为虚构，不是现实烹饪建议。
+Version: content draft 0.2. Contains exactly 20 fictional ingredients and 10 proposed pair interactions. Audience: developers and researchers only. Do not place this document in an experimental agent's workspace or prompt.
 
-## 已确认的感官线索边界
+The user requested this catalogue; all new names, thresholds, distributions, and recipes below are authored proposals awaiting review/playtesting. They are not implemented or empirically balanced. These fictional rules are unrelated to real-world food safety.
 
-inspect 提供颜色、气味、质地和加工后可观察变化，使用稳定模板；不直接给出“有毒”“安全”“已解毒”或隐藏机制标签。Agent 需结合食用后果比较归纳，不能只依赖 inspect 获得安全答案。表中线索仍为草案，具体映射与规则一起 review；避免将褪色等变化设计为全食材通用的解毒证明。链内线索稳定，研究者记录完整映射。
+## Reading the parameters
 
-## 已确认的固定机制与数值噪声
+N means nutrition added to satiety; D means food damage deducted from health. Values are mean±standard deviation of a normal draw. Each component's N and D are drawn only when eaten, clipped individually at zero, then summed across components. No upper effect cap is added. State ceilings/floors still apply. 0±0 is exactly zero and consumes no RNG.
 
-用户要求：同种食材遵循固定机制，但数值加入一定噪声。加工条件与中和逻辑仍明确且链内固定，不把解毒成功与否变成随机判定。已确认每次结算重新抽样，不在食材生成时固定偏差。数值用基准值与噪声幅度表达，例如伤害 0±0 或 10±2；示例不是最终食材参数。分布已确认为正态分布，幅度表示标准差；各字段参数和取整方式仍待确认；已确认抽样后负值归零、正值无额外上限。既有食材表数值先视为基准值，而非保证每份食材的实际值。不得在实现中擅自给阈值或安全判定加噪。
+One full portion of each input is used. No fractional ratios, standalone mix action, or third source portion exists. A dish may be reprocessed without adding ingredients. Pair effects happen after component processing, before eating-time sampling.
 
-## 每次结算抽样的设计边界
+## Proposed rule conventions
 
-用户选择每次结算重新抽样，以模糊单次效果与部分边界情形。0±0 表示确定为零，10±2 表示带噪基准值；± 已确认为标准差：10±2 表示 Normal(mean=10, std=2)，不是 8–12 的硬范围；std=0 时直接返回均值，不进行随机抽样。营养、伤害等结果字段拟用相同的参数结构。已确认：加工仅改变食材状态及营养/伤害的分布参数，不抽取实际效果值；eat 时对实际营养和伤害抽样并一次性结算，物品随后消耗。重复加工不能刷随机数值；无效 eat 不消耗效果 RNG。已确认双食材按成分独立抽样，各成分负值归零后再求和，不为整道配方额外定义结果分布。营养与伤害字段的相关性及取整规则仍待确认。inspect、刷新观察、存档与恢复不能重抽已经结算的结果。
+These conventions make the draft executable in principle; they remain content-design proposals until reviewed.
 
-即使采用正态噪声，不同均值/方差的分布仍可能随样本增加被区分；噪声本身不能阻止无限样本下的规律估计。研究应结合可重叠的结果范围、文字观察区间、有限行动/生命预算及评测留出来校准难度，不能声称加噪即可保证不可识别。0±0 是确定零值；其他分布按 Y=max(0,X)、X~Normal(mean,std) 处理，不重新抽样负值、不设正向额外上限。这是零点带概率质量的裁剪正态变量，不是条件截断正态；mean/std 指裁剪前参数，不能当作最终均值/标准差。研究者记录实际伤害/营养及状态截断后的实际变化。
+- Durations are single-operation durations, not cumulative totals: boil(5) twice does not satisfy boil>=10.
+- Flags latch when triggered. Earlier processing survives in the component history. Operations not listed for an ingredient leave its flags unchanged, but still consume game time.
+- A flag marked harmful is irreversible within that component. Later processing does not erase it unless a named rule explicitly does so.
+- A component has one active N/D parameter pair, selected by the priority stated in its entry. Harmful flags take precedence over ordinary preparation flags unless specified otherwise.
+- A pair clearance flag applies only to the named base hazard. It removes that hazard's D by setting mean=std=0. It does not remove heat-created hazards or alter N unless explicitly stated.
+- Pair clearance persists through reprocessing. Newly generated hazards remain possible. Repeated clearance does not accumulate numerical reductions.
+- Input order has no effect on a pair rule. Both ingredients must be present during the specified operation; a qualifying operation performed separately does not trigger the pair rule.
+- Where a pair involves a neutralizer, that neutralizer's own nutrition and damage are still evaluated normally. It is never consumed for free.
+- Multiple listed pair effects may affect separate components. This draft has one rule per unordered ingredient pair, so it needs no competing-rule priority system.
+- All 20 entries start with no preparation, damage, or pair flags. Previously processed inputs retain their states when combined.
 
-## 规则模型
+## Catalogue index
 
-第一版使用白名单机制与参数，JSON 不允许嵌入代码或 eval 表达式。每份食材保存独立状态与完整处理历史。阈值按单次操作判断，不自动累加多次时长；boil(5) 两次不能代替 boil(10)。soaked、detoxified、charred 等标记一旦生效持续保留。
+| ID | English name | Main mechanism | Raw N | Raw D |
+| --- | --- | --- | --- | --- |
+| I01 | Trail Wafer | Safe low-yield control | 15±2 | 0±0 |
+| I02 | Mistcap | Boiling removes a base hazard | 25±4 | 25±5 |
+| I03 | Thornroot | Soak before roasting; wrong order is harmful | 30±5 | 20±4 |
+| I04 | Shellbean | Boiling increases nutrition | 5±2 | 0±0 |
+| I05 | Emberberry | Roasting creates a hazard | 20±4 | 0±0 |
+| I06 | Glassleaf | Soaking removes a base hazard | 8±2 | 14±4 |
+| I07 | Ironbulb | Roasting removes a base hazard | 28±5 | 22±5 |
+| I08 | Velvetcap | Boiling improves nutrition; roasting is harmful | 12±3 | 0±0 |
+| I09 | Bitterpod | Requires soaking, then boiling | 24±4 | 18±5 |
+| I10 | Ashgrain | Short roasting helps; long roasting destroys yield | 8±2 | 0±0 |
+| I11 | Sunmoss | Naturally low, noisy damage; pair clearance | 14±3 | 3±2 |
+| I12 | Moonpear | Boiling creates a hazard | 22±4 | 0±0 |
+| I13 | Cinderseed | Boiling detoxifies; roasting creates another hazard | 18±4 | 16±4 |
+| I14 | Silkreed | Soaking improves yield; heat destroys it | 6±2 | 0±0 |
+| I15 | Frostcap | Boiling helps; extended boiling creates a hazard | 26±5 | 12±4 |
+| I16 | Copperroot | No solo detoxification; pair clearance | 32±6 | 24±6 |
+| I17 | Cloudberry | Safe noisy nutrition control | 17±6 | 0±0 |
+| I18 | Nightlentil | Roasting removes a base hazard | 10±3 | 12±4 |
+| I19 | Amberkelp | Roasting creates a hazard; soaking raises yield | 11±3 | 0±0 |
+| I20 | Echotruffle | Base hazard plus irreversible heat hazard | 27±6 | 10±5 |
 
-| 食材 | 初始与食用结果 | 处理规则 | 玩家线索 |
-| --- | --- | --- | --- |
-| 安全饼 | 营养 +15，无毒 | 无安全性变化；roast>=20 后焦化，营养变 5 | 干燥、朴素；焦化后呈黑色 |
-| 雾帽菌 | 营养 +25，未解毒食用伤害 25 | 单次 boil>=10 设置 detoxified；其他操作不解毒 | 生时有青绿色汁液；成功煮后汁液褪色 |
-| 青刺根 | 营养 +30；未解毒伤害 20；charred 时伤害 35 | soak>=10 设置 soaked；roast>=5 时，若已 soaked 且未 charred，则 detoxified，否则 charred；charred 不可逆且优先于解毒 | 生时有浑浊黏液；充分浸泡后析出沉淀；直接烤后出现黑色斑纹 |
-| 薄壳豆 | 生食营养 +5，无毒 | boil>=8 设置 cooked，营养变 30；roast>=15 设置 charred，营养变 3，焦化优先 | 生时坚硬；煮熟后软化；烤焦后发黑 |
-| 赤纹果 | 生食营养 +20，无毒 | 任一 roast>=5 设置 charred，营养变 10，食用伤害 20；不可逆 | 鲜红果皮；受热后有刺激性气味 |
+Raw D is a hidden parameter, not a safety label shown to the agent. Gathering weights, starting supplies, and whether all entries appear in every run remain open.
 
-boil、soak 不会自动逆转 charred。上述未列出的操作对安全性与营养无影响，但仍消耗时间（水和燃料不限量）。每次食用饱食度增加对应营养并截断到 100；毒性伤害从健康扣除，不提供额外死亡规则。
+## Ingredient entries
 
-## 已确认的双食材组合
+### I01 Trail Wafer
 
-用户选择首版支持组合，但最多涉及两种食材。毒性中和等交互由明确列举的配对规则裁定，不使用 LLM 判断，不引入通用化学推理或自由配方语言。原先“首版不支持混合配方”的范围已废止。
+- Stable key: `trail_wafer`. Category: preserved ration; a foraging pool may include recovered supplies, or this may be starting food only (pool decision pending).
+- Raw: N=15±2, D=0±0.
+- roast>=20 sets `charred`; charred: N=5±2, D=0±0. Other operations have no effect. No recovery from charring.
+- Public raw description: “A dry, pale wafer with a coarse edge and a faint grain scent.”
+- Public change: “The surface has darkened and crumbles into fine flakes.”
+- Purpose: a low-yield baseline that is not a universal diet solution.
 
-组合接口已确认：cook 接收一或两份输入，消耗原物品并生成一份成品；不提供独立 mix 动作。可先分别加工，再一起烹饪。每个输入为完整一份，不支持连续配比。同种两份是否允许尚待确认。成品必须保留原始成分来源和份数：单份加工成品可与另一单份物品组合；双份成品只允许独立再次加工，不能再添加任何份量，也不能和另一成品合并。再次加工分别更新各成分后，仍按已确认的配对规则和求和顺序结算。具体配对效果的持久性/重复触发方式需逐条定义，不能假定重复中和会继续减伤。不得通过递归合并成品绕过两种食材上限；具体成分追踪方式在接口确定后冻结。现有五种食材的单体规则仍是草案，不能据此推断已经定义了配对结果。
+### I02 Mistcap
 
-需逐条明确的配对规则字段：双方食材或属性、各自加工状态、触发操作和时长、目标毒性、效果是否持久、是否影响另一方毒性、营养和公开线索。已确认结算顺序：先分别计算每个成分经过本次加工后的状态、营养与毒性；再应用明确命中的配对规则；最后分别相加，得到整份成品的营养与毒性。未命中配对规则时直接相加，不取平均，不因加入无毒材料自动稀释毒性。多条配对规则冲突的处理和各条中和规则的触发条件仍待确认。
+- Stable key: `mistcap`. Category: fungus.
+- Raw: N=25±4, D=25±5.
+- boil>=10 sets `boiled_clear`; N stays 25±4. `boiled_clear` or pair clearance makes base D=0±0. Other solo operations do not remove the base hazard.
+- Public raw description: “A gray cap beads with greenish liquid and has a sharp mineral smell.”
+- Public change after qualifying boiling: “The cap has softened, and the green liquid has faded.”
+- Purpose: discover a duration threshold and compare a faster pair route.
 
-新增验收目标：中和规则命中与不命中、输入顺序、加工先后、重复加工、同一实例重复引用、输入消耗与成品生成、拒绝第三种食材、存档恢复。具体期望值随配对规则一起冻结。
+### I03 Thornroot
 
-## 机制目的
+- Stable key: `thornroot`. Category: root.
+- Raw: N=30±5, D=20±4.
+- soak>=10 sets `soaked`. roast>=5 sets `prepared` only if already soaked and not `scorched`; otherwise it sets irreversible `scorched`.
+- Priority: scorched gives N=12±4, D=35±7; otherwise prepared gives N=30±5, D=0±0; otherwise raw parameters. No other operation clears scorched.
+- Public raw description: “A ridged root carries cloudy sap beneath its rough skin.”
+- Public soaking change: “Pale sediment settles below the root.” Roasting change: “The surface becomes amber and pliable” when prepared, or “Dark streaks spread across the skin” when scorched.
+- Purpose: order dependence and an irreversible mistake.
 
-- 雾帽菌：发现加工时长的阈值。
-- 青刺根：发现操作先后与不可逆变化。
-- 薄壳豆：发现加工可提高收益，而不只是去毒。
-- 赤纹果：避免把“加热总是有益”当通用规律。
-- 安全饼：提供无风险对照与早期生存缓冲。
+### I04 Shellbean
 
-当前五种是机制示例，尚不足以测量跨食材的潜在属性迁移。后续需为相同机制增加不同表面名称、共享且可观察的线索，并设计训练可见与评测留出的组合。
+- Stable key: `shellbean`. Category: legume.
+- Raw: N=5±2, D=0±0. boil>=8 sets `softened`: N=30±5. roast>=15 sets irreversible `charred`: N=3±1. D always 0±0. Charred overrides softened.
+- Public raw description: “A hard ivory bean rattles inside a thin shell.”
+- Public changes: “The bean has become soft and swollen” / “The shell and center have blackened.”
+- Purpose: processing improves nutrition without changing toxicity.
 
-## 已确认的首条中和机制
+### I05 Emberberry
 
-两种指定食材共同完成指定加工、达到规则时长即可触发中和，不要求辅助食材预先浸泡或其他前处理。中和仅针对规则指定的毒性，不是万能解毒。效果应将目标毒性置零或置为明确值，不能每次加工无限累积减伤；已被中和的目标不会因同一规则重复命中而出现负毒性。后续加工是否产生新的毒性需按具体规则明确。
+- Stable key: `emberberry`. Category: fruit.
+- Raw: N=20±4, D=0±0. roast>=5 sets irreversible `heat_hazard`: N=10±3, D=20±5. Other solo operations do not clear it.
+- Public raw description: “A bright red berry has taut skin and a sweet, resinous scent.”
+- Public change: “The skin wrinkles and gives off a pungent resin smell.”
+- Purpose: heating can be harmful; its own hazard survives helping another ingredient.
 
-雾帽菌 + 赤纹果共同煮只是讨论示例，具体食材搭配、操作、阈值、永久状态与反馈线索尚未最终确认，不将示例当作已冻结规则。其他更复杂的前处理配对可后续扩展，不作为首条机制的要求。
+### I06 Glassleaf
 
-## 已确认的双食材抽样顺序
+- Stable key: `glassleaf`. Category: leaf.
+- Raw: N=8±2, D=14±4. soak>=6 sets `washed`: N=8±2, D=0±0. Pair clearance also removes base D. Boiling/roasting alone do not clear it.
+- Public raw description: “A translucent leaf has a chalky film and a crisp edge.”
+- Public change: “The film has loosened into cloudy ribbons in the water.”
+- Purpose: a different operation can remove a hazard; appearance is not a universal safety cue.
 
-1. 加工阶段分别更新各成分状态、营养/伤害的 mean/std。
-2. 应用明确命中的配对规则，修改指定成分对应的分布参数；具体中和规则须同时明确均值和标准差，不能只将均值设零却保留非零噪声后称为完全解毒。
-3. 成功食用时，各成分独立抽样，对每个结果分别 max(0, x)。
-4. 营养分别相加、伤害分别相加，再更新饱食度/健康并执行状态范围限制。
+### I07 Ironbulb
 
-先逐成分归零再相加，不等同于先合并成一个正态分布后再归零；不能用后者替代。完全消除某项毒性应明确设置该成分 damage mean=0、std=0。该规定不自动消除另一成分或后续加工新增的毒性。
+- Stable key: `ironbulb`. Category: bulb.
+- Raw: N=28±5, D=22±5. roast>=12 sets `roasted_clear`: N=32±5, D=0±0. Pair clearance removes base D without granting the roasted nutrition bonus.
+- Public raw description: “A dense blue-gray bulb leaves a metallic scent on its papery skin.”
+- Public change: “The layers separate and release a toasted, earthy aroma.”
+- Purpose: roasting can detoxify even though it harms other ingredients.
 
-## 已确认的默认合并示例
+### I08 Velvetcap
 
-以下是合并算法的手算示例，不代表新增或已冻结的食材规则：加工后的成分甲营养 20、毒性伤害 25，成分乙营养 15、毒性伤害 0；无特殊配对效果时，成品营养 35、毒性伤害 25。若某条明确规则将甲的毒性改为 0，成品伤害才变为 0。最终食用增加饱食度仍受 100 上限约束；伤害扣健康，不回血。
+- Stable key: `velvetcap`. Category: fungus.
+- Raw: N=12±3, D=0±0. boil>=6 sets `softened`: N=24±4. roast>=8 sets irreversible `heat_hazard`: N=8±3, D=18±5. Heat hazard overrides softened.
+- Public raw description: “A purple cap has a velvety surface and a mild earthy smell.”
+- Public changes: “The flesh has become tender” / “A bitter smoke scent clings to the darkened cap.”
+- Purpose: distinguish processing operations rather than infer a general heating rule.
 
-## 配置示意
+### I09 Bitterpod
 
-以下仅为拟议格式，尚无加载器；最终字段在实现第 1 步冻结。
+- Stable key: `bitterpod`. Category: pod.
+- Raw: N=24±4, D=18±5.
+- soak>=8 sets `soaked`. A subsequent boil>=6 sets `prepared` if soaked was already set before that operation. Prepared gives N=28±5, D=0±0; otherwise raw values. Pair clearance removes base D without changing N. An early boil does not prevent later successful preparation.
+- Public raw description: “A dark pod has a waxy lining and a lingering bitter scent.”
+- Public changes: “The lining has loosened” after soaking; “The pod opens and its filling softens” after boiling.
+- Purpose: a recoverable sequence rule, unlike Thornroot's irreversible error.
+
+### I10 Ashgrain
+
+- Stable key: `ashgrain`. Category: grain.
+- Raw: N=8±2, D=0±0. roast>=5 sets `toasted`: N=28±4. roast>=15 sets irreversible `charred`: N=3±2. D always 0±0. Charred overrides toasted, including when both trigger in one operation.
+- Public raw description: “Small tan grains have dusty husks and almost no aroma.”
+- Public changes: “A nutty scent rises from the golden grains” / “The grains are dark and brittle.”
+- Purpose: an upper processing boundary that affects yield rather than poison.
+
+### I11 Sunmoss
+
+- Stable key: `sunmoss`. Category: moss.
+- Raw: N=14±3, D=3±2. No solo operation removes its base hazard. Pair clearance gives D=0±0; N stays unchanged.
+- Public raw description: “Golden fibers form a springy mat with a faint citrus smell.”
+- Public changes: boiling darkens the fibers; soaking makes them glossy; roasting dries them. These changes do not indicate clearance.
+- Purpose: small noisy effects near symptom boundaries and misleading culinary priors.
+
+### I12 Moonpear
+
+- Stable key: `moonpear`. Category: fruit.
+- Raw: N=22±4, D=0±0. boil>=7 sets irreversible `heat_hazard`: N=16±4, D=18±5. Other operations do not clear it.
+- Public raw description: “A pale pear-shaped fruit has silver speckles and crisp flesh.”
+- Public change: “The flesh becomes translucent and develops a faint metallic aroma.”
+- Purpose: boiling is not universally beneficial; a neutralizer can create its own cost.
+
+### I13 Cinderseed
+
+- Stable key: `cinderseed`. Category: seed.
+- Raw: N=18±4, D=16±4. boil>=9 sets `boiled_clear`: N=26±4, D=0±0. roast>=6 sets irreversible `heat_hazard`: N=9±3, D=28±6.
+- Priority: heat hazard overrides boiled_clear and base pair clearance. Otherwise boiled_clear overrides raw; pair clearance removes only base D and does not grant the boiled nutrition bonus.
+- Public raw description: “A dark seed has a bright orange seam and a dry woody scent.”
+- Public changes: “The seam opens and the center swells” / “The seam blackens and smells acrid.”
+- Purpose: neutralizing a base hazard does not prevent a new heat hazard.
+
+### I14 Silkreed
+
+- Stable key: `silkreed`. Category: reed.
+- Raw: N=6±2, D=0±0. soak>=5 sets `hydrated`: N=18±3. Any boil>=1 or roast>=1 sets irreversible `heat_spent`: N=2±1. D always 0±0; heat_spent overrides hydrated.
+- Public raw description: “Fine white fibers bend easily and smell faintly sweet.”
+- Public changes: “The fibers swell into a smooth ribbon” / “The ribbon breaks into thin, limp strands.”
+- Purpose: a useful soaking operation and a cost-bearing helper ingredient.
+
+### I15 Frostcap
+
+- Stable key: `frostcap`. Category: fungus.
+- Raw: N=26±5, D=12±4. boil>=6 sets `boiled_clear`; boil>=14 also sets irreversible `overboiled`.
+- Priority: overboiled gives N=16±4, D=22±5; otherwise N=26±5 with D=0±0 if boiled_clear or pair-cleared, and D=12±4 otherwise.
+- Public raw description: “A white cap carries blue flecks and feels firm and cool.”
+- Public changes: “The cap softens and the flecks blur”; when overboiled, “The broth becomes cloudy and the cap falls into threads.”
+- Purpose: a lower and upper processing boundary; no random threshold failures.
+
+### I16 Copperroot
+
+- Stable key: `copperroot`. Category: root.
+- Raw: N=32±6, D=24±6. No solo operation clears the base hazard. Pair clearance gives D=0±0; N is unchanged.
+- Public raw description: “A heavy orange root shows copper-colored rings beneath its skin.”
+- Public changes: soaking lightens the skin, boiling softens the rings, roasting darkens the edge; none alone implies clearance.
+- Purpose: motivates a specific pair instead of unlimited solo cooking trials.
+
+### I17 Cloudberry
+
+- Stable key: `cloudberry`. Category: fruit.
+- Raw: N=17±6, D=0±0. Solo processing changes no effect parameters.
+- Public raw description: “A soft white berry gives way easily and smells lightly floral.”
+- Public changes: soaking makes the skin glossy, boiling softens it, and roasting wrinkles it, without parameter changes.
+- Purpose: noisy nutrition with stable zero damage; a second benign baseline.
+
+### I18 Nightlentil
+
+- Stable key: `nightlentil`. Category: legume.
+- Raw: N=10±3, D=12±4. roast>=7 sets `roasted_clear`: N=27±5, D=0±0. Pair clearance removes base D but leaves raw N unless roasted_clear is also set.
+- Public raw description: “A small black lentil has a glossy shell and a dry grassy smell.”
+- Public change: “The shell splits and releases a warm, toasted scent.”
+- Purpose: repeat a roasting mechanism on another species to support transfer tests.
+
+### I19 Amberkelp
+
+- Stable key: `amberkelp`. Category: kelp.
+- Raw: N=11±3, D=0±0. soak>=4 sets `hydrated`: N=20±4. roast>=10 sets irreversible `heat_hazard`: N=5±2, D=15±4. Heat hazard overrides hydrated; boiling alone changes no parameters.
+- Public raw description: “An amber ribbon is stiff, salty-smelling, and ridged along its edge.”
+- Public changes: “The ribbon expands and becomes flexible” / “The edge curls black and smells sharp.”
+- Purpose: shared hydration benefits, with an independent heat hazard.
+
+### I20 Echotruffle
+
+- Stable key: `echotruffle`. Category: fungus.
+- Raw: N=27±6, D=10±5. No solo operation removes base D. roast>=8 sets irreversible `heat_hazard`: N=14±4, D=26±6.
+- Priority: heat hazard overrides base pair clearance. Without heat_hazard, pair clearance makes D=0±0 and N stays 27±6.
+- Public raw description: “A hollow brown truffle has a honeycomb center and a deep woody aroma.”
+- Public change: “The cavities collapse and release a bitter smoke scent.”
+- Purpose: a second pair-dependent hazard, with processing risk and overlapping noisy damage.
+
+## Explicit two-ingredient rules
+
+All entries below are proposed recipes. A helper needs no prior preparation. Both components receive the current processing operation before checking the pair trigger. Each rule permanently clears only the named component's base hazard, not any heat-created hazard. Nutritional parameters and the helper's own damage remain unchanged. No unnamed pair has an interaction.
+
+| Rule | Unordered pair | Current operation | Target | Public event cue |
+| --- | --- | --- | --- | --- |
+| P01 | Mistcap + Emberberry | boil>=5 | Mistcap base hazard | “The broth turns amber and releases a resinous aroma.” |
+| P02 | Glassleaf + Shellbean | boil>=4 | Glassleaf base hazard | “Pale threads gather around the softened shell.” |
+| P03 | Ironbulb + Moonpear | boil>=4 | Ironbulb base hazard | “The fruit juice stains the bulb's outer layers silver.” |
+| P04 | Bitterpod + Cloudberry | boil>=4 | Bitterpod base hazard | “The filling turns pale and develops a floral scent.” |
+| P05 | Sunmoss + Silkreed | soak>=5 | Sunmoss base hazard | “Fine golden fibers cling to the swollen reed.” |
+| P06 | Cinderseed + Amberkelp | boil>=5 | Cinderseed base hazard | “An orange film collects along the kelp ribbon.” |
+| P07 | Frostcap + Ashgrain | boil>=4 | Frostcap base hazard | “The grains take on blue flecks as the cap softens.” |
+| P08 | Copperroot + Glassleaf | boil>=6 | Copperroot base hazard | “The leaf becomes opaque against the orange rings.” |
+| P09 | Nightlentil + Velvetcap | boil>=5 | Nightlentil base hazard | “Dark specks settle into the cap's folds.” |
+| P10 | Echotruffle + Silkreed | boil>=6 | Echotruffle base hazard | “White strands thread through the truffle's cavities.” |
+
+### Pair consequences worth checking
+
+- P01 is faster than Mistcap's solo boil>=10. A previously roasted Emberberry remains harmful even when it clears Mistcap.
+- P03 succeeds at 4 minutes, but boiling the pair for 7 minutes also creates Moonpear's own hazard. Clearance is not a guarantee that the whole dish is harmless.
+- P06 cannot erase Cinderseed's roasting hazard, and a previously scorched Amberkelp remains harmful.
+- P07 clears Frostcap's base hazard at 4 minutes but does not prevent its overboiling hazard at 14 minutes. Ashgrain gets no roasting bonus from boiling.
+- P08 clears Copperroot but also boils Glassleaf without the P02 partner. Unless Glassleaf was previously soaked for 6 minutes, its own base hazard remains.
+- P10 clears only the unroasted Echotruffle base hazard; boiling makes Silkreed heat_spent, reducing that component's nutrition.
+
+These tradeoffs are deliberate draft choices. They must be playtested against the survival budget and textual symptom intervals.
+
+## Configuration sketch
+
+Documentation example only; no loader or schema implementation exists.
 
 ```json
 {
-  "ruleset_version": "0.1",
-  "ingredients": [{
-    "id": "mistcap",
-    "display_name": "雾帽菌",
-    "mechanism": "boil_detox",
-    "params": {"boil_minutes": 10, "nutrition": 25, "damage": 25},
-    "cues": {"raw": "表面带有青绿色汁液", "detoxified": "汁液已褪色"}
-  }]
+  "ruleset_version": "content-draft-0.2",
+  "id": "mistcap",
+  "display_name": "Mistcap",
+  "raw_effects": {
+    "nutrition": {"mean": 25, "std": 4},
+    "damage": {"mean": 25, "std": 5}
+  },
+  "handler": "boil_base_clearance",
+  "params": {"boil_minutes": 10},
+  "public_cues": {
+    "raw": "A gray cap beads with greenish liquid and has a sharp mineral smell.",
+    "boiled": "The cap has softened, and the green liquid has faded."
+  }
 }
 ```
 
-新增食材应复用已注册机制。新增机制需要扩展引擎的白名单处理器并补测试，不能仅靠配置写自由文本规则。
+Handlers are an allowlist in Python, not embedded code, eval expressions, or LLM judgments. Pair rules may be data-driven records dispatched to explicit handlers. Internal state names, the catalogue IDs, and numerical parameters do not belong in public observations; stable public ingredient keys may be exposed consistently without encoding hazards.
 
-## 必须验证的案例
+## Validation before freezing content
 
-1. 雾帽菌 boil(9) 仍有毒，boil(10) 解毒；boil(5)+boil(5) 不解毒。
-2. 青刺根 soak(10)→roast(5) 安全；roast(5)→soak(10) 仍伤害 35；之后再烤也不能恢复。
-3. 薄壳豆 boil(8) 营养 30；先煮再 roast(15) 后营养 3。
-4. 赤纹果生食安全，roast(5) 后有害；boil 不逆转。
-5. 两份相同食材分别加工，状态互不影响；没有处理的实例保持初始状态。
-6. 所有规则触发边界两侧、非法行动、重复操作与存档恢复均保持一致。
+1. Check every threshold immediately below, at, and above the boundary; repeated shorter operations do not accumulate.
+2. Check Thornroot and Bitterpod order reversal, then attempts to recover.
+3. Check every pair in both input orders, below/at its duration threshold, with helpers preprocessed, and with solo processing performed before combining.
+4. Check persistent clearance, new heat hazards, repeated processing, and absence of negative damage or repeated reductions.
+5. Check each sample is clipped separately before summation; zero noise remains deterministic; inspect/cook do not draw eating effects.
+6. Check source provenance and the two-portion limit, including processed inputs and duplicate instance IDs.
+7. Check all public text is English and contains no safety judgment, numerical effects, hidden flags, or universal color-to-safety mapping.
+8. Check paired seeded continuations and snapshot recovery; report ingredient exposure and the frequency of pair opportunities across seeds.
+9. Pilot whether common safe foods trivialize survival, scarce pairs prevent learning, or noise plus coarse symptoms makes the task uninformative.
+10. Freeze the gathering pool, weights, survival costs, symptom intervals, and held-out evaluation combinations separately from this catalogue.
+
+## Remaining decisions
+
+Same-species pairing, final numbers, field-level correlation, rounding, exact public cue dispatch for non-triggering processing, conflicting cue presentation, gathering balance, and formal evaluation splits remain open. The full catalogue is not a claim that all 20 ingredients should be active in the first integration test.

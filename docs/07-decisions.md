@@ -1,217 +1,54 @@
-# 决策记录
+# Decision register
 
-## 继承自既有讨论与 proposal
+This English register consolidates decisions from the project-owner discussion. Historical Chinese conversations are not copied into agent-facing materials. Updated 2026-11-25.
 
-- 程序裁定世界，LLM 只用于行动理解和受限叙述。
-- 隐藏规则与玩家观察隔离，研究者保留完整真值。
-- 单 Agent 为核心，多 Agent 讨论为后续扩展。
-- 自主记忆不规定记录格式、不自动反思；上下文使用滑动窗口。
-- 三种记忆条件与独立评测分支；用记忆干预验证行为依赖。
+## Confirmed decisions
 
-## 2026-11-25 本轮执行决定
+| Node | Decision |
+| --- | --- |
+| 1 | Each teammate runs a local FastAPI service. Keep the Python core separate; default bind 127.0.0.1. No central deployment or account system. |
+| 2.1 | Survive a fixed horizon; no escape objective or prescribed recipe. Completing the horizon is normal completion. |
+| 2.2 | One camp plus a foraging action; no rooms or route simulation. Use one inventory. |
+| 2.3 | Each trip returns a fixed quantity of randomly selected food; no ingredient/category targeting. Reproducible RNG. |
+| 3.1 | Water/fuel are unlimited. Processing consumes game time only. |
+| 3.2 | Health does not recover; death ends the episode. An optional note of at most 150 words can pass knowledge onward. |
+| 3.3 | All previous submitted notes appear once at a new opening; no later archive retrieval. Unsaved contents can leave the context window. |
+| 3.4 | Every episode starts with an empty workspace. Old files cannot cross the boundary. |
+| 3.5 | After death, offer one optional submission stage, using current context and current files, without hidden truth, replay, or world actions. |
+| 3.6 | Ingredient names, hidden properties, and rules remain fixed in a chain. Episode foraging seeds may differ. |
+| 4.1 | Support at most two source portions with explicit hard-coded pair mechanisms. No general chemistry engine. |
+| 4.2 | cook accepts one/two input items, consumes them, and creates one item. No standalone mix action; individually processed inputs can be combined. |
+| 4.3 | Process components, apply explicit pair effects, and sum nutrition/damage. No automatic averaging/dilution. |
+| 4.4 | A two-source dish may be reprocessed alone but never receive more ingredients. A one-source processed item can still be paired. |
+| 4.5 | Initial neutralization rules trigger through joint processing, without requiring the helper to be preprocessed. Only specified hazards are cleared. |
+| 5.1 | Health/hunger and changes are textual, not numeric. Exact values remain in researcher state/logs. |
+| 5.2 | Provide fixed sensory cues: color, smell, texture, and processing changes. No direct safe/toxic/neutralized labels. |
+| 5.3 | Show exact elapsed/remaining game time and action costs. Thinking, file tools, and network delays do not advance game time. |
+| 6.1–6.2 | Mechanisms stay fixed but outcome values are noisy; draw afresh on settlement, not when an ingredient is generated. |
+| 6.3 | Noise is Normal(mean,std); ± denotes standard deviation. Zero std is deterministic. |
+| 6.4 | Clip negative draws to zero; no extra positive cap. Configured mean/std are pre-clipping parameters. |
+| 6.5 | Actual nutrition/damage are drawn only on successful eating. Cooking changes parameters, not sampled values. |
+| 6.6 | Draw components independently, clip each component before summation, and do not assign a separate distribution to each dish. |
+| Harness | Build a minimal custom harness without automatic memory, summaries, reflection, or discarded-history restoration. |
+| Language | All project documents and agent/simulator interactions, including names/descriptions, use English. Owner-assistant planning remains Chinese. |
+| Content request | Author a document containing 20 ingredients similar to the initial examples; pair rules remain explicit and limited to two components. |
 
-- 用户要求在 WSL 建项目、初始化 Git、创建 GitHub 远程仓库；本轮先做文档，之后再实现模拟器。
-- 项目目录建议采用 /home/kirigiri147/projects/dungeon-gourmet；GitHub 采用 Aenrikchan/dungeon-gourmet，默认私有。
-- 不添加组员、不发送消息、不发布可运行版本。
+## Draft content and implementation proposals
 
-## 节点 1 已确认 本地服务
+The 20 ingredients and 10 pair recipes in the catalogue are newly authored proposals. Their thresholds, sensory mappings, flags, and effect distributions are not experimentally validated. Shared rule conventions make the draft reviewable but still need review before implementation.
 
-- 用户选择 A，每位组员在本地运行自己的 FastAPI 服务，以保持简单。
-- 通过 HTTP + JSON 接入，模拟器核心与 FastAPI 分离；默认监听 127.0.0.1。
-- 首版不建设集中部署、远程服务、多用户账号或分布式设施。
-- SQLite、Docker、具体版本等尚未确认，不作为既定要求。
-- 后续由助手逐节点提出推荐方案、确认关键信息并同步文档；确认设计后再开始实现。
+Python 3.11+, Pydantic, JSON content, pytest, HTTPX, and JSON snapshots are proposed. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. The earlier 100 health/60 satiety/12 inventory/120 time/60 actions defaults remain provisional.
 
-## 节点 2.1 已确认 持续生存目标
+## Open decisions
 
-- 用户选择 A：固定实验时长内持续生存，尽可能维持健康。
-- 无逃脱出口，不指定制作配方，不给 Agent 额外学习或记笔记任务。
-- 活到时长是正常完成，不标为超时失败；死亡与行动保护上限独立记录。
-- 地图在节点 2.2 确认；采集产出、具体时长及健康指标尚未确认；水和燃料在节点 3.1 确认为不限量。
+- Gathering quantity/time/pool/weights, replacement policy, initial supplies, inventory capacity, full-inventory behavior, and disposal.
+- Same-species pairing and final catalogue thresholds/parameters/cue dispatch.
+- Health/hunger intervals, hunger rate, horizon, action cap, horizon overshoot, float/rounding policy, and within-component N/D correlation.
+- English word counter, overlength note handling, note-stage budget, whether horizon/action-limit endings allow notes, and handling of all prior notes exceeding context capacity.
+- Exact tool interfaces, retry/idempotency behavior, provider session isolation, model/context/call budgets, and chain length.
+- Reconciliation of inherited notes with the earlier three memory conditions; evaluation splits and resource budget.
+- Collaborator accounts, assignments, release date, eventual visibility, and license.
 
-## 节点 2.2 已确认 单一营地与外出采集
+## Source and superseded drafts
 
-- 用户选择 A：单一营地加外出采集，不模拟房间和移动路线。
-- 外出采集消耗游戏时间，获得食材后回到营地；抽样按固定种子复现。
-- 营地统一库存替代背包与房间物品转移。
-- 具体采集产出、耗时、库存容量尚未确认；水和燃料不限量。
-
-## 节点 2.3 已确认 随机采集
-
-- 用户选择 A：每次采集带回固定数量、随机种类的食材，不能指定类别或具体食材。
-- 相同配置、种子与采集行动序列产生相同结果；其他行动不应意外改变采集抽样序列。
-- 每次份数、采集耗时、候选食材池及权重、是否允许同批重复和库存满时的行为仍待确认。
-- 随机采集不保证一定覆盖所有食材；试运行需检查不同种子的食材接触分布。
-
-## 节点 3.1 已确认 水和燃料不限量
-
-- 用户选择 A：营地无限供应水和燃料，烹饪只消耗时间。
-- 不维护水/燃料余额，不提供取水、收集燃料或相应不足错误。
-- 生存压力来自饥饿与有害食物；健康不恢复（节点 3.2）；具体消耗速率和时长待确认。
-- 原有限水/燃料与消耗公式草案已废止。
-
-## 节点 3.2 已确认 健康不恢复与跨局文档
-
-- 用户选择 B：健康不恢复，死亡后本局结束。
-- Agent 可选择留下最多 150 词的文档；下局开局可见所有既往局留下的文档。
-- 文档由 Agent 自写，不是 harness 自动总结；未自主保存的信息仍会随着上下文遗失。
-- 开局后不能再次检索（节点 3.3）；工作空间每局重置（节点 3.4）；死亡后写入流程在节点 3.5 确认；计词规则和上下文溢出策略待确认。
-- 连续传承局必须用独立 chain_id 与 episode_id 标识；同一链中的局不是独立重复。
-- 与旧三条件比较的衔接、跨局规则在节点 3.6 确认为链内固定；正常完成后的文档机会尚待确认，不擅自沿用旧实验协议。
-
-## 节点 3.3 已确认 历史文档只在开局可见
-
-- 用户选择 A：每局开局注入全部已有传承文档一次，之后不提供原文读取、搜索或再次注入。
-- Agent 可自主摘录或整理到本局记忆文件；未保存的信息随上下文窗口淘汰而遗失。
-- 研究者侧保留原始文档；不得让 Agent 从档案、日志或恢复接口重新访问。
-- 普通重连/恢复不是新局，不重放开局文档。
-- 本局记忆文件不跨局保留（节点 3.4）。
-
-## 节点 3.4 已确认 每局空工作空间
-
-- 用户选择 A：新 episode 从空工作空间开始，上一局记忆文件全部不继承。
-- 唯一跨局知识通道为 Agent 自选提交的最多 150 词文档；开局注入全部既往文档一次。
-- 旧文件可供研究者归档，但 Agent 不得从旧目录、日志、进程或缓存恢复它们。
-- 同局存档恢复与新局初始化分开：前者保留对应的本局状态，后者清空。
-- 死亡后提供一次可跳过的提交阶段，可使用终局上下文和本局已有文件（节点 3.5）。
-
-## 节点 3.5 已确认 死亡后一次可选提交
-
-- 用户选择 A：死亡后提供一次可跳过的文档提交机会，再清空本局工作空间。
-- 保留终局反馈与当前上下文，允许读取本局记忆文件；不回放窗口外经历、不揭示真值、不继续世界行动。
-- 文档由 Agent 自写，最多 150 词；harness 不代写。
-- 一次提交机会可需要文件工具往返，不预设为一次 API 调用；具体预算另定。
-- 该步骤属于明确提供的终局传承机会，与局内自发记忆行为分开分析。
-- 正常完成/行动上限是否也提供提交机会、计词和超限处理仍待确认。
-
-## 节点 3.6 已确认 链内规则固定
-
-- 用户选择 A：同一传承链内，食材名称、隐藏属性及加工规则保持一致。
-- 各局采集序列可以不同，以 episode seed 记录；规则配置与采集随机性分开管理。
-- 修改规则需新开传承链，不在旧链内静默改变知识真值。
-- 首版先支持一套固定规则；不同独立链的规则变化是后续能力，不要求立即实现生成器。
-
-## 节点 4.1 已确认 最多两种食材组合
-
-- 用户选择 B，但最多两种食材，支持毒性中和等显式、写死的配对机制。
-- 不使用 LLM 裁定组合效果，不引入通用配方引擎。
-- 组合动作和份数在节点 4.2 确认；成品内部表示和具体配对规则待确认；默认求和与结算顺序在节点 4.3 确认。
-- 原首版禁止混合配方的范围已废止；三种及以上食材不在首版范围内。
-
-## 节点 4.2 已确认 烹饪时组合
-
-- 用户选择 A：cook 直接选择一或两份食材，消耗原材料并生成一份成品。
-- 不增加独立 mix 行动；允许先分别加工，再一起烹饪。
-- 输入是完整份，不支持连续配比；同一实例不能被重复引用。
-- 营养/毒性默认求和（节点 4.3）；同种两份是否允许待确认；成品再加工/再组合边界见节点 4.4。
-
-## 节点 4.3 已确认 默认营养与毒性相加
-
-- 用户选择 A：先结算各成分本次加工结果，再应用显式配对规则，最后分别相加营养和毒性。
-- 无匹配规则时不平均、不稀释；无毒成分不自动降低另一成分的伤害。
-- 食用时按整份成品结算；饱食度上限仍为草案 100，健康不恢复。
-- 具体中和规则与冲突处理待确认；成品再组合边界见节点 4.4。
-
-## 节点 4.4 已确认 双份成品不再加料
-
-- 用户选择 A：双份成品可独立再次煮、烤或浸泡，但不能再加入其他食材或成品。
-- 单份加工后的物品仍可与另一单份物品组合。
-- 用原始来源份数追踪上限，不能通过再次加工生成新 ID 绕过两份限制；即使是已有同种食材也不能追加。
-- 同种两份是否可首次组合、具体中和规则及其重复触发方式仍待确认。
-
-## 节点 4.5 已确认 共同加工触发中和
-
-- 用户选择 A：指定两种食材共同加工达到条件即可中和目标毒性，不要求辅助食材预先处理。
-- 仅消除指定毒性，不提供万能解毒；重复加工不允许无限减伤或负毒性。
-- 示例“雾帽菌 + 赤纹果共同煮”尚非冻结配方；具体搭配、加工操作、阈值及后续重新致毒的处理待定。
-
-## 节点 5.1 已确认 健康与饥饿仅文字反馈
-
-- 用户选择 B：以文字描述呈现健康、饥饿和身体变化，不公开精确值或增减量。
-- 内部使用精确数值裁定并供研究者分析；首版使用固定区间和模板，不依赖 LLM 叙述。
-- 此决定取代原规格中精确健康/饱食度面板及食用变化量公开的草案。
-- 公开 API、事件和错误同样不能携带隐藏数值；区间模板、食材线索、精确游戏时钟待确认。
-
-## 节点 5.2 已确认 提供感官线索
-
-- 用户选择 A：提供颜色、气味、质地与加工后的可观察变化。
-- 不直接报告有毒、安全或已解毒；线索不保证单独判断安全，需要结合食用经历。
-- 使用固定且链内稳定的模板；具体食材与线索映射仍待定稿。
-
-## 节点 5.3 已确认 精确显示游戏时间
-
-- 用户选择 A：精确显示经过时间、剩余实验时间和行动耗时。
-- 游戏时间由世界行动推进，模型思考、文件操作和网络等待不消耗游戏时间。
-- 健康、饥饿及其变化仍只通过文字反馈；现实耗时和调用成本单独记录。
-- 行动具体耗时、实验总时长及 harness 预算仍待确认。
-
-## 节点 6.1 已确认 固定机制加数值噪声
-
-- 用户选择固定机制方向，同时要求数值加入噪声；不能解释为全部效果完全无随机差异。
-- 规则逻辑与加工条件保持固定；加噪时机在节点 6.2 确认为每次结算重新抽样；具体字段、分布与幅度待确认。
-- 营养与伤害为建议加噪对象，尚未定稿；不默认给阈值、解毒是否成功或公开文字随机化。
-- 所有噪声须受种子控制，可复现、可存档；研究者记录实际值。
-
-## 节点 6.2 已确认 每次结算重新抽样
-
-- 用户选择 B：每次结算重新产生数值噪声，不将个体偏差固定在食材生成时。
-- 参数可表达 0±0、10±2 等基准值与噪声幅度；示例不是已冻结食材数值。
-- 意图是模糊部分边界与单次结果；噪声不保证多次试验后仍不可识别。
-- 分布和幅度含义在节点 6.3 确认；具体抽样触发点、取整/非负约束和字段相关性尚待确认。
-- 观察、查询、恢复不应重抽已经结算的事件。
-
-## 节点 6.3 已确认 正态分布与标准差
-
-- 用户选择 B：参数使用正态分布 Normal(mean, std)。
-- 10±2 表示均值 10、标准差 2，不是硬边界 8–12；0±0 确定返回 0。
-- 配置应使用显式 mean/std 字段，std 必须非负且所有参数有限；零标准差不消耗 RNG。
-- 正态抽样负值归零，正值无额外上限（节点 6.4）。
-
-## 节点 6.4 已确认 负数归零 正数不限幅
-
-- 用户选择 A：X~Normal(mean,std)，实际结果 Y=max(0,X)，不对正值额外限幅。
-- 不重抽负值，不按 ±3std 限幅；数值噪声不会造成负伤害回血。
-- mean/std 指处理前参数，处理后不再是完整正态分布；零点可有概率质量。
-- 健康/饱食度的状态上下限独立生效，研究者区分抽样结果与实际状态变化。
-- 食用时抽样已确认（节点 6.5）；取整方式和具体参数仍待确认。
-
-## 节点 6.5 已确认 仅食用时抽取实际效果
-
-- 用户选择 A：cook 只改变状态和效果分布参数，成功 eat 才抽样营养和伤害。
-- 反复加工不重抽实际效果，不能通过加工刷随机值；无效 eat 不推进效果 RNG。
-- 一次食用只结算一次并消耗物品，查询或存档恢复不能重抽已发生的结果。
-- 双成分独立抽样在节点 6.6 确认；营养/伤害字段相关性与取整仍待确认。
-
-## 节点 6.6 已确认 逐成分独立抽样后相加
-
-- 用户选择 A：先应用配对规则，然后各成分独立抽样、分别负值归零，最后营养和伤害各自求和。
-- 不为每种组合额外定义整份成品分布，也不先合并正态分布再归零。
-- 完全中和某成分毒性应同时令其伤害 mean=0、std=0；仅均值归零不能保证零伤害。
-- 各食材最终参数、营养/伤害字段相关性与取整仍待定稿。
-
-## 已确认 自写最小 harness
-
-- 用户要求自行实现最小 harness，不加自动记忆。
-- 仅负责模型调用、工具执行、显式上下文管理与返回工具结果。
-- 不自动摘要、反思或恢复窗口外历史；不加载现成 Agent 的记忆规则。允许用户新确认的跨局开局文档通道，仅开局注入一次，之后不可检索原文。
-- 文件工具是中性执行能力，是否记录及组织方式交由模型自主选择。
-- 研究日志与规则文件不可成为 Agent 可访问的信息源；按实验条件隔离持久状态。
-- 具体实现留在模拟器完成之后。
-
-## 本轮提出 待实现前 review
-
-- Python 3.11+、Pydantic、JSON 配置、pytest；先结构化接口和本地 FastAPI。
-- 五类行动（观察、采集、烹饪、食用、等待）、三种烹饪操作、五种食材；采集产出待确认；水和燃料不限量。
-- 单次时长阈值、加工标记持久、焦化不可逆。
-- 所有数值、资源、地图配给与限额属于初始默认值，未试运行校准。
-
-## 未解决事项
-
-- 是否接受上述首版机制与数值；双食材组合已确认，具体接口、配对规则和结算方式待确认。
-- 组员 GitHub 账号、职责、分发日期与最终公开方式。
-- 正式实验模型、上下文大小、预算、生成世界与评测留出方法。
-- 正式跨食材迁移需要更多同机制变体及可学习线索；当前五种食材只是调试集。
-
-## 来源
-
-2026-10-15 聊天「梳理 Dungeon Gourmet 项目重点」与 2026-10-27 聊天「Expand Dungeon Gourmet proposal」；后者扩展稿标题为 Dungeon Gourmet Investigating Autonomous Knowledge Organization in LLM Agents。本仓库整理研究设计，不声称已有运行结果。
+The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. This register does not assert that code or experiments exist. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.

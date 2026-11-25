@@ -1,0 +1,35 @@
+# Dungeon Gourmet player reference
+
+Draft English reference for future agent instructions. This page contains no hidden ingredient recipes or numerical effect values. API schemas and exact public messages will be finalized during implementation.
+
+## Objective
+
+Remain alive until the observation period ends. You live at a camp and can forage, inspect supplies, process food, eat, and wait. Water, fuel, and basic cooking equipment are available at camp. Your health does not recover; death ends the episode.
+
+## Actions
+
+| Action | Purpose |
+| --- | --- |
+| inspect | Examine an inventory item and its observable condition. |
+| gather | Spend game time foraging and return with a fixed quantity of randomly selected supplies. You cannot request a particular ingredient. |
+| cook | Soak, boil, or roast one or two whole portions for a specified duration. Inputs are replaced by one resulting item. |
+| eat | Consume one complete inventory item. |
+| wait | Let a specified amount of game time pass. |
+
+A dish made from two source portions can be processed again, but cannot receive more ingredients. A single processed portion can still be combined with another single portion. You must use distinct item instances.
+
+## Feedback
+
+You can see exact elapsed time, remaining game time, and action durations. Actions advance game time; reading files, thinking, and waiting for a response do not. Hunger and physical condition are described in words. Items have names and sensory descriptions, and their condition can change after processing.
+
+## Workspace tools
+
+If enabled by the current experimental condition, file tools can list, read, write, and search files in your private workspace. Tool schemas explain their parameters. A new episode begins with an empty workspace. No particular file organization is required.
+
+## Earlier-episode documents
+
+Previously submitted documents appear once at an episode's opening. There is no separate tool for retrieving those originals afterward. Only the current context and files available through your tools can be accessed during play.
+
+## After death
+
+World actions stop. You may read your current workspace and submit one optional English document of at most 150 words for later episodes, or skip submission. Only the remaining context and current files are available; earlier discarded interactions are not replayed. Your workspace is then reset. These terminal-stage instructions are explicit and separate from ordinary play.
