@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "interaction",
+  "schema_version": "1.0.0",
+  "id": "p05",
+  "ingredients": [
+    "silkreed",
+    "sunmoss"
+  ],
+  "trigger": {
+    "operation": "soak",
+    "min_duration": 5
+  },
+  "effects": [
+    {
+      "type": "neutralize_base_damage",
+      "target_ingredient": "sunmoss"
+    }
+  ],
+  "public_event": "Fine golden fibers cling to the swollen reed.",
+  "research_notes": "Clear only the target base hazard; preserve helper effects and processing-created hazards."
+}

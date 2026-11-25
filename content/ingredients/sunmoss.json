@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "sunmoss",
+  "display_name": "Sunmoss",
+  "category": "moss",
+  "research_notes": "Low noisy damage and pair clearance",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 14,
+      "std": 3
+    },
+    "damage": {
+      "mean": 3,
+      "std": 2
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [],
+  "processing_rules": [],
+  "effect_cases": [],
+  "public": {
+    "raw_description": "Golden fibers form a springy mat with a faint citrus smell.",
+    "operation_descriptions": {
+      "boil": "The golden fibers have darkened.",
+      "soak": "The golden fibers look glossy.",
+      "roast": "The golden fibers have dried."
+    },
+    "state_descriptions": []
+  }
+}

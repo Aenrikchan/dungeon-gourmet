@@ -1,6 +1,6 @@
 # Simulator specification
 
-Status: confirmed behavior plus explicitly marked draft defaults. No runtime exists yet. Time units are fictional game minutes.
+Status: confirmed behavior plus explicitly marked draft defaults. Content validation/loading and documentation generation exist; no gameplay runtime exists yet. Time units are fictional game minutes.
 
 ## State
 

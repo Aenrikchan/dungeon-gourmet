@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "frostcap",
+  "display_name": "Frostcap",
+  "category": "fungus",
+  "research_notes": "Lower and upper boiling thresholds",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 26,
+      "std": 5
+    },
+    "damage": {
+      "mean": 12,
+      "std": 4
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "boiled_clear",
+    "overboiled"
+  ],
+  "processing_rules": [
+    {
+      "id": "boil_clear",
+      "operation": "boil",
+      "min_duration": 6,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "boiled_clear"
+      ]
+    },
+    {
+      "id": "overboil",
+      "operation": "boil",
+      "min_duration": 14,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "overboiled"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "overboiled",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "overboiled"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 16,
+          "std": 4
+        },
+        "damage": {
+          "mean": 22,
+          "std": 5
+        }
+      },
+      "damage_source": "processing"
+    },
+    {
+      "id": "boiled_clear",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "boiled_clear"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 26,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A white cap carries blue flecks and feels firm and cool.",
+    "operation_descriptions": {
+      "soak": "The frostcap has been soaked and its surface is wet.",
+      "boil": "The frostcap has been boiled and its surface is damp.",
+      "roast": "The frostcap has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_overboiled",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "overboiled"
+          ],
+          "none_flags": []
+        },
+        "text": "The broth becomes cloudy and the cap falls into threads."
+      },
+      {
+        "id": "observe_boiled_clear",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "boiled_clear"
+          ],
+          "none_flags": []
+        },
+        "text": "The cap softens and the flecks blur."
+      }
+    ]
+  }
+}

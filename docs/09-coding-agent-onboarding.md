@@ -1,0 +1,64 @@
+# Coding agent onboarding across harnesses
+
+Audience: teammates and their coding agents, regardless of vendor, editor, or agent framework. This guide is a developer handoff. It is never an experimental agent prompt.
+
+## Starting in another harness
+
+Clone the private repository with an authorized account and open its root. Some harnesses discover AGENTS.md automatically; others do not. In either case explicitly direct the coding agent to read AGENTS.md and follow its reading order. Do not assume that project instructions, hidden memories, or provider sessions transfer between tools.
+
+A portable task opener:
+
+> Read AGENTS.md, README.md, and docs/07-decisions.md in this repository before making changes. Report the current implementation status, relevant confirmed decisions, unresolved choices, and the checks for the requested task. For content work, read docs/08-content-contract.md. Keep committed material and agent/simulator I/O in English. Work only on the task below; do not invent simulator features or silently finalize draft balance. Task: [describe the requested change].
+
+Replace the bracketed task with a concrete assignment. The opener supplies a reading path, not automatic memory for experimental agents.
+
+## What exists
+
+| Asset | Status and authority |
+| --- | --- |
+| AGENTS.md and this guide | Developer onboarding/instructions |
+| content/catalogue.json | Canonical ordered manifest, versions, semantics, open content decisions |
+| content/ingredients/*.json | 20 canonical draft ingredient records |
+| content/interactions/*.json | 10 canonical draft explicit pair rules |
+| schemas/content.schema.json | Strict format version 1.0.0, JSON Schema 2020-12 |
+| tools/content.py | Validated package/bundle loading, documentation rendering, bundle export |
+| tests/test_content.py | Structural and semantic rejection/roundtrip checks |
+| tools/check_repository.py | Document links, language lint, generated parity, and basic boundary checks |
+| docs/03-ingredients-and-rules.md | Generated human reading view; not a second source |
+| docs/player-reference.md | Draft public reference without recipe answers |
+| Gameplay simulator / FastAPI / experimental harness | Not implemented |
+
+## Setup and commands
+
+Use WSL/Linux, macOS, or Windows with a Python environment. Content tools support Python 3.10+ and pin their only direct dependency in requirements-content.txt. The future simulator baseline is proposed as 3.11+.
+
+```sh
+git clone https://github.com/Aenrikchan/dungeon-gourmet.git
+cd dungeon-gourmet
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-content.txt
+.venv/bin/python tools/content.py validate
+.venv/bin/python tools/content.py render --check
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python tools/check_repository.py
+```
+
+Windows uses .venv/Scripts/python.exe instead. No service startup command exists yet. Do not invent a working uvicorn entry point. Docker, SQLite, and provider-specific agent packages are not prerequisites.
+
+## Common tasks
+
+For a new ingredient, follow the content contract's checklist. Add a JSON file and manifest entry; use an existing flag-based rule pattern where possible. Generate the reading view and run checks. Extending the allowed effect language requires a schema/semantics review, not a new sentence in research_notes.
+
+For a simulator task, first read the simulator specification, interfaces, and implementation plan. Use the validated catalogue as researcher data; keep world configuration and runtime state separate. Implement the smallest requested milestone with meaningful behavior checks. Draft hunger, timing, inventory, and sampling policies still need review before freezing.
+
+For an API consumer, build an ignored bundle with tools/content.py bundle. Use load_bundle for structural and semantic validation at startup. Do not parse Markdown or return complete hidden records to a player. The content tool can be imported without invoking its CLI.
+
+## Development agent versus experimental agent
+
+A coding agent may read rules and tests to develop the simulator. A player agent must not. A coding harness's AGENTS instructions, memory, summaries, shared workspace, and old chats are not part of the research environment. The future custom harness constructs player prompts/context explicitly, controls file access, and provides only the approved public API. Running player experiments directly inside an unrestricted coding session would violate this separation.
+
+The inheritance protocol is intentional experiment behavior: one optional post-death note, at most 150 English words, opening-only presentation of prior notes, and a fresh workspace each episode. It is not permission to enable framework memory or automatic summaries.
+
+## Handoff format
+
+Conclude work with: concrete changes and authoritative paths, checks actually run, any remaining decisions or limitations, and the next actionable task. Commit reviewable content with a focused description when requested/authorized. Do not report runtime success from schema validation or statistical effectiveness from static content checks.

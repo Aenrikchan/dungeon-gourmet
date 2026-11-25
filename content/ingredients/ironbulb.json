@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "ironbulb",
+  "display_name": "Ironbulb",
+  "category": "bulb",
+  "research_notes": "Roasting removes a base hazard",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 28,
+      "std": 5
+    },
+    "damage": {
+      "mean": 22,
+      "std": 5
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "roasted_clear"
+  ],
+  "processing_rules": [
+    {
+      "id": "roast_clear",
+      "operation": "roast",
+      "min_duration": 12,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "roasted_clear"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "roasted_clear",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "roasted_clear"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 32,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A dense blue-gray bulb leaves a metallic scent on its papery skin.",
+    "operation_descriptions": {
+      "soak": "The ironbulb has been soaked and its surface is wet.",
+      "boil": "The ironbulb has been boiled and its surface is damp.",
+      "roast": "The ironbulb has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_roasted_clear",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "roasted_clear"
+          ],
+          "none_flags": []
+        },
+        "text": "The layers separate and release a toasted, earthy aroma."
+      }
+    ]
+  }
+}

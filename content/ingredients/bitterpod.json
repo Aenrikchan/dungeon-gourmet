@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "bitterpod",
+  "display_name": "Bitterpod",
+  "category": "pod",
+  "research_notes": "Recoverable soak-then-boil sequence",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 24,
+      "std": 4
+    },
+    "damage": {
+      "mean": 18,
+      "std": 5
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "prepared",
+    "soaked"
+  ],
+  "processing_rules": [
+    {
+      "id": "soak",
+      "operation": "soak",
+      "min_duration": 8,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "soaked"
+      ]
+    },
+    {
+      "id": "prepare",
+      "operation": "boil",
+      "min_duration": 6,
+      "requires": {
+        "all_flags": [
+          "soaked"
+        ],
+        "none_flags": []
+      },
+      "set_flags": [
+        "prepared"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "prepared",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "prepared"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 28,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A dark pod has a waxy lining and a lingering bitter scent.",
+    "operation_descriptions": {
+      "soak": "The bitterpod has been soaked and its surface is wet.",
+      "boil": "The bitterpod has been boiled and its surface is damp.",
+      "roast": "The bitterpod has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_prepared",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "prepared"
+          ],
+          "none_flags": []
+        },
+        "text": "The pod opens and its filling softens."
+      },
+      {
+        "id": "observe_soaked",
+        "priority": 20,
+        "when": {
+          "all_flags": [
+            "soaked"
+          ],
+          "none_flags": []
+        },
+        "text": "The lining has loosened."
+      }
+    ]
+  }
+}

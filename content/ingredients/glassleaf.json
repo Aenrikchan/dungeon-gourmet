@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "glassleaf",
+  "display_name": "Glassleaf",
+  "category": "leaf",
+  "research_notes": "Soaking removes a base hazard",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 8,
+      "std": 2
+    },
+    "damage": {
+      "mean": 14,
+      "std": 4
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "washed"
+  ],
+  "processing_rules": [
+    {
+      "id": "wash",
+      "operation": "soak",
+      "min_duration": 6,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "washed"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "washed",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "washed"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 8,
+          "std": 2
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A translucent leaf has a chalky film and a crisp edge.",
+    "operation_descriptions": {
+      "soak": "The glassleaf has been soaked and its surface is wet.",
+      "boil": "The glassleaf has been boiled and its surface is damp.",
+      "roast": "The glassleaf has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_washed",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "washed"
+          ],
+          "none_flags": []
+        },
+        "text": "The film has loosened into cloudy ribbons in the water."
+      }
+    ]
+  }
+}

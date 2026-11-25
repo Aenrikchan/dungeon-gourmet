@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "interaction",
+  "schema_version": "1.0.0",
+  "id": "p03",
+  "ingredients": [
+    "ironbulb",
+    "moonpear"
+  ],
+  "trigger": {
+    "operation": "boil",
+    "min_duration": 4
+  },
+  "effects": [
+    {
+      "type": "neutralize_base_damage",
+      "target_ingredient": "ironbulb"
+    }
+  ],
+  "public_event": "The fruit juice stains the bulb's outer layers silver.",
+  "research_notes": "Clear only the target base hazard; preserve helper effects and processing-created hazards."
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "nightlentil",
+  "display_name": "Nightlentil",
+  "category": "legume",
+  "research_notes": "Transfer of a roasting clearance mechanism",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 10,
+      "std": 3
+    },
+    "damage": {
+      "mean": 12,
+      "std": 4
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "roasted_clear"
+  ],
+  "processing_rules": [
+    {
+      "id": "roast_clear",
+      "operation": "roast",
+      "min_duration": 7,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "roasted_clear"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "roasted_clear",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "roasted_clear"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 27,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A small black lentil has a glossy shell and a dry grassy smell.",
+    "operation_descriptions": {
+      "soak": "The nightlentil has been soaked and its surface is wet.",
+      "boil": "The nightlentil has been boiled and its surface is damp.",
+      "roast": "The nightlentil has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_roasted_clear",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "roasted_clear"
+          ],
+          "none_flags": []
+        },
+        "text": "The shell splits and releases a warm, toasted scent."
+      }
+    ]
+  }
+}

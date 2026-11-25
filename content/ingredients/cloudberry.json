@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "cloudberry",
+  "display_name": "Cloudberry",
+  "category": "fruit",
+  "research_notes": "Safe control with noisy nutrition",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 17,
+      "std": 6
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [],
+  "processing_rules": [],
+  "effect_cases": [],
+  "public": {
+    "raw_description": "A soft white berry gives way easily and smells lightly floral.",
+    "operation_descriptions": {
+      "soak": "The berry skin has become glossy.",
+      "boil": "The berry has softened.",
+      "roast": "The berry skin has wrinkled."
+    },
+    "state_descriptions": []
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "velvetcap",
+  "display_name": "Velvetcap",
+  "category": "fungus",
+  "research_notes": "Different outcomes from boiling and roasting",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 12,
+      "std": 3
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "heat_hazard",
+    "softened"
+  ],
+  "processing_rules": [
+    {
+      "id": "soften",
+      "operation": "boil",
+      "min_duration": 6,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "softened"
+      ]
+    },
+    {
+      "id": "heat_hazard",
+      "operation": "roast",
+      "min_duration": 8,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_hazard"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "heat_hazard",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "heat_hazard"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 8,
+          "std": 3
+        },
+        "damage": {
+          "mean": 18,
+          "std": 5
+        }
+      },
+      "damage_source": "processing"
+    },
+    {
+      "id": "softened",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "softened"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 24,
+          "std": 4
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A purple cap has a velvety surface and a mild earthy smell.",
+    "operation_descriptions": {
+      "soak": "The velvetcap has been soaked and its surface is wet.",
+      "boil": "The velvetcap has been boiled and its surface is damp.",
+      "roast": "The velvetcap has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_heat_hazard",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "heat_hazard"
+          ],
+          "none_flags": []
+        },
+        "text": "A bitter smoke scent clings to the darkened cap."
+      },
+      {
+        "id": "observe_softened",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "softened"
+          ],
+          "none_flags": []
+        },
+        "text": "The flesh has become tender."
+      }
+    ]
+  }
+}

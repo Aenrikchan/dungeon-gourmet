@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "mistcap",
+  "display_name": "Mistcap",
+  "category": "fungus",
+  "research_notes": "Boiling threshold and a faster pair route",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 25,
+      "std": 4
+    },
+    "damage": {
+      "mean": 25,
+      "std": 5
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "boiled_clear"
+  ],
+  "processing_rules": [
+    {
+      "id": "boil_clear",
+      "operation": "boil",
+      "min_duration": 10,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "boiled_clear"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "boiled_clear",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "boiled_clear"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 25,
+          "std": 4
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A gray cap beads with greenish liquid and has a sharp mineral smell.",
+    "operation_descriptions": {
+      "soak": "The mistcap has been soaked and its surface is wet.",
+      "boil": "The mistcap has been boiled and its surface is damp.",
+      "roast": "The mistcap has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_boiled_clear",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "boiled_clear"
+          ],
+          "none_flags": []
+        },
+        "text": "The cap has softened, and the green liquid has faded."
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "silkreed",
+  "display_name": "Silkreed",
+  "category": "reed",
+  "research_notes": "Hydration improves yield while heat destroys it",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 6,
+      "std": 2
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "heat_spent",
+    "hydrated"
+  ],
+  "processing_rules": [
+    {
+      "id": "hydrate",
+      "operation": "soak",
+      "min_duration": 5,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "hydrated"
+      ]
+    },
+    {
+      "id": "boil_spent",
+      "operation": "boil",
+      "min_duration": 1,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_spent"
+      ]
+    },
+    {
+      "id": "roast_spent",
+      "operation": "roast",
+      "min_duration": 1,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_spent"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "heat_spent",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "heat_spent"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 2,
+          "std": 1
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    },
+    {
+      "id": "hydrated",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "hydrated"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 18,
+          "std": 3
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "Fine white fibers bend easily and smell faintly sweet.",
+    "operation_descriptions": {
+      "soak": "The silkreed has been soaked and its surface is wet.",
+      "boil": "The silkreed has been boiled and its surface is damp.",
+      "roast": "The silkreed has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_heat_spent",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "heat_spent"
+          ],
+          "none_flags": []
+        },
+        "text": "The ribbon breaks into thin, limp strands."
+      },
+      {
+        "id": "observe_hydrated",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "hydrated"
+          ],
+          "none_flags": []
+        },
+        "text": "The fibers swell into a smooth ribbon."
+      }
+    ]
+  }
+}

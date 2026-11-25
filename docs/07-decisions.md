@@ -31,18 +31,20 @@ This English register consolidates decisions from the project-owner discussion. 
 | 6.6 | Draw components independently, clip each component before summation, and do not assign a separate distribution to each dish. |
 | Harness | Build a minimal custom harness without automatic memory, summaries, reflection, or discarded-history restoration. |
 | Language | All project documents and agent/simulator interactions, including names/descriptions, use English. Owner-assistant planning remains Chinese. |
-| Content request | Author a document containing 20 ingredients similar to the initial examples; pair rules remain explicit and limited to two components. |
+| Content request | Author 20 ingredient designs; pair rules remain explicit and limited to two components. |
+| Content standard | Canonical machine-readable JSON plus strict schema, semantic validation, and generated reading views. |
+| Handoff request | Review documents/assets for consistency and readability; provide a cross-harness coding agent entry point. |
 
 ## Draft content and implementation proposals
 
 The 20 ingredients and 10 pair recipes in the catalogue are newly authored proposals. Their thresholds, sensory mappings, flags, and effect distributions are not experimentally validated. Shared rule conventions make the draft reviewable but still need review before implementation.
 
-Python 3.11+, Pydantic, JSON content, pytest, HTTPX, and JSON snapshots are proposed. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. The earlier 100 health/60 satiety/12 inventory/120 time/60 actions defaults remain provisional.
+Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, generated Markdown, and content contract tests are implemented. Tooling supports Python 3.10+. Python 3.11+, Pydantic, pytest, HTTPX, and JSON snapshots remain proposed gameplay choices. Exact versions, storage, packaging, route paths, and Docker usage are not confirmed. The earlier 100 health/60 satiety/12 inventory/120 time/60 actions defaults remain provisional.
 
 ## Open decisions
 
 - Gathering quantity/time/pool/weights, replacement policy, initial supplies, inventory capacity, full-inventory behavior, and disposal.
-- Same-species pairing and final catalogue thresholds/parameters/cue dispatch.
+- Same-species pairing and final catalogue thresholds, parameters, and sensory wording. Description dispatch is now specified by the draft content contract.
 - Health/hunger intervals, hunger rate, horizon, action cap, horizon overshoot, float/rounding policy, and within-component N/D correlation.
 - English word counter, overlength note handling, note-stage budget, whether horizon/action-limit endings allow notes, and handling of all prior notes exceeding context capacity.
 - Exact tool interfaces, retry/idempotency behavior, provider session isolation, model/context/call budgets, and chain length.
@@ -51,4 +53,8 @@ Python 3.11+, Pydantic, JSON content, pytest, HTTPX, and JSON snapshots are prop
 
 ## Source and superseded drafts
 
-The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. This register does not assert that code or experiments exist. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
+The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. Content tooling exists; gameplay code and experiments do not. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
+
+## Content standardization implementation choices
+
+Schema 1.0.0 explicitly defines simultaneous pre-operation flag evaluation, highest-priority effect/description selection, persistent base-only clearance, operation fallback descriptions, and matching-operation pair event emission. These formalize previously incomplete draft semantics; they are documented implementation proposals, not evidence of approved balance or a running simulator.

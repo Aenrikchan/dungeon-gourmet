@@ -2,13 +2,17 @@
 
 ## Current handoff
 
-This is a documentation repository, not a playable simulator. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Installation and packaging are not yet selected.
+This repository contains specifications and working content tooling, not a playable simulator. All 20 ingredient entries and 10 pair interactions are draft developer content. Each teammate will run a local FastAPI instance; no central service is planned. Gameplay installation and packaging are not yet selected; content-tool setup is documented in the onboarding guide.
 
 The repository is private. No collaborators have been invited and no messages or release announcements have been sent. A public license has not been selected.
 
 ## Language policy
 
 Use English for developer/research documents, ingredient IDs/names/descriptions, rule explanations, prompts, schemas, tool descriptions, requests/responses, agent messages, symptoms, errors, and release instructions. Owner-assistant planning can remain Chinese. Do not put Chinese aliases into experimental observations as an extra clue.
+
+## Coding agent entry
+
+Direct any coding harness to read [AGENTS.md](../AGENTS.md), then the [cross-harness onboarding guide](09-coding-agent-onboarding.md). These development instructions are never player prompts.
 
 ## Contribution workflow
 
@@ -24,7 +28,7 @@ Branch from main for a focused change, such as feat/simulator-core, feat/ingredi
 6. Boundary, order reversal, repeated processing, pair-input order, and save/restore examples.
 7. Clear separation of hidden rule data and public text.
 
-Use registered handlers; do not add eval expressions, free-form rule judges, or model-based outcomes. A new mechanism requires a reviewed handler and meaningful checks, not only a configuration row.
+Author JSON according to the [content contract](08-content-contract.md), list it in the manifest, validate, then regenerate the catalogue. Do not hand-edit the generated Markdown. Use the allowlisted flag/effect semantics; do not add eval expressions, free-form judges, or model-based outcomes. A new effect type needs a schema/engine review and meaningful checks.
 
 ## First release checklist
 

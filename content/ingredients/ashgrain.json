@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "ashgrain",
+  "display_name": "Ashgrain",
+  "category": "grain",
+  "research_notes": "Overprocessing destroys nutrition",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 8,
+      "std": 2
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "charred",
+    "toasted"
+  ],
+  "processing_rules": [
+    {
+      "id": "toast",
+      "operation": "roast",
+      "min_duration": 5,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "toasted"
+      ]
+    },
+    {
+      "id": "char",
+      "operation": "roast",
+      "min_duration": 15,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "charred"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "charred",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "charred"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 3,
+          "std": 2
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    },
+    {
+      "id": "toasted",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "toasted"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 28,
+          "std": 4
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "Small tan grains have dusty husks and almost no aroma.",
+    "operation_descriptions": {
+      "soak": "The ashgrain has been soaked and its surface is wet.",
+      "boil": "The ashgrain has been boiled and its surface is damp.",
+      "roast": "The ashgrain has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_charred",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "charred"
+          ],
+          "none_flags": []
+        },
+        "text": "The grains are dark and brittle."
+      },
+      {
+        "id": "observe_toasted",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "toasted"
+          ],
+          "none_flags": []
+        },
+        "text": "A nutty scent rises from the golden grains."
+      }
+    ]
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "shellbean",
+  "display_name": "Shellbean",
+  "category": "legume",
+  "research_notes": "Nutrition improvement without toxicity changes",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 5,
+      "std": 2
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "charred",
+    "softened"
+  ],
+  "processing_rules": [
+    {
+      "id": "soften",
+      "operation": "boil",
+      "min_duration": 8,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "softened"
+      ]
+    },
+    {
+      "id": "char",
+      "operation": "roast",
+      "min_duration": 15,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "charred"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "charred",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "charred"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 3,
+          "std": 1
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    },
+    {
+      "id": "softened",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "softened"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 30,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A hard ivory bean rattles inside a thin shell.",
+    "operation_descriptions": {
+      "soak": "The shellbean has been soaked and its surface is wet.",
+      "boil": "The shellbean has been boiled and its surface is damp.",
+      "roast": "The shellbean has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_charred",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "charred"
+          ],
+          "none_flags": []
+        },
+        "text": "The shell and center have blackened."
+      },
+      {
+        "id": "observe_softened",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "softened"
+          ],
+          "none_flags": []
+        },
+        "text": "The bean has become soft and swollen."
+      }
+    ]
+  }
+}

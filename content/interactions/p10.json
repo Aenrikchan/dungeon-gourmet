@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "interaction",
+  "schema_version": "1.0.0",
+  "id": "p10",
+  "ingredients": [
+    "echotruffle",
+    "silkreed"
+  ],
+  "trigger": {
+    "operation": "boil",
+    "min_duration": 6
+  },
+  "effects": [
+    {
+      "type": "neutralize_base_damage",
+      "target_ingredient": "echotruffle"
+    }
+  ],
+  "public_event": "White strands thread through the truffle's cavities.",
+  "research_notes": "Clear only the target base hazard; preserve helper effects and processing-created hazards."
+}

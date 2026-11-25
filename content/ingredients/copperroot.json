@@ -1,0 +1,32 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "copperroot",
+  "display_name": "Copperroot",
+  "category": "root",
+  "research_notes": "A base hazard with no solo clearance",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 32,
+      "std": 6
+    },
+    "damage": {
+      "mean": 24,
+      "std": 6
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [],
+  "processing_rules": [],
+  "effect_cases": [],
+  "public": {
+    "raw_description": "A heavy orange root shows copper-colored rings beneath its skin.",
+    "operation_descriptions": {
+      "soak": "The orange root skin has lightened.",
+      "boil": "The copper-colored rings have softened.",
+      "roast": "The root edge has darkened."
+    },
+    "state_descriptions": []
+  }
+}

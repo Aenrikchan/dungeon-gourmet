@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "cinderseed",
+  "display_name": "Cinderseed",
+  "category": "seed",
+  "research_notes": "Base detoxification does not prevent a new heat hazard",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 18,
+      "std": 4
+    },
+    "damage": {
+      "mean": 16,
+      "std": 4
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "boiled_clear",
+    "heat_hazard"
+  ],
+  "processing_rules": [
+    {
+      "id": "boil_clear",
+      "operation": "boil",
+      "min_duration": 9,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "boiled_clear"
+      ]
+    },
+    {
+      "id": "heat_hazard",
+      "operation": "roast",
+      "min_duration": 6,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_hazard"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "heat_hazard",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "heat_hazard"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 9,
+          "std": 3
+        },
+        "damage": {
+          "mean": 28,
+          "std": 6
+        }
+      },
+      "damage_source": "processing"
+    },
+    {
+      "id": "boiled_clear",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "boiled_clear"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 26,
+          "std": 4
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A dark seed has a bright orange seam and a dry woody scent.",
+    "operation_descriptions": {
+      "soak": "The cinderseed has been soaked and its surface is wet.",
+      "boil": "The cinderseed has been boiled and its surface is damp.",
+      "roast": "The cinderseed has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_heat_hazard",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "heat_hazard"
+          ],
+          "none_flags": []
+        },
+        "text": "The seam blackens and smells acrid."
+      },
+      {
+        "id": "observe_boiled_clear",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "boiled_clear"
+          ],
+          "none_flags": []
+        },
+        "text": "The seam opens and the center swells."
+      }
+    ]
+  }
+}

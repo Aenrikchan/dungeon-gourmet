@@ -1,6 +1,6 @@
 # Interfaces and reproducibility
 
-Status: proposed module/API structure, confirmed behavioral boundaries. No application code exists.
+Status: proposed module/API structure, confirmed behavioral boundaries. Content tooling exists under tools/; no gameplay application or HTTP routes exist.
 
 ## Suggested modules
 
@@ -13,7 +13,10 @@ src/dungeon_gourmet/
   observation.py    English public projections and templates
   persistence.py    Snapshots and separate event streams
   api.py            Local FastAPI routes
-configs/            Researcher-only world and ingredient data
+content/            Canonical researcher-only ingredient and pair JSON
+schemas/            Machine-checkable content format
+tools/              Existing validation, rendering, and bundle loading
+configs/            Future world/run configuration (not created yet)
 tests/              Rules, transitions, visibility, and reproducibility
 ```
 
@@ -24,7 +27,7 @@ tests/              Rules, transitions, visibility, and reproducibility
 - snapshot()/restore(): trusted researcher/runtime operations, not agent tools.
 - export_trace(): researcher-only internal data.
 
-Route paths, public field names, storage, and packaging remain open. FastAPI uses explicit public response models; never serialize an internal state object and rely on a client to hide fields. All schemas, prompts, errors, names, text, and agent I/O use English.
+The canonical content contract is documented in [Content format](08-content-contract.md); use tools.content.load_package or load_bundle rather than parsing prose. Route paths, public field names, storage, and packaging remain open. FastAPI uses explicit public response models; never serialize an internal state object and rely on a client to hide fields. All schemas, prompts, errors, names, text, and agent I/O use English.
 
 Example request:
 

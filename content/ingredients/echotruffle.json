@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "echotruffle",
+  "display_name": "Echotruffle",
+  "category": "fungus",
+  "research_notes": "Pair-dependent base hazard and a separate heat hazard",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 27,
+      "std": 6
+    },
+    "damage": {
+      "mean": 10,
+      "std": 5
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "heat_hazard"
+  ],
+  "processing_rules": [
+    {
+      "id": "heat_hazard",
+      "operation": "roast",
+      "min_duration": 8,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_hazard"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "heat_hazard",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "heat_hazard"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 14,
+          "std": 4
+        },
+        "damage": {
+          "mean": 26,
+          "std": 6
+        }
+      },
+      "damage_source": "processing"
+    }
+  ],
+  "public": {
+    "raw_description": "A hollow brown truffle has a honeycomb center and a deep woody aroma.",
+    "operation_descriptions": {
+      "soak": "The echotruffle has been soaked and its surface is wet.",
+      "boil": "The echotruffle has been boiled and its surface is damp.",
+      "roast": "The echotruffle has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_heat_hazard",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "heat_hazard"
+          ],
+          "none_flags": []
+        },
+        "text": "The cavities collapse and release a bitter smoke scent."
+      }
+    ]
+  }
+}

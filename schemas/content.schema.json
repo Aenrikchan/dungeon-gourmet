@@ -1,0 +1,626 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dungeon-gourmet:content-schema:1.0.0",
+  "title": "Dungeon Gourmet Content Schema",
+  "description": "Researcher-only authored content. Schema validity does not prove game balance or runtime implementation.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/ingredient"
+    },
+    {
+      "$ref": "#/$defs/interaction"
+    },
+    {
+      "$ref": "#/$defs/catalogue"
+    },
+    {
+      "$ref": "#/$defs/bundle"
+    }
+  ],
+  "$defs": {
+    "distribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mean": {
+          "type": "number",
+          "minimum": 0
+        },
+        "std": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mean",
+        "std"
+      ]
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "nutrition": {
+          "$ref": "#/$defs/distribution"
+        },
+        "damage": {
+          "$ref": "#/$defs/distribution"
+        }
+      },
+      "required": [
+        "nutrition",
+        "damage"
+      ]
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "all_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "none_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "all_flags",
+        "none_flags"
+      ]
+    },
+    "transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "operation": {
+          "enum": [
+            "soak",
+            "boil",
+            "roast"
+          ]
+        },
+        "min_duration": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requires": {
+          "$ref": "#/$defs/condition"
+        },
+        "set_flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "operation",
+        "min_duration",
+        "requires",
+        "set_flags"
+      ]
+    },
+    "effect_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        },
+        "effects": {
+          "$ref": "#/$defs/effects"
+        },
+        "damage_source": {
+          "enum": [
+            "none",
+            "base",
+            "processing"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "when",
+        "effects",
+        "damage_source"
+      ]
+    },
+    "description_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "when": {
+          "$ref": "#/$defs/condition"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "priority",
+        "when",
+        "text"
+      ]
+    },
+    "public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "raw_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation_descriptions": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "soak": {
+              "type": "string",
+              "minLength": 1
+            },
+            "boil": {
+              "type": "string",
+              "minLength": 1
+            },
+            "roast": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "soak",
+            "boil",
+            "roast"
+          ]
+        },
+        "state_descriptions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/description_case"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "raw_description",
+        "operation_descriptions",
+        "state_descriptions"
+      ]
+    },
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "ingredient"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "category": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "research_notes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_effects": {
+          "$ref": "#/$defs/effects"
+        },
+        "raw_damage_source": {
+          "enum": [
+            "none",
+            "base",
+            "processing"
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "processing_rules": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/transition"
+          },
+          "minItems": 0
+        },
+        "effect_cases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effect_case"
+          },
+          "minItems": 0
+        },
+        "public": {
+          "$ref": "#/$defs/public"
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version",
+        "id",
+        "display_name",
+        "category",
+        "research_notes",
+        "raw_effects",
+        "raw_damage_source",
+        "flags",
+        "processing_rules",
+        "effect_cases",
+        "public"
+      ]
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "kind": {
+          "const": "interaction"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true
+        },
+        "trigger": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operation": {
+              "enum": [
+                "soak",
+                "boil",
+                "roast"
+              ]
+            },
+            "min_duration": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "operation",
+            "min_duration"
+          ]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "neutralize_base_damage"
+              },
+              "target_ingredient": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
+            },
+            "required": [
+              "type",
+              "target_ingredient"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "public_event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "research_notes": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version",
+        "id",
+        "ingredients",
+        "trigger",
+        "effects",
+        "public_event",
+        "research_notes"
+      ]
+    },
+    "semantics": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "engine": {
+          "const": "flags_v1"
+        },
+        "duration_basis": {
+          "const": "single_operation"
+        },
+        "initial_flags": {
+          "const": "empty"
+        },
+        "transition_conditions": {
+          "const": "pre_operation_flags"
+        },
+        "transition_updates": {
+          "const": "union_of_all_matches"
+        },
+        "effect_selection": {
+          "const": "highest_priority_match_else_raw"
+        },
+        "flag_persistence": {
+          "const": "source_component"
+        },
+        "pair_matching": {
+          "const": "unordered_after_processing"
+        },
+        "pair_clearance": {
+          "const": "persistent_base_only"
+        },
+        "neutralized_damage": {
+          "const": {
+            "mean": 0,
+            "std": 0
+          }
+        },
+        "sampling_time": {
+          "const": "eat"
+        },
+        "distribution": {
+          "const": "normal"
+        },
+        "component_sampling": {
+          "const": "independent"
+        },
+        "negative_values": {
+          "const": "clip_to_zero"
+        },
+        "positive_values": {
+          "const": "uncapped"
+        },
+        "aggregation": {
+          "const": "clip_each_component_then_sum"
+        },
+        "zero_std": {
+          "const": "return_mean_without_draw"
+        },
+        "public_description": {
+          "const": "highest_priority_state_else_last_operation_else_raw"
+        },
+        "pair_event": {
+          "const": "on_each_matching_operation"
+        },
+        "language": {
+          "const": "en"
+        }
+      },
+      "required": [
+        "engine",
+        "duration_basis",
+        "initial_flags",
+        "transition_conditions",
+        "transition_updates",
+        "effect_selection",
+        "flag_persistence",
+        "pair_matching",
+        "pair_clearance",
+        "neutralized_damage",
+        "sampling_time",
+        "distribution",
+        "component_sampling",
+        "negative_values",
+        "positive_values",
+        "aggregation",
+        "zero_std",
+        "public_description",
+        "pair_event",
+        "language"
+      ]
+    },
+    "catalogue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "content_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "frozen"
+          ]
+        },
+        "language": {
+          "const": "en"
+        },
+        "semantics": {
+          "$ref": "#/$defs/semantics"
+        },
+        "open_decisions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "catalogue"
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^ingredients/[a-z][a-z0-9_]*\\.json$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^interactions/[a-z][a-z0-9_]*\\.json$"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version",
+        "content_version",
+        "status",
+        "language",
+        "semantics",
+        "open_decisions",
+        "ingredients",
+        "interactions"
+      ]
+    },
+    "bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "$schema": {
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "content_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "frozen"
+          ]
+        },
+        "language": {
+          "const": "en"
+        },
+        "semantics": {
+          "$ref": "#/$defs/semantics"
+        },
+        "open_decisions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "kind": {
+          "const": "bundle"
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ingredient"
+          },
+          "minItems": 1
+        },
+        "interactions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/interaction"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version",
+        "content_version",
+        "status",
+        "language",
+        "semantics",
+        "open_decisions",
+        "ingredients",
+        "interactions"
+      ]
+    }
+  }
+}

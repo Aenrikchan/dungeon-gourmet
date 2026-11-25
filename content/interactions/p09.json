@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "interaction",
+  "schema_version": "1.0.0",
+  "id": "p09",
+  "ingredients": [
+    "nightlentil",
+    "velvetcap"
+  ],
+  "trigger": {
+    "operation": "boil",
+    "min_duration": 5
+  },
+  "effects": [
+    {
+      "type": "neutralize_base_damage",
+      "target_ingredient": "nightlentil"
+    }
+  ],
+  "public_event": "Dark specks settle into the cap's folds.",
+  "research_notes": "Clear only the target base hazard; preserve helper effects and processing-created hazards."
+}

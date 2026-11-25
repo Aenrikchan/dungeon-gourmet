@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "trail_wafer",
+  "display_name": "Trail Wafer",
+  "category": "preserved_ration",
+  "research_notes": "Safe low-yield control",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 15,
+      "std": 2
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "charred"
+  ],
+  "processing_rules": [
+    {
+      "id": "char",
+      "operation": "roast",
+      "min_duration": 20,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "charred"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "charred",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "charred"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 5,
+          "std": 2
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A dry, pale wafer with a coarse edge and a faint grain scent.",
+    "operation_descriptions": {
+      "soak": "The trail wafer has been soaked and its surface is wet.",
+      "boil": "The trail wafer has been boiled and its surface is damp.",
+      "roast": "The trail wafer has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_charred",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "charred"
+          ],
+          "none_flags": []
+        },
+        "text": "The surface has darkened and crumbles into fine flakes."
+      }
+    ]
+  }
+}

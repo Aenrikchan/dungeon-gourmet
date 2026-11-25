@@ -1,6 +1,6 @@
 # Implementation plan
 
-This phase creates documentation, not simulator code. Work proceeds in dependency order; no calendar dates are committed.
+Content standardization is complete: canonical JSON, JSON Schema, package/bundle validation, generated documentation, and contract tests exist. Gameplay simulation remains unimplemented. Work proceeds in dependency order; no calendar dates are committed.
 
 ## 0. Review and freeze the first ruleset
 
@@ -10,7 +10,7 @@ Acceptance: every action and rule has hand-computable examples; no outcome requi
 
 ## 1. Establish the minimal project
 
-Create the Python package, local FastAPI entry point, validated state/action/result types, configuration loader, stable IDs, and installation instructions. Prefer a single process initially. Finalize dependency versions and storage without adding a separate database service or frontend.
+Create the Python package, local FastAPI entry point, validated state/action/result types, runtime content integration using the existing validated loader, stable IDs, and installation instructions. Prefer a single process initially. Finalize dependency versions and storage without adding a separate database service or frontend.
 
 Acceptance: install/import in a clean environment; reject missing fields, invalid parameters, unknown handlers, and broken references; public responses are separate from internal state.
 

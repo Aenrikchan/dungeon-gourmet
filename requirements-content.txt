@@ -1,0 +1,2 @@
+# Content validation/rendering only; gameplay dependencies are not selected yet.
+jsonschema==4.23.0

@@ -1,0 +1,126 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "amberkelp",
+  "display_name": "Amberkelp",
+  "category": "kelp",
+  "research_notes": "Hydration benefit and irreversible roasting hazard",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 11,
+      "std": 3
+    },
+    "damage": {
+      "mean": 0,
+      "std": 0
+    }
+  },
+  "raw_damage_source": "none",
+  "flags": [
+    "heat_hazard",
+    "hydrated"
+  ],
+  "processing_rules": [
+    {
+      "id": "hydrate",
+      "operation": "soak",
+      "min_duration": 4,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "hydrated"
+      ]
+    },
+    {
+      "id": "heat_hazard",
+      "operation": "roast",
+      "min_duration": 10,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "heat_hazard"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "heat_hazard",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "heat_hazard"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 5,
+          "std": 2
+        },
+        "damage": {
+          "mean": 15,
+          "std": 4
+        }
+      },
+      "damage_source": "processing"
+    },
+    {
+      "id": "hydrated",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "hydrated"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 20,
+          "std": 4
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "An amber ribbon is stiff, salty-smelling, and ridged along its edge.",
+    "operation_descriptions": {
+      "soak": "The amberkelp has been soaked and its surface is wet.",
+      "boil": "The amberkelp has been boiled and its surface is damp.",
+      "roast": "The amberkelp has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_heat_hazard",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "heat_hazard"
+          ],
+          "none_flags": []
+        },
+        "text": "The edge curls black and smells sharp."
+      },
+      {
+        "id": "observe_hydrated",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "hydrated"
+          ],
+          "none_flags": []
+        },
+        "text": "The ribbon expands and becomes flexible."
+      }
+    ]
+  }
+}

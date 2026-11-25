@@ -20,7 +20,7 @@ Health, hunger, symptoms, and changes are communicated through deterministic Eng
 
 ## Content scope
 
-The draft catalogue contains 20 fictional ingredients and 10 explicit pair interactions. Their values, durations, and sensory mappings are proposed content, not validated balance or implemented behavior. Pilot a small subset first, then enable the full catalogue. No real-world food advice is implied.
+The draft catalogue contains 20 fictional ingredients and 10 explicit pair interactions. Their values, durations, and sensory mappings are proposed content, not validated balance or implemented gameplay. JSON content, schema validation/loading, and catalogue rendering exist; the runtime transition engine does not. Pilot a small subset first, then enable the full catalogue. No real-world food advice is implied.
 
 ## Harness and inheritance
 
@@ -41,6 +41,8 @@ Ingredient identities and rules stay fixed within an inheritance chain; episode 
 5. Later harness, memory conditions, evaluation branches, and analysis.
 
 The simulation core makes no model calls. Research logs and hidden configurations stay outside agent-accessible files and tools. Teammates can see the developer repository, but experimental agents cannot.
+
+The [content contract](08-content-contract.md) defines canonical JSON and deterministic transition/observation semantics. The [coding agent entry](../AGENTS.md) is exclusively for development and must not enter player sessions.
 
 ## Excluded from the first simulator release
 

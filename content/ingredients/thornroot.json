@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schemas/content.schema.json",
+  "kind": "ingredient",
+  "schema_version": "1.0.0",
+  "id": "thornroot",
+  "display_name": "Thornroot",
+  "category": "root",
+  "research_notes": "Order-dependent preparation and an irreversible error",
+  "raw_effects": {
+    "nutrition": {
+      "mean": 30,
+      "std": 5
+    },
+    "damage": {
+      "mean": 20,
+      "std": 4
+    }
+  },
+  "raw_damage_source": "base",
+  "flags": [
+    "prepared",
+    "scorched",
+    "soaked"
+  ],
+  "processing_rules": [
+    {
+      "id": "soak",
+      "operation": "soak",
+      "min_duration": 10,
+      "requires": {
+        "all_flags": [],
+        "none_flags": []
+      },
+      "set_flags": [
+        "soaked"
+      ]
+    },
+    {
+      "id": "prepare",
+      "operation": "roast",
+      "min_duration": 5,
+      "requires": {
+        "all_flags": [
+          "soaked"
+        ],
+        "none_flags": [
+          "scorched"
+        ]
+      },
+      "set_flags": [
+        "prepared"
+      ]
+    },
+    {
+      "id": "scorch_unsoaked",
+      "operation": "roast",
+      "min_duration": 5,
+      "requires": {
+        "all_flags": [],
+        "none_flags": [
+          "soaked"
+        ]
+      },
+      "set_flags": [
+        "scorched"
+      ]
+    },
+    {
+      "id": "retain_scorch",
+      "operation": "roast",
+      "min_duration": 5,
+      "requires": {
+        "all_flags": [
+          "scorched"
+        ],
+        "none_flags": []
+      },
+      "set_flags": [
+        "scorched"
+      ]
+    }
+  ],
+  "effect_cases": [
+    {
+      "id": "scorched",
+      "priority": 100,
+      "when": {
+        "all_flags": [
+          "scorched"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 12,
+          "std": 4
+        },
+        "damage": {
+          "mean": 35,
+          "std": 7
+        }
+      },
+      "damage_source": "processing"
+    },
+    {
+      "id": "prepared",
+      "priority": 50,
+      "when": {
+        "all_flags": [
+          "prepared"
+        ],
+        "none_flags": []
+      },
+      "effects": {
+        "nutrition": {
+          "mean": 30,
+          "std": 5
+        },
+        "damage": {
+          "mean": 0,
+          "std": 0
+        }
+      },
+      "damage_source": "none"
+    }
+  ],
+  "public": {
+    "raw_description": "A ridged root carries cloudy sap beneath its rough skin.",
+    "operation_descriptions": {
+      "soak": "The thornroot has been soaked and its surface is wet.",
+      "boil": "The thornroot has been boiled and its surface is damp.",
+      "roast": "The thornroot has been roasted and its surface is dry."
+    },
+    "state_descriptions": [
+      {
+        "id": "observe_scorched",
+        "priority": 100,
+        "when": {
+          "all_flags": [
+            "scorched"
+          ],
+          "none_flags": []
+        },
+        "text": "Dark streaks spread across the skin."
+      },
+      {
+        "id": "observe_prepared",
+        "priority": 50,
+        "when": {
+          "all_flags": [
+            "prepared"
+          ],
+          "none_flags": []
+        },
+        "text": "The surface becomes amber and pliable."
+      },
+      {
+        "id": "observe_soaked",
+        "priority": 20,
+        "when": {
+          "all_flags": [
+            "soaked"
+          ],
+          "none_flags": []
+        },
+        "text": "Pale sediment settles below the root."
+      }
+    ]
+  }
+}
