@@ -35,7 +35,7 @@ docs/               开发者文档
 {"type":"cook","item_id":"item-003","operation":"boil","duration":10}
 ```
 
-错误代码：invalid_action、unknown_item、not_accessible、inventory_full、insufficient_resources、invalid_destination、terminal。参数错误与解析器故障分别记录，不能混作 Agent 学习错误。
+错误代码：invalid_action、unknown_item、not_accessible、inventory_full、terminal。参数错误与解析器故障分别记录，不能混作 Agent 学习错误。
 
 ## 事件与日志
 
