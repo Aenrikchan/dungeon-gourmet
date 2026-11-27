@@ -1,0 +1,15 @@
+{
+  "protocol": "dg-inheritance-smoke-v1",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "episodes": 3,
+  "seeds": [27001, 27002, 27003],
+  "damage_multiplier": 1.5,
+  "usd_cap": 2.0,
+  "history_tokens": 3072,
+  "input_tokens": 16384,
+  "max_output_tokens": 2048,
+  "requests_per_decision": 6,
+  "requests_per_episode": 600,
+  "note_requests": 6
+}

@@ -4,7 +4,7 @@ A local text-survival backend for studying how LLM agents discover and preserve 
 
 ## Current status
 
-The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The custom LLM harness, inherited notes, model calls, and formal experiments are not implemented.
+The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. A minimal optional Responses harness now connects through the local HTTP API and supports death-only notes and opening-only inheritance. Its bounded six-episode connectivity pilot is separate from formal experiments; the peer evaluator and interventions are not ported.
 
 The owner has accepted the first pilot configuration. Content remains labeled draft because numerical balance has not been established through agent playtesting. All project assets and agent/simulator I/O use English; owner-assistant planning can remain Chinese.
 
@@ -26,7 +26,7 @@ curl -X POST http://127.0.0.1:8000/v1/worlds/demo/actions -H 'Content-Type: appl
   -d '{"request_id":"gather-1","action":{"type":"gather"}}'
 ```
 
-World creation is a trusted operator operation. A future player harness should expose only observation and actions for its assigned world, never the repository or private data directory.
+World creation is a trusted operator operation. The optional player harness exposes only actions for its assigned world and bounded virtual files, never the repository or private data directory.
 
 ## Checks
 
@@ -45,6 +45,8 @@ uv run python tools/smoke_backend.py
 | --- | --- |
 | [AGENTS.md](AGENTS.md) | Coding agent entry point; never a player prompt |
 | [Cross-harness onboarding](docs/09-coding-agent-onboarding.md) | Setup, implementation status, validation, and handoff |
+| [Six-episode trace review](docs/15-six-episode-trace-review.md) | Researcher-only analysis of notes, inheritance, retrieval, and isolated events |
+| [Inheritance pilot](docs/14-inheritance-pilot.md) | Optional model setup, isolation, dangerous content profile, budgets, and raw trace records |
 | [Human playtest](docs/13-human-playtest.md) | Browser controls, reload/retry behavior, and UI testing |
 | [Backend usage](docs/12-backend-usage.md) | Real API routes, examples, recovery, and trace export |
 | [Scope](docs/01-scope.md) | Research boundaries and confirmed game mechanics |

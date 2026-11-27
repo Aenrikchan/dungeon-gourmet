@@ -16,6 +16,7 @@ dependencies = [
 
 [project.optional-dependencies]
 test = ["pytest==8.4.2", "httpx==0.28.1", "ruff==0.14.5"]
+harness = ["openai==3.60.0", "httpx==0.28.1", "tiktoken==0.14.0"]
 
 [project.scripts]
 dungeon-gourmet = "dungeon_gourmet.__main__:main"

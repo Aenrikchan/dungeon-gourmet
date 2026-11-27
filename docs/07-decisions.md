@@ -1,6 +1,6 @@
 # Decision register
 
-This English register consolidates decisions from the project-owner discussion. Historical Chinese conversations are not copied into agent-facing materials. Updated 2026-11-25.
+This English register consolidates decisions from the project-owner discussion. Historical Chinese conversations are not copied into agent-facing materials. Updated 2026-11-27.
 
 ## Confirmed decisions
 
@@ -46,17 +46,23 @@ Canonical JSON content, JSON Schema 2020-12, validated package/bundle loading, g
 
 Package v0.1.1 adds the human UI and public play-rules projection. The simulation engine remains 0.1.0, so unchanged worlds retain snapshot compatibility. Browser recent events and operator controls are not experimental memory or an implemented harness.
 
+## Authorized connectivity pilot
+
+The owner authorized simulator adaptation and a small live run using the peer study's gpt-6-luna model with low reasoning effort. Engineering smoke defaults and the separate derived dangerous-food profile are documented in docs/14-inheritance-pilot.md and configs/inheritance-smoke.json. They do not change canonical default balance or constitute a formal efficacy protocol.
+
+The six-episode connectivity check subsequently completed; the owner explicitly deferred full experiments. No larger online study is authorized by that smoke run.
+
 ## Open decisions
 
 - Playtest and balance calibration of accepted defaults and ingredient parameters. Same-species pairing, numerical independence/no-rounding, clock boundaries, and text bands are implemented; they do not need reconfirmation before backend use.
-- English word counter, overlength note handling, note-stage budget, whether horizon/action-limit endings allow notes, and handling of all prior notes exceeding context capacity.
-- Future harness tool mapping, provider session isolation, model/context/call budgets, and chain length. Backend routes and per-world retry/idempotency are implemented.
+- Formal protocol choices beyond the implemented smoke defaults: word-count conventions, note-stage budgets, chain length, and context-overflow policy. The smoke uses death-only notes, whitespace count, overflow rejection, and fail-stop rather than silent truncation.
+- Formal harness budgets, multi-family adapters, resumable agent state, and chain length beyond the implemented connectivity defaults. Backend routes and per-world retry/idempotency are implemented.
 - Reconciliation of inherited notes with the earlier three memory conditions; evaluation splits and resource budget.
 - Collaborator accounts, assignments, release date, eventual visibility, and license.
 
 ## Source and superseded drafts
 
-The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. Content tooling and gameplay backend code exist; the custom LLM harness and experiments do not. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
+The research direction comes from the October 15 design discussion and October 27 expanded Dungeon Gourmet proposal. Content tooling and gameplay backend code exist; a minimal connectivity harness now exists, while formal experiments remain pending. Earlier room/escape mechanics, limited water/fuel, numeric health panels, single-food-only scope, and ingredient-generation-time noise have been superseded by the confirmed decisions above.
 
 ## Content standardization implementation choices
 

@@ -38,7 +38,7 @@ Ingredient identities and rules stay fixed within an inheritance chain; episode 
 2. Pure simulation state transitions and internal events.
 3. Public projection and fixed English feedback templates.
 4. Local FastAPI adapter, bound to 127.0.0.1 by default.
-5. Later harness, memory conditions, evaluation branches, and analysis.
+5. Minimal inheritance harness connectivity pilot implemented; formal evaluation branches and interventions remain later work.
 
 The simulation core makes no model calls. Research logs and hidden configurations stay outside agent-accessible files and tools. Teammates can see the developer repository, but experimental agents cannot.
 

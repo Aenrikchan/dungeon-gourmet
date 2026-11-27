@@ -43,7 +43,7 @@ The Python core is trusted researcher code: it exposes private state/snapshots. 
 - GET /v1/worlds/{world_id}: current public observation.
 - POST /v1/worlds/{world_id}/actions: request_id plus a strict action.
 
-No route exposes raw researcher content, snapshots, logs, full action history, reset, notes, or configuration overrides. The human UI assembles structured actions and does not interpret language. The API is a local service without tenant authentication; the future harness must restrict tools to the assigned world and withhold operator creation. It must not expose repository files or the data directory.
+No route exposes raw researcher content, snapshots, logs, full action history, reset, notes, or configuration overrides. The human UI assembles structured actions and does not interpret language. The API is a local service without tenant authentication; the harness must restrict tools to the assigned world and withhold operator creation. It must not expose repository files or the data directory.
 
 ## RNG contract
 
@@ -67,4 +67,4 @@ Repeated identical world creation replays the original opening observation. A di
 
 The journal and snapshots contain hidden values and are researcher-only. Trusted export produces separate public.jsonl and private.jsonl from committed transactions. Public exports contain only original public responses; private exports include state and parameters. There is no HTTP export endpoint. A public response uses explicit allowlisted models and never serializes a private object for the client to hide.
 
-The service restores only world state and receipts. The later harness must separately restore matching current context/workspace on an interrupted episode; a backend restart is not permission to repeat opening-only inheritance.
+The service restores only world state and receipts. Any resumable harness must separately restore matching current context/workspace on an interrupted episode; the current connectivity runner instead refuses resume; a backend restart is not permission to repeat opening-only inheritance.

@@ -12,10 +12,14 @@ Backend v0.1.0 is implemented under the accepted pilot defaults. It is ready for
 | Button-based human playtest UI | Implemented at the service root; no LLM parsing or separate frontend build |
 | Durable journal, restart recovery, request idempotency, trusted export | Implemented and covered by failure/concurrency tests |
 | Team playtesting and balance calibration | Pending; researcher-oracle feasibility is not agent evaluation |
-| Minimal LLM harness and inherited notes | Not implemented |
+| Minimal LLM harness and inherited notes | Implemented bounded HTTP connectivity pilot; see docs/14-inheritance-pilot.md |
 | Formal evaluation, memory interventions, multi-agent discussion | Not implemented |
 
-## Immediate next step: local API playtesting
+## Current stop point: functional integration complete
+
+The six-episode Luna connectivity check completed and the owner deferred full experiments. See docs/14-inheritance-pilot.md for recorded checks. Do not start more paid runs or promote this smoke test into an efficacy claim without a new task.
+
+## Further local API playtesting
 
 Use the human playtest guide to start the service and play through buttons at its root URL, or use the backend guide for direct API calls. Collect feedback on English text, time pressure, repeated failure, ingredient/pair exposure, and storage size. Check that an untrained agent cannot read researcher data through its assigned tool boundary. Improve balance through versioned configuration changes rather than changing rules mid-chain.
 
@@ -23,7 +27,7 @@ The default config is accepted for implementation; it remains a pilot. No public
 
 ## Next: minimal custom harness
 
-Resolve the English word counter, long-note handling, post-death call/read budgets, whether non-death endings permit notes, and total inherited-history context overflow. Then add model calls, neutral file tools, explicit sliding context, per-world API tools, cost accounting, fresh episode workspaces, optional notes, and opening-only injection. No automatic summaries, memory rules, reflection, or background history restoration.
+The connectivity implementation selects explicit smoke defaults in docs/14-inheritance-pilot.md: whitespace word count, rejection on overflow, six read-only note-stage calls, death-only notes, and fail-stop on complete-input overflow. It includes model calls, virtual file tools, explicit sliding context, fixed-world HTTP tools, cost accounting, fresh workspaces, and opening-only injection. There are no automatic summaries, memory rules, reflection, or background history restoration. Formal chain length and evaluation remain open.
 
 Before experiments, audit actual requests and surviving executor state. Restore current context/workspace consistently with backend checkpoints; never re-inject inherited notes merely because a process restarted.
 

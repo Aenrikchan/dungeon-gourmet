@@ -1,6 +1,6 @@
 # Dungeon Gourmet player reference
 
-English reference for the implemented simulator and future player harness. This page contains no hidden ingredient recipes or numerical effect values. Backend schemas and usage are documented separately; file tools and inherited-note orchestration are not implemented by the simulator.
+English reference for the implemented simulator and optional player harness. This page contains no hidden ingredient recipes or numerical effect values. Backend schemas and usage are documented separately; file tools and inherited-note orchestration are not implemented by the simulator.
 
 For human testing, a button-based client is available at the local service root. Its operator controls and current-page history are not the experimental agent harness.
 
@@ -33,7 +33,7 @@ The observation period is 600 game minutes, with an additional limit of 300 succ
 
 If enabled by the current experimental condition, file tools can list, read, write, and search files in your private workspace. Tool schemas explain their parameters. A new episode begins with an empty workspace. No particular file organization is required.
 
-The following file/document features belong to the later player harness, not the current world API.
+The following file/document features belong to the separate player harness (implemented for the connectivity pilot), not the current world API.
 
 ## Earlier-episode documents
 

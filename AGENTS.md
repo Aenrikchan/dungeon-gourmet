@@ -12,7 +12,7 @@ These instructions are for agents developing this repository. They are not exper
 
 ## Current boundary
 
-The repository contains a working Python/FastAPI backend, bundled button-based human UI, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API/UI tests. The LLM harness, inherited notes, and experiments remain unimplemented. Read docs/12-backend-usage.md for real commands/routes and docs/13-human-playtest.md for the browser UI. The human client is not the experimental harness. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
+The repository contains a working Python/FastAPI backend, bundled button-based human UI, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API/UI tests. An optional minimal LLM harness and inherited notes are implemented for a bounded connectivity pilot; formal evaluation and interventions remain unimplemented. Read docs/14-inheritance-pilot.md before harness work. Read docs/12-backend-usage.md for real commands/routes and docs/13-human-playtest.md for the browser UI. The human client is not the experimental harness. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
 
 ## Working rules
 
@@ -21,7 +21,7 @@ The repository contains a working Python/FastAPI backend, bundled button-based h
 - Preserve confirmed decisions. New defaults remain labeled proposals until approved. Do not silently resolve open research or balance choices.
 - Keep the FastAPI service local and its simulation core independent. Do not add a hosted platform or extra services without scope justification.
 - Protect public/private boundaries: player agents receive only approved schemas, player instructions, and public observations. Never expose developer docs, canonical content, internal states, private logs, or this file.
-- The future experimental harness must not inherit this coding harness's memory rules, summaries, filesystem, or conversation history. Neutral workspace tools are the intended execution boundary.
+- The experimental harness must not inherit this coding harness's memory rules, summaries, filesystem, or conversation history. Neutral workspace tools are the intended execution boundary.
 - Do not commit credentials, generated run data, checkpoints, virtual environments, or build bundles. Do not invite collaborators or send messages without a user request.
 - Preserve content versions/fingerprints and source provenance. Meaningful rule changes require a content version change and a new experimental chain; contract changes require schema/engine version review.
 

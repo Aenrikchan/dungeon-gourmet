@@ -25,4 +25,4 @@ The atomic hunger calculation uses starvation_minutes=max(0,t-s/r) and final sat
 
 ## Decisions deferred to harness development
 
-Word counting, note length enforcement, post-death tool budgets, notes on non-death endings, inherited-history overflow, chain length, and formal memory conditions. These did not block the simulator and remain unimplemented. Preserve the approved 150-word, opening-only, fresh-workspace boundaries.
+Word counting, note length enforcement, post-death tool budgets, notes on non-death endings, inherited-history overflow, chain length, and formal memory conditions. These did not block the simulator. The later connectivity harness selects explicit smoke defaults for note handling and budgets in docs/14-inheritance-pilot.md; formal conditions and chain length remain open. Preserve the approved 150-word, opening-only, fresh-workspace boundaries.

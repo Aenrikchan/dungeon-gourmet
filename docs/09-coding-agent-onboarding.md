@@ -29,7 +29,7 @@ Replace the bracketed task with a concrete assignment. The opener supplies a rea
 | docs/player-reference.md | Draft public reference without recipe answers |
 | Gameplay simulator / FastAPI / persistence | Implemented; see docs/12-backend-usage.md |
 | Button-based human UI | Implemented; see docs/13-human-playtest.md; no model parsing |
-| Experimental LLM harness / inherited notes | Not implemented |
+| Experimental LLM harness / inherited notes | Implemented connectivity pilot; see docs/14-inheritance-pilot.md; formal evaluation pending |
 
 ## Setup and commands
 
@@ -58,7 +58,7 @@ For an API consumer, build an ignored bundle with tools/content.py bundle. Use l
 
 ## Development agent versus experimental agent
 
-A coding agent may read rules and tests to develop the simulator. A player agent must not. A coding harness's AGENTS instructions, memory, summaries, shared workspace, and old chats are not part of the research environment. The future custom harness constructs player prompts/context explicitly, controls file access, and provides only the approved public API. Running player experiments directly inside an unrestricted coding session would violate this separation.
+A coding agent may read rules and tests to develop the simulator. A player agent must not. A coding harness's AGENTS instructions, memory, summaries, shared workspace, and old chats are not part of the research environment. The optional custom harness constructs player prompts/context explicitly, controls file access, and provides only the approved public API. Running player experiments directly inside an unrestricted coding session would violate this separation.
 
 The inheritance protocol is intentional experiment behavior: one optional post-death note, at most 150 English words, opening-only presentation of prior notes, and a fresh workspace each episode. It is not permission to enable framework memory or automatic summaries.
 

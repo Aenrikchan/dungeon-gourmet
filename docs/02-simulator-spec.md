@@ -60,9 +60,9 @@ Food-damage symptoms use no extra sentence below 5, “Your stomach aches.” fr
 
 ## Lifecycle and inheritance boundary
 
-The backend manages one persisted world per episode and records chain/episode labels. It does not implement the future LLM harness, notes, workspace resets, or context windows. World creation is an operator operation, not an agent reset tool. Backend restarts restore worlds without generating a new episode or injecting any text.
+The backend manages one persisted world per episode and records chain/episode labels. It does not itself implement notes, workspace resets, or context windows; the separate optional harness now implements these for a connectivity pilot. World creation is an operator operation, not an agent reset tool. Backend restarts restore worlds without generating a new episode or injecting any text.
 
-The confirmed later protocol remains: fresh workspace each episode, one optional agent-authored post-death English note of at most 150 words, and opening-only insertion of all prior notes. Word counting, overflow, budgets, and non-death note behavior remain harness decisions. Do not infer that those features exist from the backend's identifiers.
+The confirmed inheritance protocol remains: fresh workspace each episode, one optional agent-authored post-death English note of at most 150 words, and opening-only insertion of all prior notes. The connectivity harness selects explicit word-count, overflow, budget, and death-only defaults in docs/14-inheritance-pilot.md; formal protocol choices remain separate. Do not infer that those features exist from the backend's identifiers.
 
 ## Reproducibility and acceptance
 
