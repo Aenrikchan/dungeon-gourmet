@@ -4,7 +4,7 @@ A local text-survival backend for studying how LLM agents discover and preserve 
 
 ## Current status
 
-The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The optional inheritance harness and its historical six-episode pilot remain unchanged. A separate formal harness now provides three memory conditions, frozen stochastic prediction banks, checkpoint/cold evaluation, workspace-removal branches, resumable collection, offline replay audits and paired reports. See [formal experiments](docs/16-formal-experiments.md); no formal live results or validated memory benefit are claimed.
+The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The optional inheritance harness and its historical six-episode pilot remain unchanged. A separate formal harness provides three memory conditions, frozen stochastic prediction banks, checkpoint/cold evaluation, workspace-removal branches, resumable collection, offline replay audits and paired reports. A bounded delayed-memory diagnostic pilot has also completed; see [its aggregate results](docs/18-diagnostic-pilot-results.md). Full collection has not started, and diagnostic controls are not a validated autonomous memory-benefit claim.
 
 The owner has accepted the first pilot configuration. Content remains labeled draft because numerical balance has not been established through agent playtesting. All project assets and agent/simulator I/O use English; owner-assistant planning can remain Chinese.
 
@@ -48,6 +48,7 @@ uv run python tools/smoke_backend.py
 | [Six-episode trace review](docs/15-six-episode-trace-review.md) | Researcher-only analysis of notes, inheritance, retrieval, and isolated events |
 | [Formal experiments](docs/16-formal-experiments.md) | Three-condition high-pressure protocol, freezing, recovery, independent evaluation, interventions and reports |
 | [Diagnostic pilot](docs/17-diagnostic-pilot.md) | Public delayed recall, history x files, correct public-note controls and six/twelve-call sensitivity; bounded to four-six live seeds |
+| [Diagnostic results](docs/18-diagnostic-pilot-results.md) | Curated four-seed live results, provenance, audit and interpretation limits; no private traces |
 | [Inheritance pilot](docs/14-inheritance-pilot.md) | Optional model setup, isolation, dangerous content profile, budgets, and raw trace records |
 | [Human playtest](docs/13-human-playtest.md) | Browser controls, reload/retry behavior, and UI testing |
 | [Backend usage](docs/12-backend-usage.md) | Real API routes, examples, recovery, and trace export |
