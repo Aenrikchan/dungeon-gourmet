@@ -12,7 +12,7 @@ These instructions are for agents developing this repository. They are not exper
 
 ## Current boundary
 
-The repository contains a working Python/FastAPI backend, bundled button-based human UI, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API/UI tests. An optional minimal LLM harness and inherited notes are implemented for a bounded connectivity pilot; formal evaluation and interventions remain unimplemented. Read docs/14-inheritance-pilot.md before harness work. Read docs/12-backend-usage.md for real commands/routes and docs/13-human-playtest.md for the browser UI. The human client is not the experimental harness. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
+The repository contains a working Python/FastAPI backend, bundled button-based human UI, canonical content, strict schemas, durable world journals, idempotent requests, generated documentation, and content/core/API/UI tests. The historical inheritance harness is documented in docs/14-inheritance-pilot.md. A separate formal three-condition harness now implements frozen stochastic probes, checkpoint/cold evaluation, workspace removal, durable recovery and reporting; read docs/16-formal-experiments.md before formal harness work. These are implementation capabilities, not completed live efficacy experiments. Read docs/12-backend-usage.md for real commands/routes and docs/13-human-playtest.md for the browser UI. The human client is not the experimental harness. Do not confuse core feasibility tests with an agent learning. Work within the requested milestone.
 
 ## Working rules
 

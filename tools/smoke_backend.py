@@ -4,6 +4,7 @@ Uses temporary data and an ephemeral loopback port. No model calls are made.
 """
 
 import json
+import os
 from pathlib import Path
 import socket
 import subprocess
@@ -37,6 +38,7 @@ def start(directory, port):
         ],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
     )
     base = f"http://127.0.0.1:{port}"
     for _ in range(100):
@@ -47,12 +49,24 @@ def start(directory, port):
                 return process, base
         except (URLError, TimeoutError, ConnectionError):
             time.sleep(0.05)
-    process.terminate()
-    process.wait(timeout=5)
+    stop(process)
     raise RuntimeError("Local backend did not become ready")
 
 
 def stop(process):
+    if os.name == "nt":
+        # A Windows venv interpreter may be a launcher with a child process.
+        # Killing only the launcher leaks the server and its data-directory lock.
+        if process.poll() is None:
+            subprocess.run(
+                ["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=subprocess.CREATE_NO_WINDOW,
+            )
+        process.wait(timeout=5)
+        return
     process.terminate()
     try:
         process.wait(timeout=5)

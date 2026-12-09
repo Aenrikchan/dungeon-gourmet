@@ -29,7 +29,8 @@ Replace the bracketed task with a concrete assignment. The opener supplies a rea
 | docs/player-reference.md | Draft public reference without recipe answers |
 | Gameplay simulator / FastAPI / persistence | Implemented; see docs/12-backend-usage.md |
 | Button-based human UI | Implemented; see docs/13-human-playtest.md; no model parsing |
-| Experimental LLM harness / inherited notes | Implemented connectivity pilot; see docs/14-inheritance-pilot.md; formal evaluation pending |
+| Experimental LLM harness / inherited notes | Historical connectivity pilot; see docs/14-inheritance-pilot.md |
+| Formal LLM harness | Three memory conditions, frozen prediction/cold evaluation, removal, recovery and reports; see docs/16-formal-experiments.md; live collection pending |
 
 ## Setup and commands
 

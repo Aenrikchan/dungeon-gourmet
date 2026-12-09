@@ -13,9 +13,10 @@ Backend v0.1.0 is implemented under the accepted pilot defaults. It is ready for
 | Durable journal, restart recovery, request idempotency, trusted export | Implemented and covered by failure/concurrency tests |
 | Team playtesting and balance calibration | Pending; researcher-oracle feasibility is not agent evaluation |
 | Minimal LLM harness and inherited notes | Implemented bounded HTTP connectivity pilot; see docs/14-inheritance-pilot.md |
-| Formal evaluation, memory interventions, multi-agent discussion | Not implemented |
+| Formal three-condition evaluation, workspace-removal intervention, recovery and reports | Implemented separately; see [formal experiments](16-formal-experiments.md); no formal live collection |
+| Targeted claim interventions, human coding, multi-agent discussion | Not implemented |
 
-## Current stop point: functional integration complete
+## Historical stop point: inheritance functional integration complete
 
 The six-episode Luna connectivity check completed and the owner deferred full experiments. See docs/14-inheritance-pilot.md for recorded checks. Do not start more paid runs or promote this smoke test into an efficacy claim without a new task.
 
@@ -31,7 +32,11 @@ The connectivity implementation selects explicit smoke defaults in docs/14-inher
 
 Before experiments, audit actual requests and surviving executor state. Restore current context/workspace consistently with backend checkpoints; never re-inject inherited notes merely because a process restarted.
 
-## Later: freeze evaluation
+## Formal evaluation implementation
+
+The owner subsequently requested the formal harness, with the high-pressure game unchanged. That separate implementation is documented in [formal experiments](16-formal-experiments.md). It adds three memory conditions, isolated prediction/cold branches, frozen analytic stochastic labels, workspace removal, durable collection, exact offline replay and paired reporting. Formal live collection and empirical balance validation remain pending. The historical inheritance defaults and traces have not been rewritten.
+
+## Later research extensions
 
 Reconcile inheritance chains with the earlier three memory conditions. Add isolated prediction branches, simulator-generated labels, targeted and irrelevant memory interventions, and chain-aware analysis. Do not treat episodes in a chain as independent repeats. Determine run/model/context budgets from pilots; the earlier 10 seeds × 3 conditions is not a final protocol. Peer discussion comes last.
 

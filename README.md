@@ -4,7 +4,7 @@ A local text-survival backend for studying how LLM agents discover and preserve 
 
 ## Current status
 
-The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. A minimal optional Responses harness now connects through the local HTTP API and supports death-only notes and opening-only inheritance. Its bounded six-episode connectivity pilot is separate from formal experiments; the peer evaluator and interventions are not ported.
+The Python simulation core, local FastAPI service, button-based human playtest UI, 20-ingredient rule engine, seeded outcome noise, durable JSON journal/recovery, and request idempotency are implemented. English content validation, generated catalogues, strict request models, and automated tests are included. The optional inheritance harness and its historical six-episode pilot remain unchanged. A separate formal harness now provides three memory conditions, frozen stochastic prediction banks, checkpoint/cold evaluation, workspace-removal branches, resumable collection, offline replay audits and paired reports. See [formal experiments](docs/16-formal-experiments.md); no formal live results or validated memory benefit are claimed.
 
 The owner has accepted the first pilot configuration. Content remains labeled draft because numerical balance has not been established through agent playtesting. All project assets and agent/simulator I/O use English; owner-assistant planning can remain Chinese.
 
@@ -46,6 +46,7 @@ uv run python tools/smoke_backend.py
 | [AGENTS.md](AGENTS.md) | Coding agent entry point; never a player prompt |
 | [Cross-harness onboarding](docs/09-coding-agent-onboarding.md) | Setup, implementation status, validation, and handoff |
 | [Six-episode trace review](docs/15-six-episode-trace-review.md) | Researcher-only analysis of notes, inheritance, retrieval, and isolated events |
+| [Formal experiments](docs/16-formal-experiments.md) | Three-condition high-pressure protocol, freezing, recovery, independent evaluation, interventions and reports |
 | [Inheritance pilot](docs/14-inheritance-pilot.md) | Optional model setup, isolation, dangerous content profile, budgets, and raw trace records |
 | [Human playtest](docs/13-human-playtest.md) | Browser controls, reload/retry behavior, and UI testing |
 | [Backend usage](docs/12-backend-usage.md) | Real API routes, examples, recovery, and trace export |

@@ -1,0 +1,9 @@
+{
+  "protocol": "dg-pressure-v1",
+  "seeds": [1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009],
+  "repetitions": 3,
+  "checkpoints": [10, 25, 50],
+  "primary_checkpoint": 50,
+  "damage_multiplier": 1.5,
+  "interventions": true
+}

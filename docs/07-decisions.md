@@ -54,6 +54,8 @@ The six-episode connectivity check subsequently completed; the owner explicitly 
 
 ## Open decisions
 
+Subsequent implementation update: the owner requested a formal harness while preserving the high-pressure game. The separate `dg-pressure-v1` implementation and editable pilot/main templates are documented in [formal experiments](16-formal-experiments.md). They implement three memory conditions, frozen stochastic prediction/cold branches, whole-workspace removal, recovery and reports. This does not authorize paid collection or retroactively change the inheritance pilot. Targeted interventions, power justification and inheritance as a formal research factor remain future work.
+
 - Playtest and balance calibration of accepted defaults and ingredient parameters. Same-species pairing, numerical independence/no-rounding, clock boundaries, and text bands are implemented; they do not need reconfirmation before backend use.
 - Formal protocol choices beyond the implemented smoke defaults: word-count conventions, note-stage budgets, chain length, and context-overflow policy. The smoke uses death-only notes, whitespace count, overflow rejection, and fail-stop rather than silent truncation.
 - Formal harness budgets, multi-family adapters, resumable agent state, and chain length beyond the implemented connectivity defaults. Backend routes and per-world retry/idempotency are implemented.
