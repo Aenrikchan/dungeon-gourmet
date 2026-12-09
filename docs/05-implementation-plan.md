@@ -38,6 +38,8 @@ The owner subsequently requested the formal harness, with the high-pressure game
 
 ## Later research extensions
 
+The owner subsequently authorized public delayed recall, history x files branches, a public-note control and a six/twelve-call sensitivity pilot on four-six new seeds, after committing/pushing the implementation. See [diagnostic pilot](17-diagnostic-pilot.md). The implementation is separate from the original pressure-v1 study, keeps game mechanics fixed and has no full-study entry point. Main collection remains deferred.
+
 Reconcile inheritance chains with the earlier three memory conditions. Add isolated prediction branches, simulator-generated labels, targeted and irrelevant memory interventions, and chain-aware analysis. Do not treat episodes in a chain as independent repeats. Determine run/model/context budgets from pilots; the earlier 10 seeds × 3 conditions is not a final protocol. Peer discussion comes last.
 
 ## Working checks

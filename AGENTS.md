@@ -16,6 +16,8 @@ The repository contains a working Python/FastAPI backend, bundled button-based h
 
 ## Working rules
 
+For the separately authorized delayed-memory diagnostic pilot, read docs/17-diagnostic-pilot.md. Preserve the previous pressure-v1 checkout/freeze and game mechanics. Diagnostics are not authorization to start the main template or expose private simulator labels in recall notes.
+
 - Use English in all committed documents, code-facing descriptions, names, assets, schemas, prompts, agent messages, and simulator I/O. The owner's planning conversation may be Chinese.
 - Canonical content is content/catalogue.json plus its listed ingredient/interaction files. Edit those JSON files, then regenerate docs/03-ingredients-and-rules.md; never hand-edit that generated file.
 - Preserve confirmed decisions. New defaults remain labeled proposals until approved. Do not silently resolve open research or balance choices.

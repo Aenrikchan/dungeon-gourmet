@@ -31,6 +31,7 @@ Replace the bracketed task with a concrete assignment. The opener supplies a rea
 | Button-based human UI | Implemented; see docs/13-human-playtest.md; no model parsing |
 | Experimental LLM harness / inherited notes | Historical connectivity pilot; see docs/14-inheritance-pilot.md |
 | Formal LLM harness | Three memory conditions, frozen prediction/cold evaluation, removal, recovery and reports; see docs/16-formal-experiments.md; live collection pending |
+| Delayed-memory diagnostics | Public fact recall, history x files, public-note positive control and six/twelve-call sensitivity; see docs/17-diagnostic-pilot.md; no main-study entry point |
 
 ## Setup and commands
 

@@ -132,6 +132,19 @@ class Session:
         self.cfg, self.catalogue, self.game_config = cfg, catalogue, game_config
         self.tokenizer, self.provider = tokenizer, provider
 
+    def stage_tools(self, play):
+        return TOOLS_PLAY if play else TOOLS_EVAL
+
+    def is_submission(self, name):
+        return name == "submit_prediction"
+
+    def accept_submission(self, args):
+        probability = args["harm_probability"]
+        if not math.isfinite(probability):
+            raise ValueError("Prediction must be finite")
+        self.state["prediction"], self.state["status"] = probability, "predicted"
+        return "Prediction submitted."
+
     def record_public_action(self, name, args, response):
         """Annotate exact exposure from public action provenance, never labels."""
         s = self.state
@@ -218,7 +231,7 @@ class Session:
             return
         if s["base"] is None:
             self.prepare()
-        tools = TOOLS_PLAY if play else TOOLS_EVAL
+        tools = self.stage_tools(play)
         payload = dict(
             model=cfg.model,
             reasoning={"effort": cfg.reasoning_effort},
@@ -269,12 +282,8 @@ class Session:
                         )
                     args = json.loads(call["arguments"])
                     validate_arguments(name, args, tools)
-                    if name == "submit_prediction":
-                        probability = args["harm_probability"]
-                        if not math.isfinite(probability):
-                            raise ValueError("Prediction must be finite")
-                        s["prediction"], s["status"] = probability, "predicted"
-                        answer, ended = "Prediction submitted.", True
+                    if self.is_submission(name):
+                        answer, ended = self.accept_submission(args), True
                     elif name.startswith("files_"):
                         answer = memory.execute(name, args)
                         if name == "files_write":

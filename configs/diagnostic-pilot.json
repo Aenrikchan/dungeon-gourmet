@@ -1,0 +1,12 @@
+{
+  "protocol": "dg-pressure-diagnostic-v1",
+  "seeds": [41001, 41002, 41003, 41004],
+  "recall_questions_per_episode": 4,
+  "rule_questions_per_stratum": 2,
+  "evaluation_budgets": [6, 12],
+  "history_tokens": 3072,
+  "requests_per_episode": 600,
+  "requests_per_decision": 6,
+  "damage_multiplier": 1.5,
+  "ordering_seed": 20261209
+}

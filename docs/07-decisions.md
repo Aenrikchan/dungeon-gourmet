@@ -54,6 +54,8 @@ The six-episode connectivity check subsequently completed; the owner explicitly 
 
 ## Open decisions
 
+Subsequent diagnostic authorization: add public delayed-event recall, the four history/file combinations, correct public-experience notes and uniform six/twelve-call evaluation. Commit and push before a bounded four-six new-seed pilot. The supplied diagnostic template selects four new seeds and retains the existing dangerous profile. This does not authorize main collection or game balance changes; see [diagnostic pilot](17-diagnostic-pilot.md).
+
 Subsequent implementation update: the owner requested a formal harness while preserving the high-pressure game. The separate `dg-pressure-v1` implementation and editable pilot/main templates are documented in [formal experiments](16-formal-experiments.md). They implement three memory conditions, frozen stochastic prediction/cold branches, whole-workspace removal, recovery and reports. This does not authorize paid collection or retroactively change the inheritance pilot. Targeted interventions, power justification and inheritance as a formal research factor remain future work.
 
 - Playtest and balance calibration of accepted defaults and ingredient parameters. Same-species pairing, numerical independence/no-rounding, clock boundaries, and text bands are implemented; they do not need reconfirmation before backend use.

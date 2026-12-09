@@ -47,6 +47,7 @@ uv run python tools/smoke_backend.py
 | [Cross-harness onboarding](docs/09-coding-agent-onboarding.md) | Setup, implementation status, validation, and handoff |
 | [Six-episode trace review](docs/15-six-episode-trace-review.md) | Researcher-only analysis of notes, inheritance, retrieval, and isolated events |
 | [Formal experiments](docs/16-formal-experiments.md) | Three-condition high-pressure protocol, freezing, recovery, independent evaluation, interventions and reports |
+| [Diagnostic pilot](docs/17-diagnostic-pilot.md) | Public delayed recall, history x files, correct public-note controls and six/twelve-call sensitivity; bounded to four-six live seeds |
 | [Inheritance pilot](docs/14-inheritance-pilot.md) | Optional model setup, isolation, dangerous content profile, budgets, and raw trace records |
 | [Human playtest](docs/13-human-playtest.md) | Browser controls, reload/retry behavior, and UI testing |
 | [Backend usage](docs/12-backend-usage.md) | Real API routes, examples, recovery, and trace export |
